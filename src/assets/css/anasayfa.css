@@ -1,0 +1,80 @@
+/* Ana sayfa */
+
+/* ---------- Giriş: göz tablosu ve deneme camı ---------- */
+.as-giris {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  min-height: min(600px, calc(100vh - var(--ust-yukseklik) - 9rem));
+}
+.as-giris-metin {
+  align-self: center; justify-self: end; box-sizing: border-box;
+  width: min(100%, calc(var(--kap) * .48 + var(--kenar)));
+  padding: var(--a-7) clamp(1.5rem, 4vw, 4rem) var(--a-7) var(--kenar);
+}
+.as-giris-metin h1 { margin-bottom: .45em; }
+.as-giris-metin .giris { max-width: 27em; margin-bottom: var(--a-6); }
+
+.as-sahne {
+  --x: .56; --y: .5;             /* camın merkezi (0-1) */
+  --cap: 34cqmin;                /* görünen cam çapı */
+  position: relative; margin: 0; min-height: 30rem; overflow: hidden; isolation: isolate;
+  container-type: size; background: var(--vitrin-2); cursor: grab;
+}
+.as-tablo { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; padding: 3cqmin; box-sizing: border-box; }
+.as-tablo-bulanik { filter: blur(1.25cqmin); }
+.as-harf { font-family: var(--f-baslik); font-weight: 800; }
+.as-olcu { font-family: var(--f-metin); font-weight: 600; }
+
+.as-mercek {
+  position: absolute; left: calc(var(--cap) / -2); top: calc(var(--cap) / -2);
+  width: var(--cap); height: var(--cap); border-radius: 50%;
+  transform: translate3d(calc(var(--x) * 100cqw), calc(var(--y) * 100cqh), 0);
+  will-change: transform; touch-action: none; cursor: grab;
+  box-shadow: 2.4cqmin 4cqmin 5cqmin rgba(30, 33, 36, .34);
+}
+.as-sahne:active, .as-sahne:active .as-mercek { cursor: grabbing; }
+.as-mercek:focus-visible { border-radius: 50%; outline-offset: 14px; }
+.as-cam { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--vitrin-2); }
+.as-tablo-net {
+  max-width: none;
+  transform-origin: calc(var(--x) * 100cqw) calc(var(--y) * 100cqh);
+  transform: translate(calc(var(--cap) / 2 - var(--x) * 100cqw), calc(var(--cap) / 2 - var(--y) * 100cqh)) scale(.95);
+}
+/* Çerçeve çizimi: merkez (160,160), cam yarıçapı 128 */
+.as-cerceve {
+  position: absolute; pointer-events: none;
+  width: calc(var(--cap) * 400 / 256); height: calc(var(--cap) * 400 / 256);
+  left: calc(var(--cap) * -32 / 256); top: calc(var(--cap) * -32 / 256);
+  filter: drop-shadow(.5cqmin .8cqmin .7cqmin rgba(30, 33, 36, .28));
+}
+.as-sap { pointer-events: auto; }
+.as-kazi { font-family: var(--f-metin); font-weight: 700; letter-spacing: .04em; }
+.as-ipucu { left: 1.25rem; bottom: 1.25rem; }
+
+@media (max-width: 900px) {
+  .as-giris { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .as-giris-metin { justify-self: start; width: 100%; padding-block: 2.75rem 2.5rem; }
+  .as-sahne { --cap: 40cqmin; min-height: 0; height: min(130vw, 48rem); }
+  .as-tablo { height: calc(100cqh - 3.6rem); }
+  .as-ipucu { left: 50%; bottom: .9rem; translate: -50% 0; white-space: nowrap; }
+}
+
+/* ---------- Şubeler: girişin hemen altında ---------- */
+.as-subeler { background: var(--vitrin); padding-block: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem) clamp(3rem, 2rem + 4vw, 5.5rem); }
+.as-sube-bas { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 2rem; margin-bottom: 1.6rem; }
+.as-sube-bas h2 { margin: 0; } .as-sube-bas p { margin: 0; color: var(--metin-2); font-size: 1.08rem; }
+
+/* ---------- Vitrin: ürün fotoğrafları ---------- */
+.as-raf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+.as-raf li { margin: 0; }
+.as-raf img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-orta); margin-bottom: 1rem; background: var(--vitrin); }
+.as-raf h3 { font-size: var(--t-1); margin-bottom: .3rem; }
+.as-raf p { color: var(--metin-2); margin: 0; }
+@media (max-width: 900px) { .as-raf { grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; } }
+
+/* ---------- Hakkımızda ve SGK ---------- */
+.as-hakkinda { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--a-7) clamp(2rem, 6vw, 6rem); align-items: start; }
+.as-hakkinda .giris { margin-bottom: 1.2rem; }
+.as-sgk { border-top: 2px solid var(--murekkep); padding-top: 1.1rem; }
+.as-sgk p { color: var(--metin-2); margin: 0; }
+.as-tabela { grid-column: 1 / -1; width: 100%; }
+@media (max-width: 760px) { .as-hakkinda { grid-template-columns: minmax(0, 1fr); gap: var(--a-6); } }

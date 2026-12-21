@@ -1,0 +1,194 @@
+/* Güneş Optik – ortak davranışlar
+   Menü, büyük yazı, "şu an açık mı", WhatsApp paneli, harita yükleme */
+(function () {
+  'use strict';
+
+  var WA_NUMARA = '905343984422';
+  var doc = document.documentElement;
+
+  /* ---------- Mobil menü ---------- */
+  var menuDugme = document.querySelector('.menu-dugme');
+  var menu = document.getElementById('ana-menu');
+  if (menuDugme && menu) {
+    menuDugme.addEventListener('click', function () {
+      var acik = menuDugme.getAttribute('aria-expanded') === 'true';
+      menuDugme.setAttribute('aria-expanded', String(!acik));
+      menu.classList.toggle('acik', !acik);
+    });
+  }
+
+  /* ---------- Büyük yazı ---------- */
+  var yaziDugme = document.querySelector('.yazi-dugme');
+  function yaziGuncelle() {
+    var buyuk = doc.classList.contains('yazi-buyuk');
+    if (yaziDugme) {
+      yaziDugme.setAttribute('aria-pressed', String(buyuk));
+      yaziDugme.title = buyuk ? 'Yazıları normale döndür' : 'Yazıları büyüt';
+    }
+  }
+  if (yaziDugme) {
+    yaziDugme.addEventListener('click', function () {
+      doc.classList.toggle('yazi-buyuk');
+      try {
+        localStorage.setItem('go-yazi', doc.classList.contains('yazi-buyuk') ? 'buyuk' : 'normal');
+      } catch (e) { /* gizli sekme vb. */ }
+      yaziGuncelle();
+    });
+    yaziGuncelle();
+  }
+
+  /* ---------- Şu an açık mı? (Türkiye saatiyle) ---------- */
+  var subeler = [];
+  try {
+    subeler = JSON.parse(document.getElementById('sube-verisi').textContent);
+  } catch (e) { subeler = []; }
+
+  var GUNLER = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  var GUN_ADI = { sun: 'Pazar', mon: 'Pazartesi', tue: 'Salı', wed: 'Çarşamba', thu: 'Perşembe', fri: 'Cuma', sat: 'Cumartesi' };
+
+  function turkiyeSaati() {
+    // Tarayıcı hangi saat diliminde olursa olsun Türkiye saatini kullan
+    var p = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(new Date());
+    var o = {};
+    p.forEach(function (x) { o[x.type] = x.value; });
+    var gun = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+    return { gun: gun, dakika: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+  }
+  function dk(s) { var a = s.split(':'); return +a[0] * 60 + +a[1]; }
+
+  function durumMetni(sube) {
+    var t = turkiyeSaati();
+    var bugun = sube.hours[GUNLER[t.gun]];
+    // Saatlerden sonra ek getirmemek için "Kapanış 19:00" biçimi kullanılıyor
+    if (bugun && t.dakika >= dk(bugun[0]) && t.dakika < dk(bugun[1])) {
+      return { acik: true, metin: 'Şu an açık. Kapanış ' + bugun[1] };
+    }
+    if (bugun && t.dakika < dk(bugun[0])) {
+      return { acik: false, metin: 'Şu an kapalı. Açılış bugün ' + bugun[0] };
+    }
+    for (var i = 1; i <= 7; i++) {
+      var g = GUNLER[(t.gun + i) % 7];
+      var h = sube.hours[g];
+      if (h) {
+        return { acik: false, metin: 'Şu an kapalı. Açılış ' + (i === 1 ? 'yarın' : GUN_ADI[g].toLocaleLowerCase('tr')) + ' ' + h[0] };
+      }
+    }
+    return { acik: false, metin: 'Şu an kapalı' };
+  }
+
+  function durumlariGuncelle() {
+    document.querySelectorAll('[data-durum]').forEach(function (el) {
+      var s = subeler.filter(function (x) { return x.id === el.getAttribute('data-durum'); })[0];
+      if (!s) return;
+      var d = durumMetni(s);
+      el.textContent = d.metin;
+      el.classList.toggle('durum-acik', d.acik);
+      el.classList.toggle('durum-kapali', !d.acik);
+    });
+  }
+  durumlariGuncelle();
+  setInterval(durumlariGuncelle, 60000);
+
+  /* ---------- WhatsApp paneli ---------- */
+  var waDugme = document.querySelector('.wa-dugme');
+  var waPanel = document.getElementById('wa-panel');
+  var sonOdak = null;
+
+  function panelAc(on) {
+    if (!waPanel) return;
+    if (on) {
+      sonOdak = document.activeElement;
+      waPanel.hidden = false;
+      waDugme.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(function () { waPanel.classList.add('gorunur'); });
+      var ilk = waPanel.querySelector('input:checked') || waPanel.querySelector('input, textarea, button');
+      if (ilk) ilk.focus();
+    } else {
+      waPanel.classList.remove('gorunur');
+      waDugme.setAttribute('aria-expanded', 'false');
+      setTimeout(function () { waPanel.hidden = true; }, 180);
+      if (sonOdak && sonOdak.focus) sonOdak.focus();
+    }
+  }
+
+  if (waDugme && waPanel) {
+    waDugme.addEventListener('click', function () { panelAc(waPanel.hidden); });
+    waPanel.querySelector('.wa-kapat').addEventListener('click', function () { panelAc(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !waPanel.hidden) panelAc(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!waPanel.hidden && !waPanel.contains(e.target) && !waDugme.contains(e.target) &&
+          !e.target.closest('[data-wa]')) panelAc(false);
+    });
+
+    waPanel.querySelector('.wa-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var sube = (f.querySelector('input[name="wa-sube"]:checked') || {}).value || '';
+      var konu = (f.querySelector('input[name="wa-konu"]:checked') || {}).value || '';
+      var mesaj = f.querySelector('textarea').value.trim();
+      var satirlar = ['Merhaba, web sitenizden yazıyorum.'];
+      if (sube) satirlar.push('Şube: ' + sube);
+      if (konu) satirlar.push('Konu: ' + konu);
+      if (mesaj) satirlar.push('', mesaj);
+      window.open('https://wa.me/' + WA_NUMARA + '?text=' + encodeURIComponent(satirlar.join('\n')), '_blank', 'noopener');
+    });
+  }
+
+  // Sayfadaki "WhatsApp'tan yazın" düğmeleri paneli açar; data-wa-konu ile konu seçili gelir
+  document.querySelectorAll('[data-wa]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (!waPanel) return;
+      e.preventDefault();
+      var konu = el.getAttribute('data-wa-konu');
+      var sube = el.getAttribute('data-wa-sube');
+      if (konu) {
+        var k = waPanel.querySelector('input[name="wa-konu"][value="' + konu + '"]');
+        if (k) k.checked = true;
+      }
+      if (sube) {
+        waPanel.querySelectorAll('input[name="wa-sube"]').forEach(function (r) {
+          if (r.value.indexOf(sube) !== -1) r.checked = true;
+        });
+      }
+      panelAc(true);
+    });
+  });
+
+  /* ---------- Sürgülerin dolu kısmı ---------- */
+  function surguDoldur(el) {
+    var min = parseFloat(el.min || 0), max = parseFloat(el.max || 100), v = parseFloat(el.value);
+    el.style.setProperty('--dolu', ((v - min) / (max - min) * 100) + '%');
+  }
+  document.querySelectorAll('input.surgu').forEach(function (el) {
+    surguDoldur(el);
+    el.addEventListener('input', function () { surguDoldur(el); });
+  });
+
+  // Demoların kullanabileceği küçük yardımcılar
+  window.GO = window.GO || {};
+  window.GO.surguDoldur = surguDoldur;
+  window.GO.hareketAz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.GO.sayi = function (n, basamak) {
+    // Türkçe sayı: ondalık virgül, eksi işareti (−)
+    var s = Math.abs(n).toFixed(basamak == null ? 2 : basamak).replace('.', ',');
+    return (n < 0 ? '−' : n > 0 ? '+' : '') + s;
+  };
+
+  /* ---------- Harita: tıklanınca yüklenir ---------- */
+  document.querySelectorAll('[data-harita]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var kutu = btn.closest('.harita-kutu');
+      var ifr = document.createElement('iframe');
+      ifr.src = btn.getAttribute('data-harita');
+      ifr.title = btn.getAttribute('data-baslik') || 'Harita';
+      ifr.loading = 'lazy';
+      ifr.referrerPolicy = 'no-referrer-when-downgrade';
+      kutu.innerHTML = '';
+      kutu.appendChild(ifr);
+    });
+  });
+})();

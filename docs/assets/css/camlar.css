@@ -1,0 +1,106 @@
+/* Camlar sayfaları: fotoğraflı denemeler. Çalışırken yalnızca clip-path, transform ve opacity değişir. */
+
+.camlar-giris { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+/* Ekranda olmayan bölümler çizilmez */
+.cam-bolum { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Önce / sonra */
+.kars {
+  --k: 50%; position: relative; margin: 0; aspect-ratio: var(--oran, 3 / 2); overflow: hidden;
+  border-radius: var(--r-buyuk); background: var(--vitrin-2); isolation: isolate; contain: paint;
+}
+.kars img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kars-ust { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--k)); }
+.kars::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--k); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 6px rgba(30, 33, 36, .35); }
+.kars-tut {
+  position: absolute; z-index: 2; left: var(--k); top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px;
+  display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--murekkep);
+  box-shadow: 0 2px 10px rgba(30, 33, 36, .3);
+}
+.kars-et {
+  position: absolute; z-index: 1; top: 1rem; padding: .3rem .8rem; border-radius: var(--r-hap);
+  background: rgba(30, 33, 36, .78); color: #fff; font-size: var(--t-k); font-weight: 600;
+}
+.kars-sol { left: 1rem; } .kars-sag { right: 1rem; }
+.kars input { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.kars:has(input:focus-visible) { outline: 3px solid var(--kirmizi); outline-offset: 3px; }
+
+/* Size hangi gözlük lazım? */
+.ihtiyac-alan { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 2vw, 2.75rem); align-items: start; }
+.secim { display: grid; gap: .6rem; }
+.secim legend { font-size: 1rem; margin-bottom: .8rem; }
+.secim-dugme { position: relative; display: block; }
+.secim-dugme input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.secim-dugme span {
+  display: block; padding: .95rem 1.1rem; border-radius: var(--r-orta); background: #fff; border: 2px solid transparent;
+  font-weight: 600; line-height: 1.35; cursor: pointer; transition: border-color var(--gecis), background var(--gecis);
+}
+.secim-dugme span:hover { border-color: var(--cizgi); }
+.secim-dugme input:checked + span { border-color: var(--kirmizi); color: var(--kirmizi-koyu); }
+.secim-dugme input:focus-visible + span { outline: 3px solid var(--kirmizi); outline-offset: 2px; }
+.ihtiyac-metin { padding-top: 1.4rem; max-width: 40rem; }
+.ihtiyac-metin p { margin: 0; font-size: 1.08rem; }
+.ihtiyac-not { margin-top: 2rem; }
+@media (max-width: 900px) {
+  .ihtiyac-alan { grid-template-columns: minmax(0, 1fr); }
+  .secim { grid-template-columns: 1fr 1fr; }
+  .secim legend { grid-column: 1 / -1; }
+  .secim-dugme span { height: 100%; padding: .75rem .85rem; font-size: .95rem; }
+}
+
+/* Fotoğraf sahneleri */
+.foto-sahne { aspect-ratio: 3 / 2; }
+.foto-sahne > img, .kat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kolor-gunes { opacity: 0; }
+
+.ince-sahne { background: #fff; }
+.ince-sahne img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.ince-sahne figcaption { position: absolute; left: 1.4rem; bottom: 1.1rem; line-height: 1.2; }
+.ince-mm { display: block; font: 800 var(--t-4)/1 var(--f-baslik); color: var(--murekkep); font-variant-numeric: tabular-nums; }
+.ince-sahne figcaption span { color: var(--metin-2); font-size: var(--t-k); }
+
+.yuz-sahne canvas { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; }
+
+/* Polarize: canlı sahne */
+.polar-sahne { position: relative; margin: 0; border-radius: var(--r-buyuk); overflow: hidden; background: #6d95a6; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.polar-sahne:active { cursor: grabbing; }
+.polar-sahne:focus-visible { outline: 3px solid var(--kirmizi); outline-offset: 3px; }
+.polar-sahne canvas { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 896; object-fit: cover; }
+.polar-tak { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); white-space: nowrap; }
+.polar-alt { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 1.25rem 2.5rem; margin-top: 1.6rem; align-items: start; }
+.polar-yazi .demo-okuma { margin: 0 0 .5rem; min-height: 0; } .polar-yazi .demo-not { margin: 0; }
+@media (max-width: 900px) {
+  .polar-sahne canvas { aspect-ratio: 1 / 1; }
+  .polar-alt { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Renkli cam: fotoğraftaki cam bölgesi maskeyle boyanır, renk yumuşakça değişir */
+@property --renk { syntax: "<color>"; inherits: true; initial-value: #7A4A26; }
+@property --ac { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.renk-kat {
+  background: linear-gradient(to bottom, var(--renk) 35%, color-mix(in srgb, var(--renk), #fff var(--ac)) 66%);
+  mix-blend-mode: multiply; -webkit-mask: url(../foto/renkli-maske.webp) 0 0 / 100% 100%; mask: url(../foto/renkli-maske.webp) 0 0 / 100% 100%;
+  transition: --renk 1.1s cubic-bezier(.45, .05, .25, 1), --ac .9s ease, opacity .35s ease;
+}
+.renk-kat.degrade { --ac: 100%; }
+
+/* Progresif: üç bölüm */
+.uc-bolge { margin: 1.5rem 0 0; display: grid; gap: 0; }
+.uc-bolge > div { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--cizgi); }
+.uc-bolge dt { font: 700 1.05rem/1.5 var(--f-baslik); }
+.uc-bolge dd { margin: 0; color: var(--metin-2); } .uc-bolge strong { color: var(--murekkep); }
+
+.adimlar { margin: 1.2rem 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.adimlar li { margin: 0; padding-left: 1.1rem; border-left: 3px solid var(--kirmizi); }
+.adimlar strong { display: block; }
+
+.durust { background: #fff; border-radius: var(--r-orta); padding: 1.4rem 1.5rem; }
+.durust p:last-child { margin: 0; }
+
+.atlamalar { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.atlamalar li { margin: 0; }
+.atlamalar a { display: block; padding: .5rem 1rem; border-radius: var(--r-hap); border: 1.5px solid var(--cizgi); color: var(--murekkep); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.atlamalar a:hover { border-color: var(--murekkep); }
+
+.kars + .demo-not { margin-top: 1.4rem; }
+#drive .kars, #bugu .kars, #aqua .kars { max-width: 62rem; }

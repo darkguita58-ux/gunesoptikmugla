@@ -1,0 +1,8 @@
+# Yalnızca sitenin kaynağı ve çıktısı yayımlanır
+/referans/
+/arsiv/
+/notlar/
+/.claude/
+__pycache__/
+*.log
+.env*

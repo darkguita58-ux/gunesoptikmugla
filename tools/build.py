@@ -1,0 +1,421 @@
+"""Güneş Optik sitesini derler: src/ -> docs/
+
+Kullanım:  python tools/build.py
+
+- src/site.json         : işletme ve şube bilgileri (adres, telefon, saatler)
+- src/partials/*.html   : her sayfada ortak parçalar (üst menü, alt bilgi, WhatsApp paneli)
+- src/pages/*.html      : sayfalar. Başlarındaki --- {json} --- bloğu sayfa bilgisidir.
+- src/pages/_sube.html  : şube sayfası kalıbı, her şube için ayrı sayfa üretilir.
+- src/assets/           : CSS, JS ve görseller, olduğu gibi kopyalanır.
+
+Çıktı docs/ klasörüne yazılır; GitHub Pages bu klasörden yayınlanır.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+for _akis in (sys.stdout, sys.stderr):  # Windows konsolunda Türkçe karakterler
+    if hasattr(_akis, "reconfigure"):
+        _akis.reconfigure(encoding="utf-8")
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+OUT = ROOT / "docs"
+
+SITE = json.loads((SRC / "site.json").read_text("utf-8"))
+DOMAIN = SITE["domain"].rstrip("/")
+
+DAYS = [
+    ("mon", "Pazartesi", "Monday"),
+    ("tue", "Salı", "Tuesday"),
+    ("wed", "Çarşamba", "Wednesday"),
+    ("thu", "Perşembe", "Thursday"),
+    ("fri", "Cuma", "Friday"),
+    ("sat", "Cumartesi", "Saturday"),
+    ("sun", "Pazar", "Sunday"),
+]
+
+TOKEN = re.compile(r"\{\{\s*([a-zA-Z0-9_.]+)\s*\}\}")
+
+
+def esc(s: str) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def render(text: str, ctx: dict, where: str) -> str:
+    def repl(m: re.Match) -> str:
+        key = m.group(1)
+        if key not in ctx:
+            if key.startswith("inc_"):
+                # Henüz yazılmamış parça: sayfayı bozma, uyar
+                print(f"  uyarı: {where}: src/parcalar/{key[4:].replace('_', '-')}.html yok", file=sys.stderr)
+                return f"<!-- eksik parça: {key[4:]} -->"
+            raise KeyError(f"{where}: bilinmeyen anahtar {{{{{key}}}}}")
+        return str(ctx[key])
+
+    # İç içe parçalar için iki tur
+    for _ in range(3):
+        new = TOKEN.sub(repl, text)
+        if new == text:
+            break
+        text = new
+    return text
+
+
+def read_page(path: Path) -> tuple[dict, str]:
+    raw = path.read_text("utf-8")
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n", raw, re.S)
+    if not m:
+        raise ValueError(f"{path.name}: sayfa bilgisi (--- {{...}} ---) yok")
+    meta = json.loads(m.group(1))
+    return meta, raw[m.end():]
+
+
+def partial(name: str) -> str:
+    return (SRC / "partials" / name).read_text("utf-8")
+
+
+# ---------------------------------------------------------------- şube blokları
+
+def branch_url(b: dict) -> str:
+    return f"subeler/{b['id']}/"
+
+
+def maps_place(b: dict) -> str:
+    return f"https://www.google.com/maps/search/?api=1&query={b['lat']},{b['lng']}&query_place_id={b['placeId']}"
+
+
+def maps_dir(b: dict) -> str:
+    return f"https://www.google.com/maps/dir/?api=1&destination={b['lat']},{b['lng']}&destination_place_id={b['placeId']}"
+
+
+def apple_maps(b: dict) -> str:
+    q = b["googleName"].replace(" ", "+")
+    return f"https://maps.apple.com/?q={q}&ll={b['lat']},{b['lng']}"
+
+
+def review_url(b: dict) -> str:
+    return f"https://search.google.com/local/writereview?placeid={b['placeId']}"
+
+
+def full_address(b: dict) -> str:
+    return f"{b['neighborhood']} {b['street']}, {b['postal']} {b['district']} / {b['city']}"
+
+
+def hours_rows(b: dict) -> str:
+    """Hafta içi aynı saatleri tek satırda toplar."""
+    rows = []
+    week = [b["hours"][d] for d, _, _ in DAYS[:5]]
+    if all(w == week[0] for w in week):
+        rows.append(("Pazartesi – Cuma", week[0]))
+    else:
+        rows += [(tr, b["hours"][d]) for d, tr, _ in DAYS[:5]]
+    rows.append(("Cumartesi", b["hours"]["sat"]))
+    rows.append(("Pazar", b["hours"]["sun"]))
+    out = []
+    for label, h in rows:
+        val = f"{h[0]} – {h[1]}" if h else "Kapalı"
+        out.append(f'<tr><th scope="row">{label}</th><td>{val}</td></tr>')
+    return '<table class="saatler">' + "".join(out) + "</table>"
+
+
+def hours_compact(b: dict) -> str:
+    wd = b["hours"]["mon"]
+    sat = b["hours"]["sat"]
+    s = f"Hafta içi {wd[0]}–{wd[1]}"
+    s += f", cumartesi {sat[0]}–{sat[1]}" if sat else ", cumartesi kapalı"
+    return s
+
+
+def status_span(b: dict) -> str:
+    return f'<span class="durum" data-durum="{b["id"]}" aria-live="polite"></span>'
+
+
+def hat(root: str) -> str:
+    """Ana sayfa ve şubeler sayfasındaki 'hat' görünümü: 3 şube kuzeyden güneye."""
+    items = []
+    for b in SITE["branches"]:
+        items.append(f"""
+      <li class="hat-durak">
+        <span class="hat-nokta" aria-hidden="true"><span>{b['no']}</span></span>
+        <div class="hat-icerik">
+          <h3><a href="{root}{branch_url(b)}">{esc(b['label'])}</a> <span class="hat-semt">{esc(b['area'])}</span></h3>
+          <p class="hat-yer">{esc(b['short'])}</p>
+          <p class="hat-saat">{status_span(b)}</p>
+          <p class="hat-eylem">
+            <a class="baglanti" href="tel:{b['tel']}">{esc(b['phone'])}</a>
+            <a class="baglanti" href="{maps_dir(b)}" target="_blank" rel="noopener">Yol tarifi</a>
+          </p>
+        </div>
+      </li>""")
+    return f"""<ol class="hat" aria-label="Şubelerimiz, kuzeyden güneye">{''.join(items)}
+    </ol>"""
+
+
+def sube_kartlari(root: str) -> str:
+    """Fotoğraflı üç şube kartı: ana sayfa, şubeler, hakkımızda, iletişim."""
+    out = []
+    for b in SITE["branches"]:
+        out.append(f"""
+    <li class="sube-kart">
+      <a class="sube-foto" href="{root}{branch_url(b)}" tabindex="-1" aria-hidden="true"><img src="{root}assets/foto/sube-{b['no']}.webp" width="1200" height="800" alt="" decoding="async"></a>
+      <div class="sube-ic">
+        <h3><a href="{root}{branch_url(b)}">{esc(b['label'])}</a> <span class="hat-semt">{esc(b['area'])}</span></h3>
+        <p class="sube-kisa">{esc(b['short'])}</p>
+        <p class="sube-saat">{status_span(b)}<span>{esc(hours_compact(b))}</span></p>
+        <div class="sube-eylem"><a class="dugme dugme-birincil" href="{esc(maps_dir(b))}" target="_blank" rel="noopener">Yol tarifi</a><a class="dugme dugme-ikincil" href="tel:{b['tel']}">{esc(b['phone'])}</a></div>
+      </div>
+    </li>""")
+    return f'<ul class="sube-kartlar">{"".join(out)}\n  </ul>'
+
+
+def footer_branches(root: str) -> str:
+    out = []
+    for b in SITE["branches"]:
+        out.append(f"""
+        <div class="alt-sube">
+          <h3><a href="{root}{branch_url(b)}">{esc(b['label'])}</a> <span>{esc(b['area'])}</span></h3>
+          <p>{esc(full_address(b))}</p>
+          <p><a href="tel:{b['tel']}">{esc(b['phone'])}</a></p>
+          <p class="alt-saat">{esc(hours_compact(b))}</p>
+        </div>""")
+    return "".join(out)
+
+
+def branch_data_json() -> str:
+    data = [{"id": b["id"], "label": b["label"], "area": b["area"], "hours": b["hours"]} for b in SITE["branches"]]
+    return json.dumps(data, ensure_ascii=False)
+
+
+# ---------------------------------------------------------------- yapısal veri
+
+def optician_ld(b: dict) -> dict:
+    spec = []
+    for d, _, en in DAYS:
+        h = b["hours"][d]
+        if h:
+            spec.append({"@type": "OpeningHoursSpecification", "dayOfWeek": en, "opens": h[0], "closes": h[1]})
+    return {
+        "@type": "Optician",
+        "@id": f"{DOMAIN}/{branch_url(b)}#sube",
+        "name": b["googleName"],
+        "url": f"{DOMAIN}/{branch_url(b)}",
+        "telephone": b["tel"],
+        "image": f"{DOMAIN}/assets/foto/sube-{b['no']}.webp",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": f"{b['neighborhood']} {b['street']}",
+            "addressLocality": b["district"],
+            "addressRegion": b["city"],
+            "postalCode": b["postal"],
+            "addressCountry": "TR",
+        },
+        "geo": {"@type": "GeoCoordinates", "latitude": b["lat"], "longitude": b["lng"]},
+        "hasMap": f"https://maps.google.com/?cid={b['cid']}",
+        "openingHoursSpecification": spec,
+        "parentOrganization": {"@id": f"{DOMAIN}/#isletme"},
+    }
+
+
+def org_ld() -> dict:
+    return {
+        "@type": "Organization",
+        "@id": f"{DOMAIN}/#isletme",
+        "name": SITE["name"],
+        "url": f"{DOMAIN}/",
+        "logo": f"{DOMAIN}/assets/img/logo.svg",
+        "foundingDate": str(SITE["founded"]),
+        "founder": {"@type": "Person", "name": SITE["founder"]},
+        "email": SITE["email"],
+        "areaServed": "Muğla",
+        "subOrganization": [{"@id": f"{DOMAIN}/{branch_url(b)}#sube"} for b in SITE["branches"]],
+    }
+
+
+def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> str:
+    graph = [org_ld()]
+    if kind == "all":
+        graph += [optician_ld(b) for b in SITE["branches"]]
+    elif kind == "branch" and branch:
+        graph.append(optician_ld(branch))
+    if meta and meta.get("kirinti"):
+        yol = [("Ana sayfa", "/"), ("Camlar", "/camlar/"), (meta["kirinti"], meta["path"])]
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": ad, "item": DOMAIN + u} for i, (ad, u) in enumerate(yol, 1)]})
+    if meta and meta.get("sss"):
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in meta["sss"]]})
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
+# ---------------------------------------------------------------- sayfa üretimi
+
+NAV = ["anasayfa", "camlar", "subeler", "hakkimizda", "iletisim"]
+
+
+def out_file(path: str) -> Path:
+    if path.endswith(".html"):
+        return OUT / path.lstrip("/")
+    return OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
+
+
+def root_prefix(path: str) -> str:
+    if path.endswith(".html"):
+        depth = path.strip("/").count("/")
+    else:
+        depth = len([p for p in path.strip("/").split("/") if p])
+    return "../" * depth
+
+
+def kesme_isareti(html):
+    """Görünen metindeki düz kesme işaretini (') tipografik olana (’) çevirir."""
+    parcalar = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->|<[^>]+>)", html, flags=re.S)
+    return "".join(p if p.startswith("<") else re.sub(r"(?<=\w)(?:'|&#x27;|&#39;)(?=\w)", "’", p) for p in parcalar)
+
+
+def build_page(meta: dict, body: str, extra: dict | None = None, where: str = "") -> tuple[Path, str]:
+    path = meta["path"]
+    root = root_prefix(path)
+    if path == "/404.html":
+        root = "/"  # 404 her derinlikte gösterilir; mutlak yol gerekir
+    ctx = {
+        "root": root,
+        "title": esc(meta["title"]),
+        "description": esc(meta["description"]),
+        "canonical": f"{DOMAIN}{path}" if path != "/404.html" else f"{DOMAIN}/",
+        "robots": "noindex" if meta.get("noindex") else "index, follow",
+        "year": "2026",
+        "founded": str(SITE["founded"]),
+        "years": str(2026 - SITE["founded"]),
+        "whatsapp": SITE["whatsapp"],
+        "whatsappDisplay": SITE["whatsappDisplay"],
+        "email": SITE["email"],
+        "hat": hat(root),
+        "sube_kartlari": sube_kartlari(root),
+        "footer_subeler": footer_branches(root),
+        "sube_verisi": branch_data_json(),
+        "jsonld": jsonld(meta.get("jsonld", "org"), meta=meta),
+        "page_scripts": "".join(
+            f'<script src="{root}assets/js/{s}" defer></script>' for s in meta.get("scripts", [])
+        ),
+        "page_styles": "".join(
+            f'<link rel="stylesheet" href="{root}assets/css/{s}">' for s in meta.get("styles", [])
+        ),
+        "body_class": meta.get("bodyClass", ""),
+    }
+    # src/parcalar/ad-soyad.html  ->  {{inc_ad_soyad}}
+    parcalar = SRC / "parcalar"
+    if parcalar.exists():
+        for p in parcalar.glob("*.html"):
+            ctx["inc_" + p.stem.replace("-", "_")] = p.read_text("utf-8")
+    for n in NAV:
+        ctx[f"nav_{n}"] = ' aria-current="page"' if meta.get("nav") == n else ""
+    for b in SITE["branches"]:
+        p = f"b{b['no']}_"
+        ctx[p + "url"] = root + branch_url(b)
+        ctx[p + "label"] = esc(b["label"])
+        ctx[p + "area"] = esc(b["area"])
+        ctx[p + "phone"] = esc(b["phone"])
+        ctx[p + "tel"] = b["tel"]
+        ctx[p + "dir"] = esc(maps_dir(b))
+        ctx[p + "durum"] = status_span(b)
+    if extra:
+        ctx.update(extra)
+    page = (
+        partial("head.html")
+        + partial("header.html")
+        + body
+        + partial("footer.html")
+    )
+    return out_file(path), kesme_isareti(render(page, ctx, where))
+
+
+def main(temiz: bool = True, sessiz: bool = False) -> int:
+    # temiz=True: docs/ silinip baştan yazılır (yayın öncesi).
+    # Geliştirme sunucusu temiz=False kullanır; dosyalar üzerine yazılır.
+    if temiz and OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
+
+    written = []
+    for f in sorted((SRC / "pages").glob("*.html")):
+        meta, body = read_page(f)
+        if f.name == "_sube.html":
+            for b in SITE["branches"]:
+                m = dict(meta)
+                m["path"] = f"/{branch_url(b)}"
+                m["title"] = meta["title"].replace("%label%", b["label"]).replace("%area%", b["area"])
+                m["description"] = (
+                    meta["description"].replace("%label%", b["label"]).replace("%area%", b["area"])
+                    .replace("%short%", b["short"])
+                )
+                others = [o for o in SITE["branches"] if o["id"] != b["id"]]
+                extra = {
+                    "s_label": esc(b["label"]),
+                    "s_area": esc(b["area"]),
+                    "s_no": str(b["no"]),
+                    "s_where": esc(b["where"]),
+                    "s_note": esc(b["note"]),
+                    "s_address": esc(full_address(b)),
+                    "s_phone": esc(b["phone"]),
+                    "s_tel": b["tel"],
+                    "s_durum": status_span(b),
+                    "s_saatler": hours_rows(b),
+                    "s_dir": esc(maps_dir(b)),
+                    "s_place": esc(maps_place(b)),
+                    "s_apple": esc(apple_maps(b)),
+                    "s_review": esc(review_url(b)),
+                    "s_embed": esc(f"https://maps.google.com/maps?q={b['lat']},{b['lng']}&z=17&output=embed"),
+                    "s_tabela": f'<img class="tabela-gorsel" src="{root_prefix(m["path"])}assets/img/tabela-{b["no"]}.svg" alt="{esc(b["label"])} tabelası" width="1200" height="300">',
+                    "s_foto": f'<img src="{root_prefix(m["path"])}assets/foto/sube-{b["no"]}.webp" width="1200" height="800" alt="{esc(b["label"])} {esc(b["area"])} mağazasının önü">',
+                    "s_wa_text": esc(f"Merhaba, web sitenizden yazıyorum. {b['label']} ({b['area']}) hakkında bilgi almak istiyorum."),
+                    "s_digerleri": "".join(
+                        f'<li><a href="{root_prefix(m["path"])}{branch_url(o)}">{esc(o["label"])}</a> <span>{esc(o["area"])}, {esc(o["short"])}</span></li>'
+                        for o in others
+                    ),
+                    "jsonld": jsonld("branch", b),
+                }
+                target, out = build_page(m, body, extra, f"{f.name}/{b['id']}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(out, "utf-8")
+                written.append(target)
+            continue
+        target, out = build_page(meta, body, None, f.name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(out, "utf-8")
+        written.append(target)
+
+    # site haritası ve robots.txt
+    urls = []
+    for t in written:
+        rel = t.relative_to(OUT).as_posix()
+        if rel == "404.html":
+            continue
+        loc = "/" + rel.removesuffix("index.html")
+        urls.append(f"  <url><loc>{DOMAIN}{loc}</loc><lastmod>{SITE['updated']}</lastmod></url>")
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n",
+        "utf-8",
+    )
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", "utf-8")
+    (OUT / ".nojekyll").write_text("", "utf-8")
+    # GitHub Pages'in özel alan adı ve IndexNow (Bing, Yandex) doğrulama dosyası (gizli değildir)
+    (OUT / "CNAME").write_text(DOMAIN.split("//")[1] + "\n", "utf-8")
+    (OUT / f"{SITE['indexnow']}.txt").write_text(SITE["indexnow"], "utf-8")
+
+    if not sessiz:
+        for t in written:
+            print("yazıldı:", t.relative_to(ROOT).as_posix())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
