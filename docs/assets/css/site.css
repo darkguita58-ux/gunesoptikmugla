@@ -171,7 +171,7 @@ a:hover { color: var(--kirmizi); text-decoration-thickness: 2px; }
 .ana-menu ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; }
 .ana-menu li + li { margin-top: 0; }
 .ana-menu a {
-  display: block; padding: .5rem .8rem; border-radius: var(--r-hap);
+  display: block; white-space: nowrap; padding: .5rem .8rem; border-radius: var(--r-hap);
   color: var(--murekkep); text-decoration: none; font-weight: 600; font-size: .94rem;
   transition: background var(--gecis), color var(--gecis);
 }
@@ -208,10 +208,10 @@ a:hover { color: var(--kirmizi); text-decoration-thickness: 2px; }
 .menu-dugme[aria-expanded="true"] .menu-cizgi::before { transform: translateY(6px) rotate(45deg); }
 .menu-dugme[aria-expanded="true"] .menu-cizgi::after { transform: translateY(-6px) rotate(-45deg); }
 
-@media (min-width: 1001px) {
+@media (min-width: 1121px) {
   .yazi-etiket { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   .menu-dugme { display: inline-flex; }
   .ana-menu {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
