@@ -78,3 +78,52 @@
 .as-sgk p { color: var(--metin-2); margin: 0; }
 .as-tabela { grid-column: 1 / -1; width: 100%; }
 @media (max-width: 760px) { .as-hakkinda { grid-template-columns: minmax(0, 1fr); gap: var(--a-6); } }
+
+/* ---------- Açılış: gözlük takılır, sayfa netleşir (oturumda bir kez) ---------- */
+.ac { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; }
+.ac-bulanik { position: absolute; inset: 0; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); animation: ac-guvence .5s 5s forwards; }
+@keyframes ac-guvence { to { opacity: 0; visibility: hidden; } } /* betik çalışmazsa sayfa bulanık kalmasın */
+.ac-gozluk { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; opacity: 0; will-change: transform; filter: drop-shadow(0 18px 22px rgba(30, 33, 36, .35)); }
+
+/* ---------- Yüz şekilleri bandı ---------- */
+.as-yuzler { padding-block: clamp(3.25rem, 2rem + 5vw, 6rem) 0; }
+.as-yuz-bas { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 2rem; margin-bottom: 1.8rem; }
+.as-yuz-bas h2, .as-yuz-bas p { margin: 0; } .as-yuz-bas p { color: var(--metin-2); font-size: 1.08rem; }
+.as-yuzler ul { list-style: none; margin: 0 0 1.8rem; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow-x: auto; scrollbar-width: none; }
+.as-yuzler li { margin: 0; }
+.as-yuzler li a { position: relative; display: block; overflow: hidden; }
+.as-yuzler li img { width: 100%; aspect-ratio: 6 / 7; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.as-yuzler li a:hover img { transform: scale(1.04); }
+.as-yuzler li span { position: absolute; left: .9rem; bottom: .8rem; padding: .35rem .9rem; border-radius: var(--r-hap); background: #fff; color: var(--murekkep); font-weight: 700; font-size: .95rem; }
+.as-yuzler li a:focus-visible { outline-offset: -4px; }
+@media (max-width: 900px) { .as-yuzler ul { grid-template-columns: repeat(6, 44vw); scroll-snap-type: x proximity; } .as-yuzler li { scroll-snap-align: start; } }
+
+/* Ürünler: ilk fotoğraf büyük */
+@media (min-width: 901px) {
+  .as-raf-buyuk { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 1.8rem; }
+  .as-raf-buyuk li:first-child { grid-row: 1 / 3; display: flex; flex-direction: column; }
+  .as-raf-buyuk li:first-child picture { flex: 1; min-height: 0; height: 0; margin-bottom: 1rem; }
+  .as-raf-buyuk li:first-child img { height: 100%; aspect-ratio: auto; margin: 0; }
+  .as-raf-buyuk li:nth-child(2) { grid-column: 2 / 4; }
+  .as-raf-buyuk li:nth-child(2) img { aspect-ratio: 2 / 1; }
+  .as-raf-buyuk li:first-child h3 { font-size: var(--t-2); }
+}
+
+/* ---------- Gözlük nasıl hazırlanır ---------- */
+.as-hazir { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.75rem, 1rem + 3vw, 4.5rem); align-items: center; }
+.as-hazir-foto { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-buyuk); overflow: hidden; background: var(--vitrin); }
+.as-hazir-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.as-hazir-foto img.secili { opacity: 1; }
+.as-hazir ol { list-style: none; margin: 0; padding: 0; counter-reset: a; }
+.as-hazir li { counter-increment: a; position: relative; margin: 0; padding: .95rem 0 .95rem 3.6rem; cursor: pointer; }
+.as-hazir li::before { content: counter(a); position: absolute; left: 0; top: .8rem; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--murekkep); background: #fff; font: 700 1.05rem/1 var(--f-baslik); transition: background var(--gecis), color var(--gecis), border-color var(--gecis); z-index: 1; }
+.as-hazir li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.15rem - 1px); top: 3.1rem; bottom: -.8rem; width: 2px; background: var(--cizgi); }
+.as-hazir li.secili::before { background: var(--kirmizi); border-color: var(--kirmizi); color: #fff; }
+.as-hazir li h3 { font-size: var(--t-1); margin-bottom: .2rem; } .as-hazir li p { margin: 0; color: var(--metin-2); }
+.as-hazir li img { display: none; }
+.as-teslim { padding-bottom: clamp(3.25rem, 2rem + 5vw, 6.5rem); }
+@media (max-width: 900px) {
+  .as-hazir { grid-template-columns: minmax(0, 1fr); } .as-hazir-foto { display: none; }
+  .as-hazir li { padding-bottom: 1.8rem; cursor: auto; } .as-hazir li img { display: block; border-radius: var(--r-orta); margin-bottom: .9rem; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  .as-hazir li.secili::before { background: #fff; border-color: var(--murekkep); color: var(--murekkep); }
+}

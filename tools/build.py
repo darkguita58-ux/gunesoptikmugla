@@ -26,6 +26,9 @@ for _akis in (sys.stdout, sys.stderr):  # Windows konsolunda Türkçe karakterle
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT / "docs"
+TASLAK = ROOT / "taslak"      # onaylanmamış sayfalar: depoya ve yayına girmez, yalnızca önizlemede görünür
+ONIZLEME = ROOT / "onizleme"  # tools/serve.py çıktısı
+_taslakla = False
 
 SITE = json.loads((SRC / "site.json").read_text("utf-8"))
 DOMAIN = SITE["domain"].rstrip("/")
@@ -259,7 +262,7 @@ def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> s
 
 # ---------------------------------------------------------------- sayfa üretimi
 
-NAV = ["anasayfa", "camlar", "subeler", "hakkimizda", "iletisim"]
+NAV = ["anasayfa", "camlar", "cerceve", "subeler", "hakkimizda", "iletisim"]
 
 
 def out_file(path: str) -> Path:
@@ -328,6 +331,13 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
         ctx[p + "tel"] = b["tel"]
         ctx[p + "dir"] = esc(maps_dir(b))
         ctx[p + "durum"] = status_span(b)
+    ctx["nav_taslaklar"] = ""
+    if _taslakla:
+        for f in sorted((TASLAK / "pages").glob("*.html")):
+            m, _ = read_page(f)
+            if m.get("menu"):
+                secili = ' aria-current="page"' if m["path"] == path else ""
+                ctx["nav_taslaklar"] += f'<li><a href="{root}{m["path"].lstrip("/")}"{secili}>{esc(m["menu"])}</a></li>'
     if extra:
         ctx.update(extra)
     page = (
@@ -339,18 +349,26 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
     return out_file(path), kesme_isareti(render(page, ctx, where))
 
 
-def main(temiz: bool = True, sessiz: bool = False) -> int:
+def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> int:
+    # onizleme=True: taslaklar dahil, docs/ yerine onizleme/ klasörüne yazar.
+    global OUT, _taslakla
+    OUT, _taslakla = (ONIZLEME, True) if onizleme else (ROOT / "docs", False)
     # temiz=True: docs/ silinip baştan yazılır (yayın öncesi).
     # Geliştirme sunucusu temiz=False kullanır; dosyalar üzerine yazılır.
     if temiz and OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
+    if onizleme and (TASLAK / "assets").exists():
+        shutil.copytree(TASLAK / "assets", OUT / "assets", dirs_exist_ok=True)
     if (SRC / "kok").exists():  # arama motoru doğrulama dosyaları; silinirse doğrulama düşer
         shutil.copytree(SRC / "kok", OUT, dirs_exist_ok=True)
 
     written = []
-    for f in sorted((SRC / "pages").glob("*.html")):
+    sayfalar = sorted((SRC / "pages").glob("*.html"))
+    if onizleme:
+        sayfalar += sorted((TASLAK / "pages").glob("*.html"))
+    for f in sayfalar:
         meta, body = read_page(f)
         if f.name == "_sube.html":
             for b in SITE["branches"]:

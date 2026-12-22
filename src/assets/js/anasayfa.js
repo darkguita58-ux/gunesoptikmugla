@@ -1,3 +1,51 @@
+/* Açılış: sayfa kısa süre bulanık durur, alttan gelen gözlük takılınca netleşir.
+   Oturumda bir kez oynar; dokunma, tuş ya da kaydırma hemen bitirir. Yeniden görmek için: /?acilis */
+(function () {
+  'use strict';
+  var ac = document.getElementById('ac'), veri = document.getElementById('ac-veri');
+  if (!ac || ac.hidden) return;
+  if (!veri) { ac.remove(); return; }
+  var V = JSON.parse(veri.textContent), bul = ac.querySelector('.ac-bulanik'), goz = ac.querySelector('.ac-gozluk');
+  var BEKLE = 850, GEL = 850, TAK = 950, bas = 0, bitti = false;
+  function yumusak(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function cikis(t) { return 1 - Math.pow(1 - t, 3); }
+  function ara(t, a, b) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }
+  function son() {
+    if (bitti) return; bitti = true;
+    try { sessionStorage.setItem('go-acilis', '1'); } catch (e) { /* gizli sekme */ }
+    ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (o) { removeEventListener(o, son); });
+    ac.remove();
+  }
+  function kare(simdi) {
+    if (bitti) return;
+    if (!bas) bas = simdi;
+    var t = simdi - bas, W = innerWidth, H = innerHeight;
+    var g = cikis(ara(t, BEKLE, BEKLE + GEL)), k = yumusak(ara(t, BEKLE + GEL, BEKLE + GEL + TAK));
+    var en0 = Math.min(W * (W < 700 ? 1.02 : .86), H * 1.35), en = en0 * (1 + 2.3 * k), boy = en * V.oran;
+    var x = (W - en) / 2, y = (H * .5 - boy * .45) + (1 - g) * H * .78, don = (1 - g) * -5 * Math.PI / 180;
+    var cs = Math.cos(don), sn = Math.sin(don), mx = W / 2, my = y + boy / 2;
+    // Camların içi net kalsın: bulanık katmanda gözlükle birlikte hareket eden iki delik
+    var yol = 'M0 0H' + W + 'V' + H + 'H0Z';
+    if (g > 0) V.cam.forEach(function (c) {
+      yol += c.map(function (n, i) {
+        var a = x + n[0] * en - mx, b = y + n[1] * boy - my;
+        return (i ? 'L' : 'M') + (mx + a * cs - b * sn).toFixed(1) + ' ' + (my + a * sn + b * cs).toFixed(1);
+      }).join('') + 'Z';
+    });
+    bul.style.clipPath = 'path(evenodd,"' + yol + '")';
+    bul.style.opacity = 1 - ara(k, .45, 1);
+    goz.style.width = en0 + 'px';
+    goz.style.transform = 'translate(' + mx + 'px,' + my + 'px) rotate(' + don + 'rad) scale(' + en / en0 + ') translate(' + -en0 / 2 + 'px,' + -en0 * V.oran / 2 + 'px)';
+    goz.style.opacity = Math.min(ara(g, 0, .12), 1 - ara(k, .5, .95));
+    if (t >= BEKLE + GEL + TAK) son(); else requestAnimationFrame(kare);
+  }
+  ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (o) { addEventListener(o, son, { passive: true }); });
+  // Fotoğraf hazır değilse en çok 1,5 saniye beklenir, sonra vazgeçilir
+  var hazir = goz.decode ? goz.decode() : Promise.resolve();
+  Promise.race([hazir.then(function () { return true; }), new Promise(function (r) { setTimeout(r, 1500, false); })])
+    .then(function (v) { if (v) requestAnimationFrame(kare); else son(); }, son);
+})();
+
 /* Giriş sahnesi: deneme camını göz tablosunun üzerinde gezdirir */
 (function () {
   'use strict';
@@ -88,4 +136,20 @@
   // Önce sayfa açılsın, cam sonra gezinmeye başlasın
   function izle() { new IntersectionObserver(function (k) { gorunur = k[0].isIntersecting; baslat(); }).observe(sahne); }
   if (document.readyState === 'complete') setTimeout(izle, 1200); else addEventListener('load', function () { setTimeout(izle, 1200); });
+})();
+
+/* Gözlüğün hazırlanışı: adımlar sırayla ilerler, kişi seçince durur */
+(function () {
+  'use strict';
+  var kap = document.getElementById('as-hazir');
+  if (!kap) return;
+  var foto = kap.querySelectorAll('.as-hazir-foto img'), adim = kap.querySelectorAll('li'), i = 0, saat = 0;
+  function sec(n) { i = n; [foto, adim].forEach(function (l) { l.forEach(function (e, k) { e.classList.toggle('secili', k === n); }); }); }
+  function dur() { clearInterval(saat); saat = 0; }
+  adim.forEach(function (e, n) { e.addEventListener('click', function () { bitti = true; dur(); sec(n); }); e.addEventListener('pointerenter', function (o) { if (o.pointerType === 'mouse') { bitti = true; dur(); sec(n); } }); });
+  var bitti = matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px)').matches;
+  new IntersectionObserver(function (k) {
+    dur();
+    if (k[0].isIntersecting && !bitti) saat = setInterval(function () { if (i < adim.length - 1) sec(i + 1); else { bitti = true; dur(); } }, 3200);
+  }, { threshold: .5 }).observe(kap);
 })();

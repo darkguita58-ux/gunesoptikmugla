@@ -1,0 +1,143 @@
+---
+{"title": "Yüz şekline göre gözlük çerçevesi seçimi | Güneş Optik Muğla", "description": "Yuvarlak, oval, kare, kalp, uzun ve elmas yüzlere uygun gözlük çerçeveleri. Yüz şeklinizi bulun, çerçeveleri fotoğraf üzerinde karşılaştırın, doğru ölçüyü öğrenin.", "path": "/cerceve-secimi/", "nav": "cerceve", "jsonld": "org", "styles": ["cerceve.css"], "scripts": ["cerceve-veri.js", "cerceve.js"], "sss": [["Hangi yüz şekline hangi gözlük uygundur?", "Genel yaklaşım, yüz hatlarıyla çerçeve biçimi arasında karşıtlık kurmaktır. Yuvarlak yüzlerde köşeli, köşeli yüzlerde yuvarlak hatlı çerçeveler daha dengeli durur. Uzun yüzlerde cam yüksekliği fazla olan, kalp ve elmas yüzlerde altı yumuşak dönen çerçeveler tercih edilir."], ["Yüz şeklime uymayan bir çerçeve kullanabilir miyim?", "Evet. Yüz şekli bir başlangıç noktasıdır, kural değildir. Çerçevenin genişliği, burun köprüsüne oturuşu ve reçeteye uygunluğu biçiminden daha belirleyicidir."], ["Gözlüğümün ölçüsünü nereden öğrenebilirim?", "Ölçüler çoğunlukla sapın iç yüzünde yazar. Örneğin 52□18 140 ifadesinde 52 cam genişliğini, 18 köprü mesafesini, 140 sap uzunluğunu milimetre olarak gösterir."], ["Yüksek numarada hangi çerçeve seçilmelidir?", "Yüksek eksi numaralarda cam genişliği küçük, yuvarlak hatlı çerçeveler kenar kalınlığını azaltır. Göz bebeğinin camın ortasına yakın kalması da kalınlığı ve ağırlığı düşürür."], ["Progresif cam için çerçeve nasıl olmalıdır?", "Uzak, ara ve yakın bölgelerin sığabilmesi için cam yüksekliği yeterli olmalıdır. Çok alçak çerçevelerde yakın bölgesi daralır."]]}
+---
+<section class="cs-giris"><div class="kap">
+  <div class="cs-ust">
+    <h1 class="b-1">Yüz şeklinize uygun çerçeve</h1>
+    <p class="giris">Yüz şeklini seçin, çerçeveleri fotoğraf üzerinde karşılaştırın. Kamera kullanılmaz, fotoğraf yüklemeniz gerekmez.</p>
+  </div>
+
+  <div class="cs-alan" id="cs">
+    <div class="cs-sahne-kap">
+      <figure class="cs-sahne" id="cs-sahne" role="img" aria-label="Seçilen yüz şekline sahip bir kişi ve üzerinde seçilen çerçeve">
+        <img class="cs-yuz" src="{{root}}assets/foto/yuz/k-oval.webp" width="896" height="1088" alt="" fetchpriority="high">
+        <svg class="cs-cizim" viewBox="0 0 896 1088" aria-hidden="true"></svg>
+        <div class="cs-gozluk" aria-hidden="true"><img src="{{root}}assets/foto/yuz/c-klasik.webp" alt=""></div>
+      </figure>
+      <div class="cs-sahne-alt">
+        <button class="cs-dur" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="cs-dur-ikon" d="M5 3h4v14H5zM11 3h4v14h-4z" fill="currentColor"/></svg><span>Durdur</span></button>
+        <label class="anahtar"><input type="checkbox" id="cs-cizgi" checked><span class="anahtar-ray" aria-hidden="true"></span>Yüz çizgileri</label>
+      </div>
+    </div>
+
+    <div class="cs-secim">
+      <div class="segment cs-cins" role="radiogroup" aria-label="Fotoğraf">
+        <label><input type="radio" name="cs-cins" value="k" checked><span>Kadın</span></label>
+        <label><input type="radio" name="cs-cins" value="e"><span>Erkek</span></label>
+      </div>
+      <fieldset class="cs-sekiller">
+        <legend>Yüz şekli</legend>
+        <label><input type="radio" name="cs-sekil" value="oval" checked><span><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 3C10 3 6 11 6 20c0 13 7 25 14 25s14-12 14-25C34 11 30 3 20 3Z"/></svg>Oval</span></label>
+        <label><input type="radio" name="cs-sekil" value="yuvarlak"><span><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 5C9 5 3 14 3 24s6 19 17 19 17-9 17-19S31 5 20 5Z"/></svg>Yuvarlak</span></label>
+        <label><input type="radio" name="cs-sekil" value="kare"><span><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 4C9 4 4 8 4 16v15c0 5 7 13 11 13h10c4 0 11-8 11-13V16C36 8 31 4 20 4Z"/></svg>Kare</span></label>
+        <label><input type="radio" name="cs-sekil" value="kalp"><span><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 4C9 4 3 9 3 17c0 12 11 28 17 28s17-16 17-28c0-8-6-13-17-13Z"/></svg>Kalp</span></label>
+        <label><input type="radio" name="cs-sekil" value="uzun"><span><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 1C11 1 8 7 8 15v17c0 7 6 15 12 15s12-8 12-15V15C32 7 29 1 20 1Z"/></svg>Uzun</span></label>
+        <label><input type="radio" name="cs-sekil" value="elmas"><span><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 3c-6 0-9 4-11 9L3 23c0 6 11 22 17 22s17-16 17-22l-6-11c-2-5-5-9-11-9Z"/></svg>Elmas</span></label>
+      </fieldset>
+      <div class="cs-metin" aria-live="polite">
+        <h2 class="b-3" id="cs-ad">Oval yüz</h2>
+        <p id="cs-tanim">Yüzün boyu eninden biraz uzundur, alın çeneden hafifçe geniştir ve çene yumuşak döner.</p>
+        <p id="cs-oneri">Oranlar dengeli olduğundan çoğu çerçeve biçimi uyum sağlar. Çerçevenin yüzle aynı genişlikte olması yeterlidir.</p>
+      </div>
+      <fieldset class="cs-cerceveler">
+        <legend>Çerçeveyi değiştirin</legend>
+        <div id="cs-liste"></div>
+      </fieldset>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum bolum-vitrin" id="bul"><div class="kap cs-bul">
+  <div class="cs-bul-bas">
+    <h2 class="b-2">Yüz şeklinizi bulun</h2>
+    <p class="giris">Aynanın karşısına geçin, saçınızı geriye alın ve üç soruyu yanıtlayın.</p>
+  </div>
+  <form id="cs-soru">
+    <fieldset><legend>Yüzünüzün boyu, eninden belirgin biçimde uzun mu?</legend><div class="cipler">
+      <label class="cip"><input type="radio" name="boy" value="esit"><span>Hemen hemen eşit</span></label>
+      <label class="cip"><input type="radio" name="boy" value="biraz"><span>Biraz uzun</span></label>
+      <label class="cip"><input type="radio" name="boy" value="uzun"><span>Belirgin uzun</span></label></div></fieldset>
+    <fieldset><legend>Yüzünüzün en geniş yeri neresi?</legend><div class="cipler">
+      <label class="cip"><input type="radio" name="en" value="alin"><span>Alın</span></label>
+      <label class="cip"><input type="radio" name="en" value="elmacik"><span>Elmacık kemikleri</span></label>
+      <label class="cip"><input type="radio" name="en" value="ayni"><span>Alın ve çene aynı genişlikte</span></label></div></fieldset>
+    <fieldset><legend>Çene hattınız nasıl?</legend><div class="cipler">
+      <label class="cip"><input type="radio" name="cene" value="yumusak"><span>Yumuşak ve yuvarlak</span></label>
+      <label class="cip"><input type="radio" name="cene" value="koseli"><span>Geniş ve köşeli</span></label>
+      <label class="cip"><input type="radio" name="cene" value="sivri"><span>Dar ve sivri</span></label></div></fieldset>
+    <div class="cs-sonuc" id="cs-sonuc" aria-live="polite" hidden>
+      <p><strong></strong> <span></span></p>
+      <a class="dugme dugme-birincil" href="#cs">Uygun çerçeveleri görün</a>
+    </div>
+  </form>
+</div></section>
+
+<section class="bolum" id="olcu"><div class="kap">
+  <div class="bolum-bas"><h2 class="b-2">Biçim kadar ölçü de önemlidir</h2><p class="giris">Aynı çerçeve, ölçüsü değiştiğinde yüzde bambaşka durur. Sürgüyü hareket ettirin.</p></div>
+  <div class="cs-olcu">
+    <figure class="cs-sahne cs-sahne-olcu" id="cs-olcu-sahne" role="img" aria-label="Çerçeve genişliğinin yüzdeki etkisi">
+      <img class="cs-yuz" src="{{root}}assets/foto/yuz/e-oval.webp" width="896" height="1088" alt="" loading="lazy">
+      <svg class="cs-cizim" viewBox="0 0 896 1088" aria-hidden="true"></svg>
+      <div class="cs-gozluk" aria-hidden="true"><img src="{{root}}assets/foto/yuz/c-klasik.webp" alt="" loading="lazy"></div>
+    </figure>
+    <div>
+      <div class="surgu-alan">
+        <div class="surgu-bas"><label for="cs-en">Çerçeve genişliği</label><output class="surgu-deger" for="cs-en" id="cs-en-d">Dengeli</output></div>
+        <input class="surgu" type="range" id="cs-en" min="78" max="126" value="100">
+        <div class="surgu-olcek"><span>Dar</span><span>Geniş</span></div>
+      </div>
+      <p class="cs-olcu-yazi" id="cs-olcu-yazi" aria-live="polite"></p>
+      <dl class="cs-kontrol">
+        <div><dt>Genişlik</dt><dd>Çerçeve, yüzün en geniş yeriyle aynı hizada bitmelidir.</dd></div>
+        <div><dt>Göz merkezi</dt><dd>Göz bebekleri camların ortasına yakın olmalıdır.</dd></div>
+        <div><dt>Köprü</dt><dd>Çerçeve burna eşit oturmalı, kaymamalı ve iz yapmamalıdır.</dd></div>
+        <div><dt>Kaş ve yanak</dt><dd>Üst hat kaşları izlemeli, gülümserken alt kenar yanağa değmemelidir.</dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum bolum-vitrin" id="sayilar"><div class="kap">
+  <div class="bolum-bas"><h2 class="b-2">Sapın içindeki sayılar</h2><p class="giris">Rahat ettiğiniz bir gözlüğünüz varsa ölçülerini sapın iç yüzünden okuyabilir, yeni çerçeve seçerken kullanabilirsiniz.</p></div>
+  <figure class="cs-sayi">
+    <div class="cs-sayi-foto">
+      <img src="{{root}}assets/foto/yuz/c-klasik.webp" alt="Çerçeve üzerinde cam genişliği ve köprü ölçüleri" loading="lazy">
+      <svg viewBox="0 0 1000 400" aria-hidden="true" id="cs-sayi-svg"></svg>
+    </div>
+    <div class="cs-sap" aria-hidden="true"><button type="button" data-o="cam" tabindex="-1">52</button><i>□</i><button type="button" data-o="kopru" tabindex="-1">18</button><button type="button" data-o="sap" tabindex="-1">140</button></div>
+    <dl>
+      <div><dt>52</dt><dd><strong>Cam genişliği.</strong> Tek camın yatay ölçüsü, milimetre.</dd></div>
+      <div><dt>18</dt><dd><strong>Köprü.</strong> İki cam arasındaki mesafe, burna oturuşu belirler.</dd></div>
+      <div><dt>140</dt><dd><strong>Sap uzunluğu.</strong> Menteşeden sapın ucuna kadar olan ölçü.</dd></div>
+    </dl>
+  </figure>
+</div></section>
+
+<section class="bolum" id="recete"><div class="kap">
+  <div class="bolum-bas"><h2 class="b-2">Reçeteniz de seçimi etkiler</h2></div>
+  <div class="cs-recete">
+    <div><h3 class="b-4">Yüksek eksi numara</h3><p>Küçük ve yuvarlak hatlı çerçeveler kenar kalınlığını azaltır. Kalın kemik çerçeveler camın kenarını gizler. <a href="{{root}}camlar/#inceltilmis">İnceltilmiş camlar</a></p></div>
+    <div><h3 class="b-4">Yüksek artı numara</h3><p>Camın ortası kalın olduğundan küçük ve hafif çerçeveler tercih edilir. Çok geniş çerçeve ağırlığı artırır.</p></div>
+    <div><h3 class="b-4">Progresif cam</h3><p>Üç görüş bölgesinin sığması için cam yüksekliği yeterli olmalıdır. <a href="{{root}}camlar/progresif/">Progresif camlar</a></p></div>
+    <div><h3 class="b-4">Çocuklar</h3><p>Hafif, esnek ve burna iyi oturan çerçeveler seçilmelidir. Çocuk camın üzerinden değil, içinden bakmalıdır. <a href="{{root}}camlar/cocuk-miyopi/">Miyopi camları</a></p></div>
+  </div>
+</div></section>
+
+<section class="bolum bolum-vitrin"><div class="kap">
+  <h2 class="b-2">Sık sorulan sorular</h2>
+  <div class="sss">
+    <details><summary>Hangi yüz şekline hangi gözlük uygundur?</summary><p>Genel yaklaşım, yüz hatlarıyla çerçeve biçimi arasında karşıtlık kurmaktır. Yuvarlak yüzlerde köşeli, köşeli yüzlerde yuvarlak hatlı çerçeveler daha dengeli durur. Uzun yüzlerde cam yüksekliği fazla olan, kalp ve elmas yüzlerde altı yumuşak dönen çerçeveler tercih edilir.</p></details>
+    <details><summary>Yüz şeklime uymayan bir çerçeve kullanabilir miyim?</summary><p>Evet. Yüz şekli bir başlangıç noktasıdır, kural değildir. Çerçevenin genişliği, burun köprüsüne oturuşu ve reçeteye uygunluğu biçiminden daha belirleyicidir.</p></details>
+    <details><summary>Gözlüğümün ölçüsünü nereden öğrenebilirim?</summary><p>Ölçüler çoğunlukla sapın iç yüzünde yazar. Örneğin 52□18 140 ifadesinde 52 cam genişliğini, 18 köprü mesafesini, 140 sap uzunluğunu milimetre olarak gösterir.</p></details>
+    <details><summary>Yüksek numarada hangi çerçeve seçilmelidir?</summary><p>Yüksek eksi numaralarda cam genişliği küçük, yuvarlak hatlı çerçeveler kenar kalınlığını azaltır. Göz bebeğinin camın ortasına yakın kalması da kalınlığı ve ağırlığı düşürür.</p></details>
+    <details><summary>Progresif cam için çerçeve nasıl olmalıdır?</summary><p>Uzak, ara ve yakın bölgelerin sığabilmesi için cam yüksekliği yeterli olmalıdır. Çok alçak çerçevelerde yakın bölgesi daralır.</p></details>
+  </div>
+  <p class="kucuk cs-not">Fotoğraflardaki kişiler ve çerçeveler temsilîdir, yapay zekâ ile hazırlanmıştır. Mağazalarımızdaki modeller farklılık gösterebilir.</p>
+</div></section>
+
+<section class="bant">
+  <div class="kap">
+    <div><h2>Çerçeveleri mağazamızda deneyin</h2><p>Yüzünüze ve reçetenize uygun çerçeve seçiminde şubelerimizde destek verilir.</p></div>
+    <a class="dugme dugme-ters" href="{{root}}subeler/">Şubelerimiz</a>
+  </div>
+</section>

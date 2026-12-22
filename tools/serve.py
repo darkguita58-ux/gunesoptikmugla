@@ -1,6 +1,7 @@
 """Geliştirme sunucusu: http://localhost:8848
 
 src/ altında bir dosya değiştiyse, sayfa istendiğinde site otomatik yeniden derlenir.
+taslak/ klasöründeki onaylanmamış sayfalar yalnızca burada görünür (çıktı: onizleme/).
 Kullanım:  python tools/serve.py
 """
 from __future__ import annotations
@@ -24,9 +25,10 @@ _son = 0.0
 
 def en_yeni() -> float:
     m = 0.0
-    for p in (ROOT / "src").rglob("*"):
-        if p.is_file():
-            m = max(m, p.stat().st_mtime)
+    for kok in ("src", "taslak"):
+        for p in (ROOT / kok).rglob("*"):
+            if p.is_file():
+                m = max(m, p.stat().st_mtime)
     m = max(m, (ROOT / "tools" / "build.py").stat().st_mtime)
     return m
 
@@ -39,7 +41,7 @@ def gerekirse_derle() -> None:
             try:
                 import importlib
                 importlib.reload(build)
-                build.main(temiz=False, sessiz=True)
+                build.main(temiz=False, sessiz=True, onizleme=True)
                 _son = y
                 print(time.strftime("%H:%M:%S"), "derlendi", flush=True)
             except Exception as e:  # derleme hatası sayfayı düşürmesin
@@ -63,7 +65,7 @@ class Isleyici(http.server.SimpleHTTPRequestHandler):
 
 def main() -> None:
     gerekirse_derle()
-    handler = functools.partial(Isleyici, directory=str(ROOT / "docs"))
+    handler = functools.partial(Isleyici, directory=str(ROOT / "onizleme"))
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
     print(f"Güneş Optik: http://localhost:{PORT}", flush=True)
     srv.serve_forever()
