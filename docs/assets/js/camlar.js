@@ -14,7 +14,7 @@
     g.addEventListener('input', ciz); ciz();
   });
 
-  /* --- Size hangi gözlük lazım? --- */
+  /* --- İhtiyacınıza uygun gözlük --- */
   tum('[name="ihtiyac"]').forEach(function (r) {
     r.addEventListener('change', function () {
       tum('[data-ihtiyac]').forEach(function (p) { p.hidden = p.getAttribute('data-ihtiyac') !== r.value; });
@@ -89,7 +89,7 @@
     function metin() {
       var P = +no.value, b = Math.abs(P) * (as.checked ? 0.45 : 1);
       tek('.surgu-deger', yuz).textContent = P ? sayi(P, 2) : '0,00';
-      var g = b < 0.8 ? 'Gözler doğal boyutunda' : (b < 3 ? 'Gözler biraz ' : 'Gözler ') + (P < 0 ? 'küçük' : 'büyük') + ' görünüyor';
+      var g = b < 0.8 ? 'Gözler doğal boyutunda' : (b < 3 ? 'Gözler hafif ' : 'Gözler ') + (P < 0 ? 'küçük' : 'büyük') + ' görünüyor';
       tek('.yuz-sonuc', yuz).textContent = g + (ar.checked ? ', yansıma azaldı' : ', camda yansıma var');
       iste();
     }
@@ -221,7 +221,7 @@
     function iste() { if (!kare && veri) kare = requestAnimationFrame(ciz); }
 
     function yazi() {
-      var m = koyu ? 'Ortalık karardı ama parlama duruyor' : yer === 'koy' ? 'Parlama gitti, suyun altı görünüyor' : 'Parlama gitti, şerit çizgileri görünüyor';
+      var m = koyu ? 'Görüntü koyulaşır, parlama devam eder' : yer === 'koy' ? 'Parlama azalır, su altı daha net görünür' : 'Parlama azalır, şerit çizgileri daha net görünür';
       tek('.polar-sonuc', polar).textContent = m; iste();
     }
     function takAyar(v) { hTak = v; dug.textContent = v ? 'Gözlüğü çıkarın' : 'Gözlüğü takın'; dug.setAttribute('aria-pressed', v ? 'true' : 'false'); iste(); }
