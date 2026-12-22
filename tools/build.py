@@ -163,7 +163,7 @@ def sube_kartlari(root: str) -> str:
     for b in SITE["branches"]:
         out.append(f"""
     <li class="sube-kart">
-      <a class="sube-foto" href="{root}{branch_url(b)}" tabindex="-1" aria-hidden="true"><img src="{root}assets/foto/sube-{b['no']}.webp" width="1200" height="800" alt="" decoding="async"></a>
+      <a class="sube-foto" href="{root}{branch_url(b)}" tabindex="-1" aria-hidden="true"><img src="{root}assets/foto/sube-{b['no']}.webp" srcset="{root}assets/foto/sube-{b['no']}-640.webp 640w, {root}assets/foto/sube-{b['no']}.webp 1200w" sizes="(max-width: 760px) 92vw, 380px" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
       <div class="sube-ic">
         <h3><a href="{root}{branch_url(b)}">{esc(b['label'])}</a> <span class="hat-semt">{esc(b['area'])}</span></h3>
         <p class="sube-kisa">{esc(b['short'])}</p>
@@ -239,6 +239,9 @@ def org_ld() -> dict:
 
 def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> str:
     graph = [org_ld()]
+    if meta and meta.get("path") == "/":
+        graph.append({"@type": "WebSite", "@id": f"{DOMAIN}/#site", "name": SITE["name"], "alternateName": "Güneş Optik Muğla",
+                      "url": f"{DOMAIN}/", "inLanguage": "tr", "publisher": {"@id": f"{DOMAIN}/#isletme"}})
     if kind == "all":
         graph += [optician_ld(b) for b in SITE["branches"]]
     elif kind == "branch" and branch:

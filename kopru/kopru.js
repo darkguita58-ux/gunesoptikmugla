@@ -24,6 +24,9 @@ export default {
       const h = new URL(git, KAYNAK);
       cevap.headers.set("location", h.pathname.replace(/^\/gunesoptikmugla/, "") + h.search);
     }
+    if ((cevap.headers.get("content-type") || "").includes("text/html")) {
+      cevap.headers.set("cache-control", "public, max-age=600, no-transform"); // Cloudflare ölçüm kodu eklemesin
+    }
     cevap.headers.set("x-content-type-options", "nosniff");
     cevap.headers.set("referrer-policy", "strict-origin-when-cross-origin");
     return cevap;

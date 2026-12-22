@@ -5,6 +5,7 @@
   var mercek = document.getElementById('as-mercek');
   if (!sahne || !mercek) return;
 
+  var net = mercek.querySelector('.as-tablo-net');
   var ipucu = sahne.querySelector('.as-ipucu');
   var sabit = window.GO && window.GO.hareketAz;
   var x = 0.56, y = 0.5, hx = x, hy = y;  // şimdiki ve hedef konum
@@ -14,8 +15,11 @@
   function sinirla(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function hedef(a, b) { hx = sinirla(a, 0.1, 0.9); hy = sinirla(b, 0.1, 0.9); }
   function yaz() {
-    sahne.style.setProperty('--x', x.toFixed(4));
-    sahne.style.setProperty('--y', y.toFixed(4));
+    // Değerler yalnızca hareket eden iki öğeye yazılır; bütün çizimin stili yeniden hesaplanmaz
+    var a = (x * 100).toFixed(2) + 'cqw', b = (y * 100).toFixed(2) + 'cqh';
+    mercek.style.transform = 'translate3d(' + a + ',' + b + ',0)';
+    net.style.transformOrigin = a + ' ' + b;
+    net.style.transform = 'translate(calc(var(--cap) / 2 - ' + a + '),calc(var(--cap) / 2 - ' + b + ')) scale(.95)';
   }
   function etkilesim() {
     sonEtkilesim = performance.now();
@@ -81,5 +85,7 @@
     etkilesim();
   });
 
-  new IntersectionObserver(function (k) { gorunur = k[0].isIntersecting; baslat(); }).observe(sahne);
+  // Önce sayfa açılsın, cam sonra gezinmeye başlasın
+  function izle() { new IntersectionObserver(function (k) { gorunur = k[0].isIntersecting; baslat(); }).observe(sahne); }
+  if (document.readyState === 'complete') setTimeout(izle, 1200); else addEventListener('load', function () { setTimeout(izle, 1200); });
 })();
