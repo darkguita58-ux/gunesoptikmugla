@@ -346,6 +346,8 @@ def main(temiz: bool = True, sessiz: bool = False) -> int:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
+    if (SRC / "kok").exists():  # arama motoru doğrulama dosyaları; silinirse doğrulama düşer
+        shutil.copytree(SRC / "kok", OUT, dirs_exist_ok=True)
 
     written = []
     for f in sorted((SRC / "pages").glob("*.html")):

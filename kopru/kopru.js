@@ -29,6 +29,13 @@ export default {
     }
     cevap.headers.set("x-content-type-options", "nosniff");
     cevap.headers.set("referrer-policy", "strict-origin-when-cross-origin");
+    // no-transform Cloudflare'in sıkıştırmasını da kapatır; HTML'i burada sıkıştırıyoruz
+    if (cevap.body && cevap.status === 200 && !cevap.headers.has("content-encoding") && istek.method === "GET" &&
+        (cevap.headers.get("cache-control") || "").includes("no-transform") && /\bgzip\b/.test(istek.headers.get("accept-encoding") || "")) {
+      const h = new Headers(cevap.headers);
+      h.set("content-encoding", "gzip"); h.set("vary", "Accept-Encoding"); h.delete("content-length");
+      return new Response(cevap.body.pipeThrough(new CompressionStream("gzip")), { status: 200, headers: h, encodeBody: "manual" });
+    }
     return cevap;
   },
 };
