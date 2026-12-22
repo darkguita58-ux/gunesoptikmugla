@@ -407,8 +407,8 @@ def main(temiz: bool = True, sessiz: bool = False) -> int:
     )
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", "utf-8")
     (OUT / ".nojekyll").write_text("", "utf-8")
-    # GitHub Pages'in özel alan adı ve IndexNow (Bing, Yandex) doğrulama dosyası (gizli değildir)
-    (OUT / "CNAME").write_text(DOMAIN.split("//")[1] + "\n", "utf-8")
+    # Alan adı kopru/ içindeki Cloudflare Worker ile bağlı; bu yüzden CNAME dosyası yazılmaz.
+    # IndexNow (Bing, Yandex) doğrulama dosyası (gizli değildir)
     (OUT / f"{SITE['indexnow']}.txt").write_text(SITE["indexnow"], "utf-8")
 
     if not sessiz:
