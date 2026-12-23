@@ -249,8 +249,11 @@ def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> s
         graph += [optician_ld(b) for b in SITE["branches"]]
     elif kind == "branch" and branch:
         graph.append(optician_ld(branch))
-    if meta and meta.get("kirinti"):
-        yol = [("Ana sayfa", "/"), ("Camlar", "/camlar/"), (meta["kirinti"], meta["path"])]
+    if branch or (meta and meta.get("kirinti")):
+        if branch:
+            yol = [("Ana sayfa", "/"), ("Şubeler", "/subeler/"), (branch["area"], "/" + branch_url(branch))]
+        else:
+            yol = [("Ana sayfa", "/"), ("Camlar", "/camlar/"), (meta["kirinti"], meta["path"])]
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": ad, "item": DOMAIN + u} for i, (ad, u) in enumerate(yol, 1)]})
     if meta and meta.get("sss"):
@@ -331,6 +334,8 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
         ctx[p + "tel"] = b["tel"]
         ctx[p + "dir"] = esc(maps_dir(b))
         ctx[p + "durum"] = status_span(b)
+        sat = b["hours"]["sat"]
+        ctx[p + "cumartesi"] = "–".join(sat) if sat else "Kapalı"
     ctx["nav_taslaklar"] = ""
     if _taslakla:
         for f in sorted((TASLAK / "pages").glob("*.html")):
@@ -365,6 +370,7 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
         shutil.copytree(SRC / "kok", OUT, dirs_exist_ok=True)
 
     written = []
+    dates = {}
     sayfalar = sorted((SRC / "pages").glob("*.html"))
     if onizleme:
         sayfalar += sorted((TASLAK / "pages").glob("*.html"))
@@ -377,7 +383,7 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
                 m["title"] = meta["title"].replace("%label%", b["label"]).replace("%area%", b["area"])
                 m["description"] = (
                     meta["description"].replace("%label%", b["label"]).replace("%area%", b["area"])
-                    .replace("%short%", b["short"])
+                    .replace("%short%", b["short"]).replace("%phone%", b["phone"])
                 )
                 others = [o for o in SITE["branches"] if o["id"] != b["id"]]
                 extra = {
@@ -409,11 +415,13 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(out, "utf-8")
                 written.append(target)
+                dates[target] = m.get("updated", SITE["updated"])
             continue
         target, out = build_page(meta, body, None, f.name)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(out, "utf-8")
         written.append(target)
+        dates[target] = meta.get("updated", SITE["updated"])
 
     # site haritası ve robots.txt
     urls = []
@@ -422,7 +430,7 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
         if rel == "404.html":
             continue
         loc = "/" + rel.removesuffix("index.html")
-        urls.append(f"  <url><loc>{DOMAIN}{loc}</loc><lastmod>{SITE['updated']}</lastmod></url>")
+        urls.append(f"  <url><loc>{DOMAIN}{loc}</loc><lastmod>{dates[t]}</lastmod></url>")
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n",
