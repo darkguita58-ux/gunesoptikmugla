@@ -1,6 +1,7 @@
 /* Camlar sayfaları: fotoğraflı denemeler. Çalışırken yalnızca clip-path, transform ve opacity değişir. */
 
 .camlar-giris { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.bant .cam-iletisim a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
 /* Ekranda olmayan bölümler çizilmez */
 .cam-bolum { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 

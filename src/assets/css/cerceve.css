@@ -2,6 +2,13 @@
 .cs-giris { padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem) clamp(3rem, 2rem + 4vw, 5.5rem); }
 .cs-ust { max-width: 58rem; margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
 .cs-ust h1 { margin-bottom: .35em; } .cs-ust .giris { margin: 0; }
+.cs-alan[hidden], .cs-rehber[hidden] { display: none; }
+.cs-rehber { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.cs-rehber article { display: grid; grid-template-columns: 32% 1fr; align-items: center; gap: 1.25rem; padding: 1rem; border-radius: var(--r-orta); background: var(--vitrin); scroll-margin-top: calc(var(--ust-yukseklik) + 1rem); }
+.cs-rehber article:target { box-shadow: inset 0 0 0 2px var(--kirmizi); }
+.cs-rehber img { width: 100%; height: auto; border-radius: var(--r-orta); }
+.cs-rehber h2 { margin: 0 0 .4rem; }
+.cs-rehber p { margin: 0; color: var(--metin-2); }
 .cs-alan { display: grid; grid-template-columns: minmax(0, 29rem) minmax(0, 1fr); gap: clamp(1.75rem, 1rem + 3vw, 4rem); align-items: start; scroll-margin-top: calc(var(--ust-yukseklik) + 1rem); }
 
 .cs-sahne { position: relative; margin: 0; aspect-ratio: 896 / 1000; overflow: hidden; border-radius: var(--r-buyuk); background: var(--vitrin-2); isolation: isolate; container-type: inline-size; }
@@ -68,19 +75,36 @@
 .cs-sayi dl { margin: 0; } .cs-sayi dl > div { display: grid; grid-template-columns: 3.6rem 1fr; gap: 1rem; padding: .7rem 0; }
 .cs-sayi dt { font: 800 1.35rem/1.3 var(--f-baslik); color: var(--kirmizi-koyu); } .cs-sayi dd { margin: 0; }
 
+.cs-tarif { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.cs-tarif h3 { margin: 0 0 .5rem; }
+.cs-ornekler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.cs-ornekler figure { margin: 0; padding: clamp(1rem, 2.5vw, 2rem); background: var(--vitrin); border-radius: var(--r-orta); }
+.cs-ornekler svg { display: block; width: min(100%, 16rem); margin: 0 auto 1.25rem; color: var(--kirmizi); }
+.cs-ornekler figcaption { max-width: 36ch; margin-inline: auto; }
+.cs-ornekler strong { display: block; margin-bottom: .35rem; font-family: var(--f-baslik); }
+.cs-iletisim { display: flex; flex-wrap: wrap; gap: .75rem; }
+.cs-iletisim .dugme { white-space: normal; text-align: center; }
+
 .cs-recete { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 5rem); }
 .cs-recete p { margin: 0; color: var(--metin-2); } .cs-not { margin: 1.8rem 0 0; }
 
 @media (max-width: 900px) {
-  .cs-alan, .cs-bul, .cs-olcu, .cs-sayi { grid-template-columns: minmax(0, 1fr); }
+  .cs-rehber, .cs-alan, .cs-bul, .cs-olcu, .cs-sayi { grid-template-columns: minmax(0, 1fr); }
   .cs-sekiller { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cs-metin { min-height: 0; }
   .cs-sayi-foto { grid-row: auto; }
 }
 @media (max-width: 560px) {
+  .cs-rehber article, .cs-ornekler { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .cs-rehber img { width: min(100%, 12rem); justify-self: center; }
+  .cs-iletisim, .cs-iletisim .dugme { width: 100%; }
   #cs-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs-recete { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .cs-kontrol > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+}
+@media (scripting: none) {
+  #bul, .cs-surgu-ipucu, .cs-sahne-olcu, .cs-olcu .surgu-alan, .cs-olcu-yazi { display: none; }
+  .cs-olcu { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-yuz.gelen, .cs-gozluk.tak, .cs-cizim.ciz .hat, .cs-cizim.ciz .en { animation: none; stroke-dashoffset: 0; }

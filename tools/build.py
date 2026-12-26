@@ -176,7 +176,7 @@ def sube_kartlari(root: str) -> str:
     out = []
     for b in SITE["branches"]:
         out.append(f"""
-    <li class="sube-kart">
+    <li class="sube-kart" data-magaza="{esc(b["id"])}">
       <a class="sube-foto" href="{root}{branch_url(b)}" tabindex="-1"><img src="{root}assets/foto/sube-{b['no']}.webp" srcset="{root}assets/foto/sube-{b['no']}-640.webp 640w, {root}assets/foto/sube-{b['no']}.webp 1200w" sizes="(max-width: 760px) 92vw, 380px" width="1200" height="800" alt="{esc(b['label'])} mağazasının dış cephesi, {esc(b['area'])}" loading="lazy" decoding="async"></a>
       <div class="sube-ic">
         <h3><a href="{root}{branch_url(b)}">{esc(b['label'])} <span class="hat-semt">{esc(b['area'])}</span></a></h3>
@@ -202,7 +202,7 @@ def footer_branches(root: str) -> str:
 
 
 def branch_data_json() -> str:
-    data = [{"id": b["id"], "label": b["label"], "area": b["area"], "hours": b["hours"]} for b in SITE["branches"]]
+    data = [{"id": b["id"], "label": b["label"], "area": b["area"], "tel": b["tel"], "hours": b["hours"]} for b in SITE["branches"]]
     return json.dumps(data, ensure_ascii=False)
 
 
@@ -314,6 +314,12 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
         "root": root,
         "title": esc(meta["title"]),
         "share_photo": f"{DOMAIN}/assets/foto/{meta.get('sharePhoto', 'paylasim.jpg')}",
+        "icerik_kunyesi": (
+            f'<p class="kap icerik-kunyesi">Güneş Optik Muğla &nbsp; / &nbsp; '
+            f'<time datetime="{esc(meta["updated"])}">{esc(".".join(meta["updated"].split("-")[::-1]))}</time>'
+            f' &nbsp; / &nbsp; <a href="{root}iletisim/">İçerikle ilgili iletişim</a></p>'
+            if meta.get("nav") in ("camlar", "cerceve") and meta.get("updated") else ""
+        ),
         "description": esc(meta["description"]),
         "canonical": f"{DOMAIN}{path}" if path != "/404.html" else f"{DOMAIN}/",
         "robots": "noindex" if meta.get("noindex") else "index, follow",
@@ -440,6 +446,7 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
                 )
                 others = [o for o in SITE["branches"] if o["id"] != b["id"]]
                 extra = {
+                    "s_id": esc(b["id"]),
                     "s_label": esc(b["label"]),
                     "s_area": esc(b["area"]),
                     "s_no": str(b["no"]),

@@ -4,10 +4,37 @@
 <section class="cs-giris"><div class="kap">
   <div class="cs-ust">
     <h1 class="b-1">Yüz şeklinize uygun çerçeve</h1>
-    <p class="giris">Yüz şeklini seçin, çerçeveleri fotoğraf üzerinde karşılaştırın. Kamera kullanılmaz, fotoğraf yüklemeniz gerekmez. <a href="#sayilar">Çerçeve ölçüleri</a> ve <a href="#parcalar">gözlük parçaları</a> bölümüne de geçebilirsiniz.</p>
+    <p class="giris">Çerçevelerin farklı yüz şekillerinde nasıl durduğunu fotoğraflarda karşılaştırın. Kamera kullanılmaz, fotoğraf yüklemeniz gerekmez. <a href="#sayilar">Çerçeve ölçüleri</a> ve <a href="#parcalar">gözlük parçaları</a> bölümüne de geçebilirsiniz.</p>
   </div>
 
-  <div class="cs-alan" id="cs">
+  <div class="cs-rehber">
+    <article id="oval" tabindex="-1">
+      <img src="{{root}}assets/foto/yuz/bant-oval.webp" width="480" height="560" alt="Oval yüzde klasik kemik çerçeve" loading="lazy">
+      <div><h2 class="b-4">Oval yüz</h2><p>Çeneye doğru hafifçe daralan yüzde, şakak hizasında biten klasik bir çerçeveyle başlayın.</p></div>
+    </article>
+    <article id="yuvarlak" tabindex="-1">
+      <img src="{{root}}assets/foto/yuz/bant-yuvarlak.webp" width="480" height="560" alt="Yuvarlak yüzde köşeli siyah çerçeve" loading="lazy">
+      <div><h2 class="b-4">Yuvarlak yüz</h2><p>Yanakların yumuşak hattını dengelemek için üst kenarı düz, köşeli bir çerçeve deneyin.</p></div>
+    </article>
+    <article id="kare" tabindex="-1">
+      <img src="{{root}}assets/foto/yuz/bant-kare.webp" width="480" height="560" alt="Kare yüzde yuvarlak metal çerçeve" loading="lazy">
+      <div><h2 class="b-4">Kare yüz</h2><p>İnce, yuvarlak metal çerçeveler köşeli çene hattını daha yumuşak gösterir.</p></div>
+    </article>
+    <article id="kalp" tabindex="-1">
+      <img src="{{root}}assets/foto/yuz/bant-kalp.webp" width="480" height="560" alt="Kalp biçimli yüzde açık renkli panto çerçeve" loading="lazy">
+      <div><h2 class="b-4">Kalp yüz</h2><p>Alt kenarı yuvarlak bir panto çerçeve, geniş alın ile dar çeneyi dengeler.</p></div>
+    </article>
+    <article id="uzun" tabindex="-1">
+      <img src="{{root}}assets/foto/yuz/bant-uzun.webp" width="480" height="560" alt="Uzun yüzde yüksek camlı kemik çerçeve" loading="lazy">
+      <div><h2 class="b-4">Uzun yüz</h2><p>Camı yüksek bir model deneyin. Gülümsediğinizde alt kenarı yanağınıza değmemeli.</p></div>
+    </article>
+    <article id="elmas" tabindex="-1">
+      <img src="{{root}}assets/foto/yuz/bant-elmas.webp" width="480" height="560" alt="Elmas yüzde bordo kelebek çerçeve" loading="lazy">
+      <div><h2 class="b-4">Elmas yüz</h2><p>Elmacık kemikleri belirginse dış köşeleri yukarı kıvrılan kelebek çerçeveler dikkati gözlere çeker.</p></div>
+    </article>
+  </div>
+
+  <div class="cs-alan" id="cs" role="region" aria-labelledby="cs-ad" tabindex="-1" hidden>
     <div class="cs-sahne-kap">
       <figure class="cs-sahne" id="cs-sahne" role="img" aria-label="Seçilen yüz şekline sahip bir kişi ve üzerinde seçilen çerçeve">
         <img class="cs-yuz" src="{{root}}assets/foto/yuz/k-oval.webp" width="896" height="1088" alt="" fetchpriority="high">
@@ -35,9 +62,9 @@
         <label><input type="radio" name="cs-sekil" value="elmas"><span><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 3c-6 0-9 4-11 9L3 23c0 6 11 22 17 22s17-16 17-22l-6-11c-2-5-5-9-11-9Z"/></svg>Elmas</span></label>
       </fieldset>
       <div class="cs-metin" aria-live="polite">
-        <h2 class="b-3" id="cs-ad">Oval yüz</h2>
-        <p id="cs-tanim">Yüzün boyu eninden biraz uzundur, alın çeneden hafifçe geniştir ve çene yumuşak döner.</p>
-        <p id="cs-oneri">Oranlar dengeli olduğundan çoğu çerçeve biçimi uyum sağlar. Çerçevenin yüzle aynı genişlikte olması yeterlidir.</p>
+        <h2 class="b-3" id="cs-ad"></h2>
+        <p id="cs-tanim"></p>
+        <p id="cs-oneri"></p>
       </div>
       <fieldset class="cs-cerceveler">
         <legend>Çerçeveyi değiştirin</legend>
@@ -73,7 +100,7 @@
 </div></section>
 
 <section class="bolum" id="olcu"><div class="kap">
-  <div class="bolum-bas"><h2 class="b-2">Biçim kadar ölçü de önemlidir</h2><p class="giris">Aynı çerçeve, ölçüsü değiştiğinde yüzde bambaşka durur. Sürgüyü hareket ettirin.</p></div>
+  <div class="bolum-bas"><h2 class="b-2">Biçim kadar ölçü de önemlidir</h2><p class="giris">Aynı çerçeve, ölçüsü değiştiğinde yüzde bambaşka durur. <span class="cs-surgu-ipucu">Sürgüyü hareket ettirin.</span></p></div>
   <div class="cs-olcu">
     <figure class="cs-sahne cs-sahne-olcu" id="cs-olcu-sahne" role="img" aria-label="Çerçeve genişliğinin yüzdeki etkisi">
       <img class="cs-yuz" src="{{root}}assets/foto/yuz/e-oval.webp" width="896" height="1088" alt="" loading="lazy">
@@ -125,7 +152,34 @@
 <details open><summary>Köprü ve burun pedleri (plaketler)</summary><p>Köprü, iki camı çevreleyen bölümleri ortadan birleştirir. Plaketler burnun iki yanına oturan küçük desteklerdir. Bazı çerçevelerde bu destekler gövdeyle bütünleşiktir.</p></details>
 <details open><summary>Çember ve menteşe</summary><p>Çember, tam çerçeveli bir gözlükte camı çevreleyen kısımdır. Menteşe, sapı ön gövdeye bağlayan ve gözlüğün katlanmasını sağlayan eklemdir.</p></details>
 <details open><summary>Sap ve sap ucu</summary><p>Sap, menteşeden kulağa doğru uzanır. Kulağın arkasına oturan bölüme sap ucu denir. <a href="#sayilar">Sap uzunluğunu gösteren sayı</a> genellikle üç ölçünün sonuncusudur.</p></details>
-</div></div></div></section>
+</div></div>
+<div class="cs-tarif">
+  <h3 class="b-3">Burun desteğini telefonda nasıl tarif ederim?</h3>
+  <p>Gözlüğü sapları size bakacak şekilde tutun. İki camın arasına, köprünün hemen altına bakın.</p>
+  <div class="cs-ornekler">
+    <figure>
+      <svg viewBox="0 0 240 112" aria-hidden="true">
+        <path fill="#583928" fill-rule="evenodd" d="M12 17Q58 6 99 22Q120 30 141 22Q182 6 228 17L226 33Q222 35 221 45Q217 100 172 98Q141 97 134 62L129 44Q120 34 111 44L106 62Q99 97 68 98Q23 100 19 45Q18 35 14 33ZM32 33C40 18 92 21 96 38S93 89 67 89S28 54 32 33ZM208 33C200 18 148 21 144 38S147 89 173 89S212 54 208 33Z"/>
+        <path d="M109 45L103 66M131 45L137 66" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <figcaption><strong>Gövdeyle tek parça</strong>“Burnuma oturan kısım çerçevenin devamı. Arada ayrı bir parça yok.”</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 240 112" aria-hidden="true">
+        <g fill="none" stroke="var(--murekkep)" stroke-width="4">
+          <circle cx="61" cy="56" r="42"/><circle cx="179" cy="56" r="42"/>
+          <path d="M100 40Q120 26 140 40M21 43H11M219 43H229M103 51L112 59M137 51L128 59"/>
+        </g>
+        <g fill="currentColor">
+          <rect x="105" y="55" width="10" height="24" rx="5" transform="rotate(15 110 67)"/>
+          <rect x="125" y="55" width="10" height="24" rx="5" transform="rotate(-15 130 67)"/>
+        </g>
+      </svg>
+      <figcaption><strong>Ayrı burun pedleri</strong>“Burnuma iki küçük ped değiyor. Her biri çerçeveye ince bir metal kolla bağlı.”</figcaption>
+    </figure>
+  </div>
+</div>
+</div></section>
 <section class="bolum bolum-vitrin" id="recete"><div class="kap">
   <div class="bolum-bas"><h2 class="b-2">Reçeteniz de seçimi etkiler</h2></div>
   <div class="cs-recete">
@@ -151,6 +205,9 @@
 <section class="bant">
   <div class="kap">
     <div><h2>Çerçeveleri mağazamızda deneyin</h2><p>Yüzünüze ve reçetenize uygun çerçeve seçiminde şubelerimizde destek verilir.</p></div>
-    <a class="dugme dugme-ters" href="{{root}}subeler/">Şubelerimiz</a>
+    <div class="cs-iletisim">
+      <a class="dugme dugme-ters" href="{{root}}subeler/#ziyaret">Menteşe’deki şubeler ve çalışma saatleri</a>
+      <a class="dugme dugme-ters" href="https://wa.me/{{whatsapp}}" data-wa data-wa-konu="Diğer">WhatsApp’tan sorun</a>
+    </div>
   </div>
 </section>

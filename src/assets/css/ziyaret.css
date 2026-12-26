@@ -28,3 +28,17 @@
 .plan-acik .plan-saat { color: #12634c; font-weight: 600; }
 @media (max-width: 850px) { .plan:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 440px) { .plan-zaman { grid-template-columns: minmax(0, 1fr); } }
+
+.sube-kisa-yollar { display:flex; flex-wrap:wrap; column-gap:1.6rem; row-gap:.5rem; margin:-.6rem 0 1.75rem; }
+.plan-form .plan-hat { margin:.65rem 0 0; font-size:.9rem; }
+.gelis { padding: .5rem 0 2rem; margin-bottom: 1rem; }
+.gelis-bas { max-width: 43rem; }
+.gelis-bas p, .gelis-hatlar p { color: var(--metin-2); }
+.gelis-hatlar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.6rem,5vw,4.5rem); margin:1.8rem 0 1.2rem; }
+.gelis-hatlar article { border-top:2px solid var(--murekkep); padding-top:1.2rem; display:flex; flex-direction:column; align-items:flex-start; }
+.gelis-hatlar h3 { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .8rem; }
+.gelis-hatlar span { padding:.26rem .58rem; border-radius:.35rem; background:var(--kirmizi-koyu); color:white; font:700 .9rem/1.25 var(--f-metin); font-variant-numeric:tabular-nums; }
+.gelis-hatlar a { margin-top:auto; }
+.gelis-hatlar article:target { border-color:var(--kirmizi); }
+.gelis-son { font-size:.94rem; margin:2rem 0 0; }
+@media(max-width:740px) { .gelis-hatlar { grid-template-columns:1fr; } }

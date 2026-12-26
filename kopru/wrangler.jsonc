@@ -5,6 +5,9 @@
   "workers_dev": false,
   "preview_urls": false,
   "send_metrics": false,
+  "analytics_engine_datasets": [
+    { "binding": "ETKILESIM", "dataset": "gunesoptikmugla_iletisim" }
+  ],
   "routes": [
     { "pattern": "gunesoptikmugla.com", "custom_domain": true },
     { "pattern": "www.gunesoptikmugla.com", "custom_domain": true }

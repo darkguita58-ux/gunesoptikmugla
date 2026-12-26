@@ -24,6 +24,16 @@
 <link rel="preload" href="{{root}}assets/yazi/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}assets/css/site.css">
 {{page_styles}}
+<noscript><style>
+.menu-dugme,.yazi-dugme,.wa-dugme,button[data-wa],button[data-harita],.harita-kutu { display:none }
+@media (max-width:1120px) {
+  .ust { position:static }
+  .ust-ic { display:block; padding-top:.8rem }
+  .ana-menu { display:block; position:static; box-shadow:none; border:0; padding:.4rem 0 }
+  .ana-menu ul { display:flex; flex-wrap:wrap; flex-direction:row; gap:.2rem .6rem }
+  .ana-menu a { padding:.3rem 0; font-size:.92rem }
+}
+</style></noscript>
 <script>try{if(localStorage.getItem('go-yazi')==='buyuk')document.documentElement.classList.add('yazi-buyuk')}catch(e){}</script>
 {{jsonld}}
 </head>

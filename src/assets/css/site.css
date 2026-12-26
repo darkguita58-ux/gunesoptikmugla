@@ -646,3 +646,24 @@ input[type="range"].surgu {
     transition-delay: 0s !important; animation-delay: 0s !important;
   }
 }
+
+.iletisim-uyari { margin:1rem 0 0; }
+.bant p a { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
+.as-giris-metin .giris a { color:inherit; text-decoration-color:var(--cizgi); text-underline-offset:.18em; }
+.as-giris-metin .giris a:hover { color:var(--kirmizi-koyu); text-decoration-color:currentColor; }
+
+.olcum { max-width: 42rem; color: #d5dce0; margin:.7rem 0 1.2rem; }
+.olcum summary { cursor:pointer; font-weight:600; color:#e3e8ea; width:fit-content; padding:.35rem 0; }
+.olcum[open] summary { margin-bottom:.65rem; }
+.olcum label { display:flex; gap:.7rem; align-items:flex-start; cursor:pointer; margin:.9rem 0; color:white; }
+.olcum input { width:1.2rem; height:1.2rem; flex:none; accent-color:var(--kirmizi); }
+.olcum :focus-visible { outline-color:white; }
+
+@media (max-width:420px) {
+  .ust-ic { gap: .55rem; }
+  .logo-ad { font-size: min(1.5rem, 7vw); }
+  .menu-dugme { padding-inline: .72rem; gap: .45rem; flex: none; }
+  .alt-iletisim a { overflow-wrap:anywhere; }
+}
+.icerik-kunyesi { color:var(--metin-2); font-size:var(--t-k); padding-block:1.15rem; }
+.icerik-kunyesi a { color:var(--metin-2); text-underline-offset:.17em; }

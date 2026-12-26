@@ -1,4 +1,4 @@
-</main>
+{{icerik_kunyesi}}</main>
 
 <footer class="alt">
   <div class="kap">
@@ -8,7 +8,7 @@
           <span class="logo-ad">GÜNEŞ OPTİK</span>
           <span class="logo-alt">Muğla'da üç şube</span>
         </a>
-        <p>Optik çerçeve, güneş gözlüğü, kontakt lens, solüsyon ve gözlük camları. SGK anlaşmalı optik mağazası.</p>
+        <p>Orhaniye, Emirbeyazıt ve Kötekli’de gözlük ve kontakt lens hizmetleri. <a href="{{root}}subeler/#sgk">SGK işlem bilgileri</a></p>
         <p class="alt-iletisim">
           <a href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener">WhatsApp: {{whatsappDisplay}}</a><br>
           <!--email_off--><a href="mailto:{{email}}">{{email}}</a><!--/email_off-->
@@ -20,6 +20,7 @@
     <div class="alt-alt">
       <nav aria-label="Alt menü">
         <a href="{{root}}camlar/">Camlar</a>
+        <a href="{{root}}cerceve-secimi/">Çerçeve seçimi</a>
         <a href="{{root}}camlar/progresif/">Progresif cam</a>
         <a href="{{root}}camlar/cocuk-miyopi/">Çocuk miyopi camı</a>
         <a href="{{root}}camlar/kaplamalar/">Kaplamalar</a>
@@ -30,6 +31,13 @@
       </nav>
       <p>Sitemizden satış yapılmaz, tüm satışlar mağazalarımızda yapılır. Resmî tatillerde çalışma saatleri değişebilir.</p>
       <p>Ürün ve kişi görselleri temsilîdir, yapay zekâ ile hazırlanmıştır. Mağaza fotoğrafları gerçektir, üzerlerinde rötuş yapılmıştır.</p>
+      <details class="olcum" data-olcum-alani hidden>
+        <summary>İsteğe bağlı ölçüm tercihi</summary>
+        <p>İzin verirseniz telefon, yol tarifi, WhatsApp ve rehberlerden şubelerimize geçiş bağlantılarının kullanımını sayarız. Ölçüm kaydına yalnızca işlem türü, şube seçimi ve zaman bilgisi girer. Bu tercih hizmetleri kullanmanızı etkilemez.</p>
+        <p><a href="{{root}}kvkk/#olcum">Ölçüm hakkında bilgi</a></p>
+        <label><input type="checkbox" autocomplete="off"> Bu tarayıcıda bağlantı kullanımının sayılmasına izin veriyorum.</label>
+        <p role="status"></p>
+      </details>
       <p>© {{founded}}–{{year}} Güneş Optik</p>
     </div>
   </div>
@@ -40,7 +48,7 @@
   <span>WhatsApp</span>
 </button>
 
-<div class="wa-panel" id="wa-panel" role="dialog" aria-labelledby="wa-baslik" hidden>
+<div class="wa-panel" id="wa-panel" data-numara="{{whatsapp}}" role="dialog" aria-labelledby="wa-baslik" hidden>
   <div class="wa-ust">
     <h2 id="wa-baslik">WhatsApp'tan yazın</h2>
     <button class="wa-kapat" type="button" aria-label="Pencereyi kapat">
@@ -51,7 +59,7 @@
     <fieldset>
       <legend>Şube</legend>
       <div class="cipler">
-        <label class="cip"><input type="radio" name="wa-sube" value="" checked><span>Tüm şubeler</span></label>
+        <label class="cip"><input type="radio" name="wa-sube" value="" checked><span>Şube seçmeden</span></label>
         <label class="cip"><input type="radio" name="wa-sube" value="{{b1_label}} ({{b1_area}})"><span>{{b1_area}}</span></label>
         <label class="cip"><input type="radio" name="wa-sube" value="{{b2_label}} ({{b2_area}})"><span>{{b2_area}}</span></label>
         <label class="cip"><input type="radio" name="wa-sube" value="{{b3_label}} ({{b3_area}})"><span>{{b3_area}}</span></label>
@@ -61,17 +69,17 @@
       <legend>Konu</legend>
       <div class="cipler">
         <label class="cip"><input type="radio" name="wa-konu" value="Fiyat bilgisi" checked><span>Fiyat bilgisi</span></label>
-        <label class="cip"><input type="radio" name="wa-konu" value="Reçete gönderimi"><span>Reçete gönderimi</span></label>
-        <label class="cip"><input type="radio" name="wa-konu" value="Lens ve solüsyon talebi"><span>Lens ve solüsyon</span></label>
+        <label class="cip"><input type="radio" name="wa-konu" value="Ziyaret ve teslim"><span>Ziyaret ve teslim</span></label>
+        <label class="cip"><input type="radio" name="wa-konu" value="Lens ve solüsyon bilgisi"><span>Lens ve solüsyon</span></label>
         <label class="cip"><input type="radio" name="wa-konu" value="Diğer"><span>Diğer</span></label>
       </div>
     </fieldset>
     <label class="wa-etiket" for="wa-mesaj">Mesajınız <span>(isteğe bağlı)</span></label>
-    <textarea id="wa-mesaj" rows="3" placeholder="Örneğin: −2,50 numara için inceltilmiş cam fiyatını öğrenmek istiyorum."></textarea>
-    <p class="wa-not">“WhatsApp'ta aç”a bastığınızda mesajınız WhatsApp'ta hazır olarak açılır. Göndermeden önce reçetenizin fotoğrafını ekleyebilirsiniz.</p>
+    <textarea id="wa-mesaj" rows="3" maxlength="400" autocomplete="off" aria-describedby="wa-not" placeholder="Örneğin, cumartesi günü hangi şubeniz açık?"></textarea>
+    <p class="wa-not" id="wa-not">Reçete, kimlik veya sağlık bilgisi paylaşmayın. Düğmeye bastığınızda metin WhatsApp’a aktarılır. Mesajı orada kontrol edip gönderebilirsiniz.</p>
     <button type="submit" class="dugme dugme-birincil dugme-tam">WhatsApp'ta aç</button>
   </form>
-  <p class="wa-ara">Telefonla ulaşmak için:
+  <p class="wa-ara">Şube telefonları
     <a href="tel:{{b1_tel}}">{{b1_area}} {{b1_phone}}</a>
     <a href="tel:{{b2_tel}}">{{b2_area}} {{b2_phone}}</a>
     <a href="tel:{{b3_tel}}">{{b3_area}} {{b3_phone}}</a>
@@ -80,6 +88,7 @@
 
 <script id="sube-verisi" type="application/json">{{sube_verisi}}</script>
 <script src="{{root}}assets/js/site.js" defer></script>
+<script src="{{root}}assets/js/olcum.js" defer></script>
 {{page_scripts}}
 </body>
 </html>

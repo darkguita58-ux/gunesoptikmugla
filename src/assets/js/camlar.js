@@ -129,12 +129,25 @@
     var yol = polar.getAttribute('data-polar'), G = 1600, Y = 896, res = {}, veri = null;
     var kucuk = Math.min(innerWidth, 1100) * Math.min(devicePixelRatio || 1, 2) < 1300, olc = kucuk ? 0.7 : 1;
     tuval.width = G * olc; tuval.height = Y * olc;
-    var yer = 'koy', eski = null, gecis = 1, koyu = false, koyuK = 0;
+    var yer = null, eski = null, gecis = 1, koyu = false, koyuK = 0;
+    var yerler = tum('[name="pz-yer"]', polar), sonuc = tek('.polar-sonuc', polar), secim = 0, yuklemeler = {};
+    dug.disabled = true;
     var x = 640, y = 560, hx = 640, hy = 560, egim = 0, tak = 0, hTak = 0, elde = false, boy = 0.86, gen = G, tut = null, gor = false, kare = 0, son = 0, bas = 0;
     var az = !!GO.hareketAz && (typeof GO.hareketAz === 'function' ? GO.hareketAz() : (GO.hareketAz.matches !== undefined ? GO.hareketAz.matches : GO.hareketAz));
 
     function resim(ad) {
-      return new Promise(function (ok) { if (res[ad]) return ok(); var r = new Image(); r.onload = function () { res[ad] = r; ok(); }; r.onerror = ok; r.src = yol + ad + '.webp'; });
+      // Aynı dosya için devam eden isteği paylaş, hatada yeniden denemeye izin ver.
+      if (yuklemeler[ad]) return yuklemeler[ad];
+      var r = new Image();
+      yuklemeler[ad] = new Promise(function (ok, hata) {
+        r.onload = function () { ok(r.decode ? r.decode() : undefined); };
+        r.onerror = hata;
+        r.src = yol + ad + '.webp';
+      }).then(function () { res[ad] = r; }, function (hata) {
+        delete yuklemeler[ad];
+        throw hata;
+      });
+      return yuklemeler[ad];
     }
     // Yumuşak ışık noktası
     var isik = document.createElement('canvas'); isik.width = isik.height = 64;
@@ -218,11 +231,12 @@
       gen = Math.min(G, Y * r.width / r.height); boy = Math.min(0.86, gen * 0.74 / 1055); iste();
     }
     addEventListener('resize', boyut);
-    function iste() { if (!kare && veri) kare = requestAnimationFrame(ciz); }
+    function iste() { if (gor && !kare && veri) kare = requestAnimationFrame(ciz); }
 
     function yazi() {
-      var m = koyu ? 'Görüntü koyulaşır, parlama devam eder' : yer === 'koy' ? 'Parlama azalır, su altı daha net görünür' : 'Parlama azalır, şerit çizgileri daha net görünür';
-      tek('.polar-sonuc', polar).textContent = m; iste();
+      if (!yer) return;
+      sonuc.textContent = koyu ? 'Görüntü koyulaşır, parlama devam eder' : yer === 'koy' ? 'Parlama azalır, su altı daha net görünür' : 'Parlama azalır, şerit çizgileri daha net görünür';
+      iste();
     }
     function takAyar(v) { hTak = v; dug.textContent = v ? 'Gözlüğü çıkarın' : 'Gözlüğü takın'; dug.setAttribute('aria-pressed', v ? 'true' : 'false'); iste(); }
     function konum(e) { // object-fit: cover ile kırpılan tuvalde gerçek yer
@@ -247,18 +261,35 @@
     });
     dug.addEventListener('click', function () { takAyar(hTak ? 0 : 1); });
     tum('[name="pz-tur"]', polar).forEach(function (r) { r.addEventListener('change', function () { koyu = r.value === 'koyu'; yazi(); }); });
-    tum('[name="pz-yer"]', polar).forEach(function (r) {
-      r.addEventListener('change', function () {
-        var ad = r.value;
-        Promise.all([resim('pol-' + ad), resim('pol-' + ad + '-parlak')]).then(function () { eski = yer; yer = ad; gecis = 0; yazi(); });
+    function sahneSec(ad) {
+      var istek = ++secim;
+      if (ad === yer) { yazi(); return; }
+      sonuc.textContent = ad === 'koy' ? 'Deniz sahnesi yükleniyor…' : 'Islak yol sahnesi yükleniyor…';
+      var gerekli = [resim('pol-' + ad), resim('pol-' + ad + '-parlak'), resim('gunes-cerceve')];
+      if (ad === 'koy') resim('pol-balik').then(iste, function () { /* Balık olmadan da sahne çalışır. */ });
+      Promise.all(gerekli).then(function () {
+        if (istek !== secim) return;
+        // İki sahne arasında geri dönüldüğünde geçişi kaldığı yerden tersine çevir.
+        gecis = eski === ad ? 1 - gecis : yer ? 0 : 1;
+        eski = yer; yer = ad;
+        if (!veri) {
+          veri = JSON.parse(tek('#polar-veri').textContent);
+          bas = performance.now(); boyut(); dug.disabled = false;
+        }
+        s.setAttribute('aria-label', (ad === 'koy' ? 'Deniz' : 'Islak yol') + ' sahnesi. Gözlüğü ok tuşlarıyla gezdirin.');
+        yazi();
+      }, function () {
+        if (istek !== secim) return;
+        yerler.forEach(function (r) { r.checked = r.value === yer; });
+        sonuc.textContent = 'Görsel yüklenemedi. Yeniden denemek için sahneyi seçin.';
       });
+    }
+    yerler.forEach(function (r) {
+      r.addEventListener('change', function () { if (r.checked) sahneSec(r.value); });
     });
     new IntersectionObserver(function (k, o) {
       if (!k[0].isIntersecting) return; o.disconnect();
-      Promise.all(['pol-koy', 'pol-koy-parlak', 'pol-balik', 'gunes-cerceve'].map(resim)).then(function () {
-        veri = JSON.parse(tek('#polar-veri').textContent); bas = performance.now(); boyut();
-        resim('pol-yol'); resim('pol-yol-parlak');
-      });
+      if (!secim) sahneSec('koy');
     }, { rootMargin: '700px' }).observe(s);
     new IntersectionObserver(function (k) { gor = k[0].isIntersecting; if (gor) { son = performance.now(); iste(); } }).observe(s);
   })();

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var WA_NUMARA = '905343984422';
+  var WA_NUMARA = document.getElementById('wa-panel').dataset.numara;
   var doc = document.documentElement;
 
   /* ---------- Mobil menü ---------- */
@@ -108,12 +108,19 @@
     } else {
       waPanel.classList.remove('gorunur');
       waDugme.setAttribute('aria-expanded', 'false');
-      setTimeout(function () { waPanel.hidden = true; }, 180);
+      setTimeout(function () { if (!waPanel.classList.contains('gorunur')) waPanel.hidden = true; }, 180);
       if (sonOdak && sonOdak.focus) sonOdak.focus();
     }
   }
 
   if (waDugme && waPanel) {
+    var magaza = document.querySelector('.sube-bas[data-sube]');
+    if (magaza) {
+      var s = subeler.find(function (b) { return b.id === magaza.dataset.sube; });
+      if (s) waPanel.querySelectorAll('input[name="wa-sube"]').forEach(function (r) {
+        if (r.value === s.label + ' (' + s.area + ')') r.checked = true;
+      });
+    }
     waDugme.addEventListener('click', function () { panelAc(waPanel.hidden); });
     waPanel.querySelector('.wa-kapat').addEventListener('click', function () { panelAc(false); });
     document.addEventListener('keydown', function (e) {
@@ -134,7 +141,8 @@
       if (sube) satirlar.push('Şube: ' + sube);
       if (konu) satirlar.push('Konu: ' + konu);
       if (mesaj) satirlar.push('', mesaj);
-      window.open('https://wa.me/' + WA_NUMARA + '?text=' + encodeURIComponent(satirlar.join('\n')), '_blank', 'noopener');
+      window.open('https://wa.me/' + WA_NUMARA + '?text=' + encodeURIComponent(satirlar.join('\n')), '_blank', 'noopener,noreferrer');
+      f.querySelector('textarea').value = '';
     });
   }
 

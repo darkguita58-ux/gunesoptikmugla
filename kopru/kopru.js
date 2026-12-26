@@ -3,12 +3,39 @@
 const KAYNAK = "https://darkguita58-ux.github.io/gunesoptikmugla";
 const ALAN = "gunesoptikmugla.com";
 
+// Sabit değerler dışında hiçbir istemci verisi ölçüm kaydına taşınmaz.
+const EYLEM = new Set(["telefon", "rota", "whatsapp", "panel", "rehber", "kontrol"]);
+const SUBE = new Set(["orhaniye", "emirbeyazit", "kotekli", "genel"]);
+
+async function say(istek, u, env) {
+  const yanit = status => new Response(null, { status, headers: {
+    "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Allow": "POST"
+  }});
+  if (istek.method !== "POST") return yanit(405);
+  if (istek.headers.get("origin") !== u.origin ||
+      (istek.headers.get("sec-fetch-site") || "same-origin") !== "same-origin" ||
+      istek.headers.get("x-go-onay") !== "1") return yanit(403);
+  const tur = istek.headers.get("x-go-tur");
+  const sube = istek.headers.get("x-go-sube");
+  if (!EYLEM.has(tur) || !SUBE.has(sube) || u.search) return yanit(400);
+  if (Number(istek.headers.get("content-length") || 0) !== 0) return yanit(400);
+  // Workers, boş POST için de bir ReadableStream oluşturabilir.
+  if (istek.body) {
+    const reader = istek.body.getReader();
+    if (!(await reader.read()).done) { await reader.cancel(); return yanit(400); }
+  }
+  if (!env.ETKILESIM) return yanit(503);
+  env.ETKILESIM.writeDataPoint({ indexes: [sube], blobs: [tur, sube] });
+  return yanit(204);
+}
+
 export default {
-  async fetch(istek) {
+  async fetch(istek, env) {
     const u = new URL(istek.url);
     if (u.hostname !== ALAN || u.protocol !== "https:") {
       return Response.redirect(`https://${ALAN}${u.pathname}${u.search}`, 301);
     }
+    if (u.pathname === "/_say") return say(istek, u, env);
     if (istek.method !== "GET" && istek.method !== "HEAD") {
       return new Response("Yalnızca okuma", { status: 405, headers: { Allow: "GET, HEAD" } });
     }

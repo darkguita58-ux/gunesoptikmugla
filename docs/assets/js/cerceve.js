@@ -109,9 +109,23 @@
     else if (t.name === 'cs-sekil') { sekil = t.value; yuzGoster(); }
     else if (t.name === 'cs-c') { cerceve = t.value; takSonra(120); }
   });
-  var capa = location.hash.slice(1);  // ana sayfadan seçilmiş yüz şekliyle gelindiyse
-  if (SEKIL[capa]) { sekil = capa; oynuyor = false; sec('cs-sekil', capa); }
-  dugmeYaz(); yuzGoster();
+
+  /* Statik örneğin yerine aynı yüzü deneme alanında aç. */
+  function yuzBaglantisi() {
+    var capa = location.hash.slice(1);
+    if (SIRA.indexOf(capa) < 0) return false;
+    dur();
+    sekil = capa;
+    sec('cs-sekil', sekil);
+    yuzGoster();
+    kap.focus({ preventScroll: true });
+    kap.scrollIntoView({ block: 'start', behavior: 'instant' });
+    return true;
+  }
+  tek('.cs-rehber').hidden = true;
+  kap.hidden = false;
+  if (!yuzBaglantisi()) { dugmeYaz(); yuzGoster(); }
+  addEventListener('hashchange', yuzBaglantisi);
 
   /* Üç soru */
   var soru = document.getElementById('cs-soru'), sonuc = document.getElementById('cs-sonuc'), bulunan = 'oval';

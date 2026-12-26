@@ -18,6 +18,15 @@
 
   function hesapla() {
     const baslangic = yer.value ? yer.value + ', ' + yer.selectedOptions[0].parentElement.label + ', Türkiye' : '';
+    const hat = el('plan-hat');
+    if (hat) {
+      const rehber = yer.value === 'Ula' ? 'ula' : yer.value === 'Yatağan' ? 'yatagan' : '';
+      hat.parentElement.hidden = !rehber;
+      if (rehber) {
+        hat.href = '#hat-' + rehber;
+        hat.textContent = yer.value + ' otobüs hattı ve dönüş bilgisi';
+      }
+    }
     const varis = saat.value;
     let adet = 0;
     for (const { sube, li, yol, adres, etiket } of satirlar) {
