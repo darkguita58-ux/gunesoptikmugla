@@ -1,0 +1,30 @@
+.plan:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+  border: 1px solid var(--cizgi);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  margin: 0 0 3rem;
+}
+.plan-form, .plan-sonuc { padding: clamp(1rem, 3vw, 2.3rem); }
+.plan-form { background: var(--vitrin); }
+.plan label { display: block; font-weight: 600; font-size: .94rem; }
+.plan select, .plan input {
+  display: block; box-sizing: border-box; font: inherit; font-weight: 500;
+  color: var(--murekkep); background: white; border: 1px solid #879499;
+  width: 100%; min-width: 0; height: 2.85rem; border-radius: .5rem; padding: 0 .55rem;
+  margin-top: .35rem; font-size: 1rem;
+}
+.plan-zaman { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: .8rem; margin-top: 1rem; }
+.plan .kucuk { margin: 1.25rem 0 0; font-size: .89rem; color: var(--metin-2); }
+.plan ul { margin: 1rem 0; padding: 0; list-style: none; }
+.plan li {
+  border-top: 1px solid var(--cizgi); display: flex; gap: .55rem; flex-wrap: wrap;
+  justify-content: space-between; align-items: center; padding: .72rem 0;
+}
+.plan li:last-child { border-bottom: 1px solid var(--cizgi); }
+.plan li div > a { font-weight: 700; color: var(--murekkep); }
+.plan-saat { display: block; font-size: .9rem; color: var(--metin-2); font-variant-numeric: tabular-nums; }
+.plan-acik .plan-saat { color: #12634c; font-weight: 600; }
+@media (max-width: 850px) { .plan:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 440px) { .plan-zaman { grid-template-columns: minmax(0, 1fr); } }

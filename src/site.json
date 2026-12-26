@@ -28,7 +28,8 @@
       "cid": "12442817808283865932",
       "where": "Şubemiz, şehir merkezinde İsmet Çatak Caddesi üzerinde, Vizyon Apartmanı'nın zemin katında yer almaktadır.",
       "short": "Şehir merkezi, İsmet Çatak Caddesi",
-      "note": "Şehir merkezindeki mağazamız.",
+      "note": "Mağaza, İsmet Çatak Caddesi’nde Vizyon Apartmanı’nın zemin katındadır. Hafta içi ve cumartesi günleri üç şubemiz arasında en geç kapanan mağazamızdır.",
+      "pageTitle": "Orhaniye’de Gözlükçü | Muğla Merkez, Güneş Optik 1",
       "hours": {
         "mon": ["08:30", "19:00"],
         "tue": ["08:30", "19:00"],
@@ -58,7 +59,8 @@
       "cid": "6995894355885437172",
       "where": "Şubemiz, Güney Göz Hastanesi'nin karşısında yer almaktadır. Mağaza önünde park imkânı bulunmaktadır.",
       "short": "Güney Göz Hastanesi karşısı",
-      "note": "Önünde park yeri rahat.",
+      "note": "Haritada Güney Göz Hastanesi’nin karşısındaki Güneş Optik 2 konumunu seçin. Mağaza önünde park imkânı vardır. Boş yer durumu gün içinde değişebilir.",
+      "pageTitle": "Emirbeyazıt’ta Gözlükçü | Güney Göz Karşısı, Güneş Optik 2",
       "hours": {
         "mon": ["08:30", "17:00"],
         "tue": ["08:30", "17:00"],
@@ -87,8 +89,9 @@
       "placeId": "ChIJRcWvYolzvxQRp0OxEtsxF4I",
       "cid": "9374015966376182695",
       "where": "Şubemiz, Marmaris Yolu Bulvarı üzerindeki Dinlen İş Merkezi'nde, Yücelen Hastanesi'nin yanında, iki eczanenin arasında yer almaktadır.",
-      "short": "Marmaris Yolu Bulvarı, Dinlen İş Merkezi",
-      "note": "Gözlük ve kontakt lens.",
+      "short": "Yücelen Hastanesi yanı, Dinlen İş Merkezi",
+      "note": "Marmaris Yolu Bulvarı’nda Dinlen İş Merkezi’ni takip edin. Güneş Optik 3 tabelası, Yücelen Hastanesi’nin yanındaki iki eczanenin arasında yer alır.",
+      "pageTitle": "Kötekli’de Gözlükçü | Güneş Optik 3, Muğla",
       "hours": {
         "mon": ["08:30", "18:00"],
         "tue": ["08:30", "18:00"],

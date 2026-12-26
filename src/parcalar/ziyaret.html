@@ -1,0 +1,33 @@
+<section class="plan" id="rota" aria-labelledby="rota-bas" hidden>
+  <div class="plan-form">
+    <h3 class="b-3" id="rota-bas">Ziyaretinizi planlayın</h3>
+    <label for="plan-yer">Nereden yola çıkacaksınız?</label>
+    <select id="plan-yer">
+      <option value="">Başlangıcı haritada seçin</option>
+      <optgroup label="Muğla">
+        <option>Bodrum</option><option>Dalaman</option><option>Datça</option><option>Fethiye</option>
+        <option>Kavaklıdere</option><option>Köyceğiz</option><option>Marmaris</option><option>Menteşe</option>
+        <option>Milas</option><option>Ortaca</option><option>Seydikemer</option><option>Ula</option><option>Yatağan</option>
+      </optgroup>
+      <optgroup label="Aydın">
+        <option>Bozdoğan</option><option>Çine</option><option>Efeler</option><option>Karpuzlu</option>
+      </optgroup>
+    </select>
+    <div class="plan-zaman">
+      <label>Varış günü
+        <select id="plan-gun">
+          <option value="mon">Pazartesi</option><option value="tue">Salı</option><option value="wed">Çarşamba</option>
+          <option value="thu">Perşembe</option><option value="fri">Cuma</option>
+          <option value="sat">Cumartesi</option><option value="sun">Pazar</option>
+        </select>
+      </label>
+      <label>Varış saati<input id="plan-saat" type="time" required></label>
+    </div>
+    <p class="kucuk">Türkiye saatini kullanın. Yol tarifi Google Haritalar’da açılır. Çıkış noktanızı haritada değiştirebilirsiniz.</p>
+  </div>
+  <div class="plan-sonuc">
+    <p class="b-4" role="status" id="plan-ozet" aria-atomic="true"></p>
+    <ul>{{rota_satirlari}}</ul>
+    <p class="kucuk">Saatler normal çalışma düzenine göredir. Resmî tatillerde ve kapanışa yakın ziyaretlerde <a href="{{root}}iletisim/">şubeyi arayarak</a> bilgi alabilirsiniz.</p>
+  </div>
+</section>

@@ -1,14 +1,14 @@
 ---
-{"title": "Gözlük camı çeşitleri ve karşılaştırmaları | Güneş Optik Muğla", "description": "Progresif, inceltilmiş, kolormatik ve polarize gözlük camlarını görsellerle karşılaştırın. Muğla şubelerimizde cam seçimi ve teslim süreleri.", "path": "/camlar/", "nav": "camlar", "jsonld": "org", "styles": ["camlar.css"], "scripts": ["camlar.js"], "updated": "2026-12-23"}
+{"title": "Gözlük Camı Çeşitleri | Progresif ve Kolormatik Camlar", "description": "Uzak ve yakın gözlük camlarını fotoğraflar üzerinde karşılaştırın. Kolormatik camın renk değişimini, inceltilmiş ve polarize camların farklarını inceleyin.", "path": "/camlar/", "nav": "camlar", "jsonld": "org", "styles": ["camlar.css"], "scripts": ["camlar.js"], "updated": "2026-12-26", "sharePhoto": "kolormatik.webp"}
 ---
 <section class="bolum camlar-giris"><div class="kap">
   <div class="bolum-bas"><h1 class="b-1">Muğla'da gözlük camları</h1>
-  <p class="giris">Uzak ve yakın görüşü birleştiren progresif camlardan güneşte koyulaşan kolormatik camlara kadar farklı seçenekleri karşılaştırın. Muğla’daki <a href="{{root}}subeler/">üç şubemizde</a> numaralı ve numarasız gözlük camları hakkında bilgi alabilirsiniz.</p></div>
+  <p class="giris">Uzak ve yakın görüşü tek gözlükte birleştiren <a href="{{root}}camlar/progresif/">progresif camların</a> görüş bölgelerini ve güneşte koyulaşan <a href="#kolormatik">kolormatik camların</a> renk değişimini inceleyin.</p></div>
   {{inc_cam_dizini}}
 </div></section>
 
 <section class="cam-bolum bolum-vitrin" id="cam-tipleri" aria-labelledby="ct-b"><div class="kap">
-  <div class="cam-bas"><h2 class="b-2" id="ct-b">İhtiyacınıza uygun gözlük</h2><p class="giris">Görme ihtiyacınızı seçin, fotoğraftaki çizgiyi kaydırarak farkı inceleyin.</p></div>
+  <div class="cam-bas"><h2 class="b-2" id="ct-b">Uzak, yakın ve çok odaklı gözlük camları</h2><p class="giris">Görme ihtiyacınızı seçin, fotoğraftaki çizgiyi kaydırarak farkı inceleyin.</p></div>
   <div class="ihtiyac-alan"><fieldset class="secim"><legend>Görme ihtiyacınız</legend><label class="secim-dugme"><input type="radio" name="ihtiyac" value="uzak" checked><span>Uzak görme güçlüğü</span></label><label class="secim-dugme"><input type="radio" name="ihtiyac" value="yakin"><span>Yakın görme güçlüğü</span></label><label class="secim-dugme"><input type="radio" name="ihtiyac" value="ikisi"><span>Uzak ve yakın görme güçlüğü</span></label><label class="secim-dugme"><input type="radio" name="ihtiyac" value="ekran"><span>Ekran mesafesinde güçlük</span></label></fieldset><div class="ihtiyac-panel"><div class="ihtiyac" data-ihtiyac="uzak">
 <figure class="kars" style="--oran:1200/800">
   <img src="{{root}}assets/foto/uzak-bulanik.webp" width="1200" height="800" alt="Uzaktaki evler ve dağlar (gözlüksüz)" loading="lazy" decoding="async">
@@ -74,9 +74,9 @@
 </div></section>
 
 <section class="cam-bolum" id="kolormatik" aria-labelledby="ko-b"><div class="kap">
-  <div class="cam-bas"><h2 class="b-2" id="ko-b">Kolormatik (fotokromik) cam</h2><p class="giris">Güneş ışığında koyulaşır, iç mekânda yeniden açılır. Numaralı gözlüğünüzü açık havada da konforla kullanmanıza imkân tanır.</p></div>
+  <div class="cam-bas"><h2 class="b-2" id="ko-b">Numaralı kolormatik cam nasıl çalışır?</h2><p class="giris">Kolormatik (fotokromik) cam, güneş ışığında koyulaşır ve iç mekânda yeniden açılır. Aşağıda aynı gözlüğün farklı ışık koşullarındaki temsili görünümünü karşılaştırabilirsiniz.</p></div>
   <div class="demo" data-kolor>
-    <figure class="demo-sahne foto-sahne"><img src="{{root}}assets/foto/kolormatik.webp" width="1200" height="800" alt="Pencere önünde duran gözlük" loading="lazy" decoding="async"><img class="kat kolor-gunes" src="{{root}}assets/foto/kolormatik-gunes.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="demo-sahne foto-sahne"><img src="{{root}}assets/foto/kolormatik.webp" width="1200" height="800" alt="Pencere önünde, ışığa göre tonu değişen kolormatik gözlük camları" loading="lazy" decoding="async"><img class="kat kolor-gunes" src="{{root}}assets/foto/kolormatik-gunes.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
     <div class="demo-panel">
       <div class="surgu-alan"><div class="surgu-bas"><label for="ko-isik">Ortam</label><output class="surgu-deger" for="ko-isik">İçeride</output></div>
       <input class="surgu" id="ko-isik" type="range" min="0" max="100" value="0"><div class="surgu-olcek" aria-hidden="true"><span>İçeride</span><span>Güneşte</span></div></div>
@@ -84,7 +84,8 @@
       <p class="demo-not">Cam, güneş ışığında kısa sürede koyulaşır, iç mekânda birkaç dakika içinde açılır.</p>
     </div>
   </div>
-  <dl class="bilgi-liste"><div><dt>Araç içinde kullanım</dt><dd>Araçların ön camı UV ışığının büyük bölümünü engellediğinden, kolormatik camlar araç içinde sınırlı ölçüde koyulaşır. Uzun yolculuklar için ayrı bir güneş gözlüğü önerilir.</dd></div><div><dt>Numara seçenekleri</dt><dd>Tek odaklı, progresif ve numarasız camlarda uygulanabilir.</dd></div><div><dt>Gri, kahverengi, yeşil</dt><dd>Camın koyulaştığında alacağı renk tercihinize göre belirlenir.</dd></div></dl>
+  <dl class="bilgi-liste"><div><dt>Araç içinde kullanım</dt><dd>Araçların ön camı UV ışığının büyük bölümünü engellediğinden, kolormatik camlar araç içinde sınırlı ölçüde koyulaşır. Uzun yolculuklar için ayrı bir güneş gözlüğü önerilir.</dd></div><div><dt>Numaralı veya numarasız</dt><dd>Kolormatik özellik tek odaklı, <a href="{{root}}camlar/progresif/#karsilastirma">progresif</a> ve numarasız camlarda uygulanabilir.</dd></div><div><dt>Gri, kahverengi, yeşil</dt><dd>Camın koyulaştığında alacağı renk tercihinize göre belirlenir.</dd></div>
+<div><dt>Kolormatik cam fiyatı</dt><dd>Fiyatı karşılaştırırken camın numarasına ek olarak tek odaklı veya progresif oluşunu, <a href="#inceltilmis">inceltme derecesini</a> ve kaplama seçeneklerini birlikte değerlendirin.</dd></div></dl>
 </div></section>
 
 <section class="cam-bolum bolum-vitrin" id="polarize" aria-labelledby="pz-b"><div class="kap">
@@ -118,8 +119,8 @@
 </div></section>
 
 <section class="bolum bolum-vitrin" id="teslim"><div class="kap"><div class="bolum-bas"><h2 class="b-2">Teslim süreleri</h2></div>{{inc_teslim}}</div></section>
-<section class="bant"><div class="kap"><div><h2>Size uygun cam seçimi</h2><p>Reçetenizin fotoğrafını iletin, uygun seçenekler hakkında bilgi verelim.</p></div>
-<button class="dugme dugme-ters" type="button" data-wa data-wa-konu="Reçete gönderimi">WhatsApp'tan yazın</button></div></section>
+<section class="bant"><div class="kap"><div><h2>Muğla’da gözlük camı seçimi</h2><p>Cam türü ve teslim süresi için Menteşe’deki şubelerimizden bilgi alabilirsiniz.</p></div>
+<button class="dugme dugme-ters" type="button" data-wa data-wa-konu="Diğer">WhatsApp'tan yazın</button></div></section>
 <script type="application/json" id="ince-veri">{{inc_veri_ince}}</script>
 <script type="application/json" id="yuz-veri">{{inc_veri_yuz}}</script>
 <script type="application/json" id="polar-veri">{{inc_veri_polar}}</script>

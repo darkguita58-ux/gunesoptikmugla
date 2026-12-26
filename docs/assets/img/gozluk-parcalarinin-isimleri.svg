@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="544" viewBox="0 0 840 544" role="img" aria-labelledby="ad not">
+  <title id="ad">Gözlük çerçevesinin altı parçası</title>
+  <desc id="not">Önden görülen gözlükte sap, sap ucu, menteşe, köprü, çember ve burun pedi işaretleri.</desc>
+  <defs>
+    <linearGradient id="cam" x2=".3" y2="1">
+      <stop stop-color="#bfd9df" stop-opacity=".72"/><stop offset=".56" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#cee1e6" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="govde" x2=".12" y2="1">
+      <stop stop-color="#192f35"/><stop offset=".25" stop-color="#3d5358"/><stop offset=".6" stop-color="#16252a"/><stop offset="1" stop-color="#24393e"/>
+    </linearGradient>
+    <g id="yarim" stroke-linejoin="round">
+      <path d="M420 280Q392 278 374 305" fill="none" stroke="#263b40" stroke-width="11"/>
+      <path d="M371 317Q391 330 375 354" fill="none" stroke="#b99c71" stroke-width="7"/>
+      <rect x="362" y="321" width="21" height="53" rx="10" transform="rotate(-15 372 347)" fill="#fff" stroke="#758b90" stroke-width="3"/>
+      <path id="rond" d="M99 262C112 231 350 218 371 268C385 304 363 382 321 401C279 420 167 419 135 386C107 357 91 282 99 262Z" fill="url(#cam)" stroke="url(#govde)" stroke-width="16"/>
+      <path d="M122 269Q158 249 266 251L165 339Q128 340 122 269" fill="#fff" opacity=".55"/>
+      <path d="M83 252L113 250L112 289L83 286Z" fill="#1d3036"/>
+      <rect x="85" y="263" width="22" height="8" rx="4" fill="#e1c194"/>
+    </g>
+    <g id="kol" stroke-linecap="round" fill="none">
+      <path d="M96 265L187 129Q215 89 264 118L318 158" stroke="#25393d" stroke-width="16"/>
+      <path d="M219 110Q240 102 267 121L318 158" stroke="#975336" stroke-width="21"/>
+      <path d="M223 106Q240 100 263 116L315 153" stroke="#d89564" stroke-width="4"/>
+      <path d="M106 244L189 124" stroke="#849799" stroke-width="3"/>
+    </g>
+    <circle id="pin" r="8" fill="#bc1d29" stroke="white" stroke-width="3"/>
+  </defs>
+  <rect width="840" height="544" rx="24" fill="#edf3f4"/>
+  <use href="#kol"/><use href="#kol" transform="translate(840) scale(-1 1)"/>
+  <use href="#yarim"/><use href="#yarim" transform="translate(840) scale(-1 1)"/>
+  <g fill="none" stroke="#b8202c" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M153 177H87V78M530 152L473 95V78M744 267H789V205H748M420 280V226L408 190M196 408L148 466H122M469 346L495 456H569"/>
+  </g>
+  <g><use href="#pin" x="153" y="177"/><use href="#pin" x="530" y="152"/><use href="#pin" x="744" y="267"/><use href="#pin" x="420" y="280"/><use href="#pin" x="196" y="408"/><use href="#pin" x="469" y="346"/></g>
+  <g font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#1e2a2e" text-anchor="middle">
+    <text x="87" y="59">Sap</text><text x="470" y="59">Sap ucu</text>
+    <text x="745" y="189">Menteşe</text><text x="410" y="178">Köprü</text>
+    <text x="125" y="509">Çember</text><text x="627" y="499">Burun pedi (plaket)</text>
+  </g>
+</svg>

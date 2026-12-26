@@ -13,6 +13,8 @@ Kullanım:  python tools/build.py
 from __future__ import annotations
 
 import html
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
 import json
 import re
 import shutil
@@ -98,8 +100,17 @@ def maps_dir(b: dict) -> str:
 
 
 def apple_maps(b: dict) -> str:
-    q = b["googleName"].replace(" ", "+")
-    return f"https://maps.apple.com/?q={q}&ll={b['lat']},{b['lng']}"
+    return f"https://maps.apple.com/directions?destination={b['lat']},{b['lng']}"
+
+
+def route_rows(root: str) -> str:
+    return "".join(
+        f'<li data-sube="{esc(b["id"])}"><div><a href="{root}{branch_url(b)}">{esc(b["area"])}</a>'
+        f'<span class="plan-saat"></span></div>'
+        f'<a class="baglanti" href="{esc(maps_dir(b))}" aria-label="{esc(b["area"])} için yol tarifi" '
+        f'target="_blank" rel="noopener">Yol tarifi</a></li>'
+        for b in SITE["branches"]
+    )
 
 
 def review_url(b: dict) -> str:
@@ -166,9 +177,9 @@ def sube_kartlari(root: str) -> str:
     for b in SITE["branches"]:
         out.append(f"""
     <li class="sube-kart">
-      <a class="sube-foto" href="{root}{branch_url(b)}" tabindex="-1" aria-hidden="true"><img src="{root}assets/foto/sube-{b['no']}.webp" srcset="{root}assets/foto/sube-{b['no']}-640.webp 640w, {root}assets/foto/sube-{b['no']}.webp 1200w" sizes="(max-width: 760px) 92vw, 380px" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
+      <a class="sube-foto" href="{root}{branch_url(b)}" tabindex="-1"><img src="{root}assets/foto/sube-{b['no']}.webp" srcset="{root}assets/foto/sube-{b['no']}-640.webp 640w, {root}assets/foto/sube-{b['no']}.webp 1200w" sizes="(max-width: 760px) 92vw, 380px" width="1200" height="800" alt="{esc(b['label'])} mağazasının dış cephesi, {esc(b['area'])}" loading="lazy" decoding="async"></a>
       <div class="sube-ic">
-        <h3><a href="{root}{branch_url(b)}">{esc(b['label'])}</a> <span class="hat-semt">{esc(b['area'])}</span></h3>
+        <h3><a href="{root}{branch_url(b)}">{esc(b['label'])} <span class="hat-semt">{esc(b['area'])}</span></a></h3>
         <p class="sube-kisa">{esc(b['short'])}</p>
         <p class="sube-saat">{status_span(b)}<span>{esc(hours_compact(b))}</span></p>
         <div class="sube-eylem"><a class="dugme dugme-birincil" href="{esc(maps_dir(b))}" target="_blank" rel="noopener">Yol tarifi</a><a class="dugme dugme-ikincil" href="tel:{b['tel']}">{esc(b['phone'])}</a></div>
@@ -207,6 +218,7 @@ def optician_ld(b: dict) -> dict:
         "@type": "Optician",
         "@id": f"{DOMAIN}/{branch_url(b)}#sube",
         "name": b["googleName"],
+        **({"alternateName": b["label"]} if b["label"] != b["googleName"] else {}),
         "url": f"{DOMAIN}/{branch_url(b)}",
         "telephone": b["tel"],
         "image": f"{DOMAIN}/assets/foto/sube-{b['no']}.webp",
@@ -221,6 +233,7 @@ def optician_ld(b: dict) -> dict:
         "geo": {"@type": "GeoCoordinates", "latitude": b["lat"], "longitude": b["lng"]},
         "hasMap": f"https://maps.google.com/?cid={b['cid']}",
         "openingHoursSpecification": spec,
+        "description": b["where"],
         "parentOrganization": {"@id": f"{DOMAIN}/#isletme"},
     }
 
@@ -248,7 +261,11 @@ def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> s
     if kind == "all":
         graph += [optician_ld(b) for b in SITE["branches"]]
     elif kind == "branch" and branch:
-        graph.append(optician_ld(branch))
+        entity = optician_ld(branch)
+        graph.append(entity)
+        graph.append({"@type": "WebPage", "@id": entity["url"] + "#sayfa",
+                      "url": entity["url"], "inLanguage": "tr", "mainEntity": {"@id": entity["@id"]},
+                      "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": entity["image"]}})
     if branch or (meta and meta.get("kirinti")):
         if branch:
             yol = [("Ana sayfa", "/"), ("Şubeler", "/subeler/"), (branch["area"], "/" + branch_url(branch))]
@@ -296,6 +313,7 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
     ctx = {
         "root": root,
         "title": esc(meta["title"]),
+        "share_photo": f"{DOMAIN}/assets/foto/{meta.get('sharePhoto', 'paylasim.jpg')}",
         "description": esc(meta["description"]),
         "canonical": f"{DOMAIN}{path}" if path != "/404.html" else f"{DOMAIN}/",
         "robots": "noindex" if meta.get("noindex") else "index, follow",
@@ -335,7 +353,10 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
         ctx[p + "dir"] = esc(maps_dir(b))
         ctx[p + "durum"] = status_span(b)
         sat = b["hours"]["sat"]
+        week = [b["hours"][d] for d, _, _ in DAYS[:5]]
+        ctx[p + "kapanis"] = week[0][1] if week[0] and all(h == week[0] for h in week) else "güne göre değişir"
         ctx[p + "cumartesi"] = "–".join(sat) if sat else "Kapalı"
+    ctx["rota_satirlari"] = route_rows(root)
     ctx["nav_taslaklar"] = ""
     if _taslakla:
         for f in sorted((TASLAK / "pages").glob("*.html")):
@@ -352,6 +373,37 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
         + partial("footer.html")
     )
     return out_file(path), kesme_isareti(render(page, ctx, where))
+
+
+class PageImages(HTMLParser):
+    """Yalnızca sayfadaki açıklamalı içerik görsellerini site haritasına alır."""
+    def __init__(self, page_url: str):
+        super().__init__()
+        self.page_url = page_url
+        self.urls = {}
+        self.in_main = False
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.in_main = True
+        if not self.in_main or tag != "img":
+            return
+        a = dict(attrs)
+        if not a.get("alt", "").strip() or not a.get("src") or a.get("aria-hidden") == "true":
+            return
+        url = urljoin(self.page_url, a["src"])
+        if url.endswith(("-bulanik.webp", "-parlak.webp")):
+            return
+        if not url.startswith((DOMAIN + "/assets/foto/", DOMAIN + "/assets/img/")):
+            return
+        path = urlsplit(url).path
+        if not (OUT / path.lstrip("/")).is_file():
+            raise FileNotFoundError(f"{self.page_url} içinde eksik görsel {path}")
+        self.urls[DOMAIN + path] = None
 
 
 def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> int:
@@ -380,7 +432,8 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
             for b in SITE["branches"]:
                 m = dict(meta)
                 m["path"] = f"/{branch_url(b)}"
-                m["title"] = meta["title"].replace("%label%", b["label"]).replace("%area%", b["area"])
+                m["title"] = b.get("pageTitle") or meta["title"].replace("%label%", b["label"]).replace("%area%", b["area"])
+                m["sharePhoto"] = f"sube-{b['no']}.webp"
                 m["description"] = (
                     meta["description"].replace("%label%", b["label"]).replace("%area%", b["area"])
                     .replace("%short%", b["short"]).replace("%phone%", b["phone"])
@@ -391,6 +444,7 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
                     "s_area": esc(b["area"]),
                     "s_no": str(b["no"]),
                     "s_where": esc(b["where"]),
+                    "s_kisa": esc(b["short"]),
                     "s_note": esc(b["note"]),
                     "s_address": esc(full_address(b)),
                     "s_phone": esc(b["phone"]),
@@ -400,10 +454,12 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
                     "s_dir": esc(maps_dir(b)),
                     "s_place": esc(maps_place(b)),
                     "s_apple": esc(apple_maps(b)),
+                    "s_bing": esc(f"https://www.bing.com/maps/default.aspx?rtp=~pos.{b['lat']}_{b['lng']}"),
+                    "s_yandex": esc(f"https://yandex.com.tr/maps/?mode=routes&rtext=~{b['lat']},{b['lng']}"),
                     "s_review": esc(review_url(b)),
                     "s_embed": esc(f"https://maps.google.com/maps?q={b['lat']},{b['lng']}&z=17&output=embed"),
                     "s_tabela": f'<img class="tabela-gorsel" src="{root_prefix(m["path"])}assets/img/tabela-{b["no"]}.svg" alt="{esc(b["label"])} tabelası" width="1200" height="300">',
-                    "s_foto": f'<img src="{root_prefix(m["path"])}assets/foto/sube-{b["no"]}.webp" width="1200" height="800" alt="{esc(b["label"])} {esc(b["area"])} mağazasının önü">',
+                    "s_foto": f'<img src="{root_prefix(m["path"])}assets/foto/sube-{b["no"]}.webp" srcset="{root_prefix(m["path"])}assets/foto/sube-{b["no"]}-640.webp 640w, {root_prefix(m["path"])}assets/foto/sube-{b["no"]}.webp 1200w" sizes="(max-width:900px) 94vw, (max-width:1240px) 55vw, 680px" fetchpriority="high" width="1200" height="800" alt="{esc(b["label"])} {esc(b["area"])} mağazasının önü">',
                     "s_wa_text": esc(f"Merhaba, web sitenizden yazıyorum. {b['label']} ({b['area']}) hakkında bilgi almak istiyorum."),
                     "s_digerleri": "".join(
                         f'<li><a href="{root_prefix(m["path"])}{branch_url(o)}">{esc(o["label"])}</a> <span>{esc(o["area"])}, {esc(o["short"])}</span></li>'
@@ -430,10 +486,17 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
         if rel == "404.html":
             continue
         loc = "/" + rel.removesuffix("index.html")
-        urls.append(f"  <url><loc>{DOMAIN}{loc}</loc><lastmod>{dates[t]}</lastmod></url>")
+        content = t.read_text("utf-8")
+        if '<meta name="robots" content="noindex' in content:
+            continue
+        images = PageImages(DOMAIN + loc)
+        images.feed(content)
+        images.close()
+        tags = "".join(f"\n    <image:image><image:loc>{esc(url)}</image:loc></image:image>" for url in images.urls)
+        urls.append(f"  <url><loc>{DOMAIN}{loc}</loc><lastmod>{dates[t]}</lastmod>{tags}\n  </url>")
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n",
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n",
         "utf-8",
     )
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", "utf-8")
