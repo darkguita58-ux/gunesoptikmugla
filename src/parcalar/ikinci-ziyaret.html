@@ -1,0 +1,56 @@
+<section id="teslim-plani" aria-labelledby="teslim-bas">
+  <h3 class="b-3" id="teslim-bas">Gözlük teslimi için ikinci ziyaret</h3>
+  <p class="olcu">İlk görüşmeden sonra aynı şubeye dönebileceğiniz saatleri karşılaştırın. Şubenin verdiği tahmini saati de ekleyebilirsiniz.</p>
+  <details class="teslim-ornek" open>
+    <summary>Kötekli örneği · Cuma 17.30–18.00</summary>
+    <p>İlk görüşmeniz perşembe 12.00–13.00 arasında. Cuma 17.30–18.30 veya cumartesi 15.15–16.00 arasında dönebilirsiniz. <strong>Şube yalnızca cuma 17.30–18.00 arasında açık.</strong> Gözlüğünüz cumartesi sabahı hazır olacaksa iki seçenek de elenir.</p>
+    <a href="tel:{{b3_tel}}">{{b3_area}} şubesini arayın <span>{{b3_phone}}</span></a>
+  </details>
+  <form id="teslim-form" class="plan" aria-labelledby="teslim-bas" autocomplete="off" hidden>
+    <div class="plan-form">
+      <button class="plan-islem" type="button" id="teslim-sifirla">Tarih ve saatleri temizle</button>
+      <label>İşlem yapacağınız şube
+        <select id="teslim-sube">
+          <option value="orhaniye">{{b1_area}}</option>
+          <option value="emirbeyazit">{{b2_area}}</option>
+          <option value="kotekli" selected>{{b3_area}}</option>
+        </select>
+      </label>
+      <fieldset id="teslim-ilk">
+        <legend>İlk görüşme</legend>
+        <div class="teslim-zaman">
+          <label>Tarih<input type="date" required></label>
+          <label>Başlangıç<input type="time" value="12:00" required></label>
+          <label>Bitiş<input type="time" value="13:00" required></label>
+        </div>
+      </fieldset>
+      <div id="teslim-donusler">
+        <fieldset>
+          <legend>Tekrar gelebileceğim saatler</legend>
+          <div class="teslim-zaman">
+            <label>Tarih<input type="date" required></label>
+            <label>Başlangıç<input type="time" value="17:30" required></label>
+            <label>Bitiş<input type="time" value="18:30" required></label>
+          </div>
+        </fieldset>
+      </div>
+      <button type="button" class="plan-islem" id="teslim-ekle">Başka bir aralık ekle</button>
+      <fieldset id="teslim-hazir">
+        <legend>Şubenin tahmini hazır olma saati <span>(isteğe bağlı)</span></legend>
+        <div class="teslim-zaman">
+          <label>Tarih<input type="date"></label>
+          <label>Saat<input type="time"></label>
+        </div>
+        <button type="button" class="plan-islem" id="teslim-temizle" hidden>Tahmini kaldır</button>
+      </fieldset>
+      <p class="kucuk">Türkiye saatini kullanın. Seçimleriniz yalnızca bu cihazda işlenir.</p>
+      <button class="dugme dugme-birincil" type="submit">Saatleri göster</button>
+    </div>
+    <div class="plan-sonuc">
+      <h4 class="b-4" id="teslim-baslik" tabindex="-1">İkinci ziyaret için saatler</h4>
+      <div id="teslim-sonuc" role="status" aria-atomic="true"></div>
+      <a id="teslim-ara" href="tel:{{b3_tel}}">{{b3_area}} · {{b3_phone}}</a>
+      <p class="kucuk">Olağan çalışma saatleri esas alınır. Bu plan rezervasyon veya teslim garantisi sağlamaz. Tatil günlerini ve teslim saatini şubeyle teyit edin.</p>
+    </div>
+  </form>
+</section>

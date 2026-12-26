@@ -10,7 +10,7 @@
         </a>
         <p>Orhaniye, Emirbeyazıt ve Kötekli’de gözlük ve kontakt lens hizmetleri. <a href="{{root}}subeler/#sgk">SGK işlem bilgileri</a></p>
         <p class="alt-iletisim">
-          <a href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener">WhatsApp: {{whatsappDisplay}}</a><br>
+          <a href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener noreferrer">WhatsApp: {{whatsappDisplay}}</a><br>
           <!--email_off--><a href="mailto:{{email}}">{{email}}</a><!--/email_off-->
         </p>
       </div>
@@ -24,6 +24,10 @@
         <a href="{{root}}camlar/progresif/">Progresif cam</a>
         <a href="{{root}}camlar/cocuk-miyopi/">Çocuk miyopi camı</a>
         <a href="{{root}}camlar/kaplamalar/">Kaplamalar</a>
+        <a href="{{root}}rehber/">Gözlük rehberi</a>
+        <a href="{{root}}camlar/gunes-gozlugu-etiketi/">Güneş gözlüğü etiketi</a>
+        <a href="{{root}}gozluk-onarimi/">Çerçeve ve onarım</a>
+        <a href="{{root}}ziyaret-kartlari/">Ziyaret kartları</a>
         <a href="{{root}}subeler/">Şubeler</a>
         <a href="{{root}}hakkimizda/">Hakkımızda</a>
         <a href="{{root}}iletisim/">İletişim</a>
@@ -42,11 +46,6 @@
     </div>
   </div>
 </footer>
-
-<button class="wa-dugme" type="button" aria-haspopup="dialog" aria-controls="wa-panel" aria-expanded="false">
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
-  <span>WhatsApp</span>
-</button>
 
 <div class="wa-panel" id="wa-panel" data-numara="{{whatsapp}}" role="dialog" aria-labelledby="wa-baslik" hidden>
   <div class="wa-ust">
@@ -74,10 +73,8 @@
         <label class="cip"><input type="radio" name="wa-konu" value="Diğer"><span>Diğer</span></label>
       </div>
     </fieldset>
-    <label class="wa-etiket" for="wa-mesaj">Mesajınız <span>(isteğe bağlı)</span></label>
-    <textarea id="wa-mesaj" rows="3" maxlength="400" autocomplete="off" aria-describedby="wa-not" placeholder="Örneğin, cumartesi günü hangi şubeniz açık?"></textarea>
-    <p class="wa-not" id="wa-not">Reçete, kimlik veya sağlık bilgisi paylaşmayın. Düğmeye bastığınızda metin WhatsApp’a aktarılır. Mesajı orada kontrol edip gönderebilirsiniz.</p>
-    <button type="submit" class="dugme dugme-birincil dugme-tam">WhatsApp'ta aç</button>
+    <p class="wa-not" id="wa-not">WhatsApp’ta yalnızca şube ve konu seçiminizle bir mesaj açılır. Sorunuzu orada ekleyip gönderebilirsiniz. Lütfen reçete, kimlik veya sağlık bilgisi paylaşmayın.</p>
+    <button type="submit" aria-describedby="wa-not" class="dugme dugme-birincil dugme-tam">WhatsApp'ta aç</button>
   </form>
   <p class="wa-ara">Şube telefonları
     <a href="tel:{{b1_tel}}">{{b1_area}} {{b1_phone}}</a>

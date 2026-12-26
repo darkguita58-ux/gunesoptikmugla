@@ -1,0 +1,240 @@
+---
+{"title":"Ziyaret Kartları | Kayıp Gözlük, Çerçeve ve İletişim | Güneş Optik","description":"Kayıp gözlüğünüzü tarif edin, şubede soracaklarınızı ve çerçeve tercihlerinizi hazırlayın. Türkçe ve İngilizce konuşma kartını gösterin veya yazdırın.","path":"/ziyaret-kartlari/","nav":"rehber","jsonld":"org","styles":["kartlar.css"],"scripts":["kartlar.js"],"bodyClass":"ziyaret-kartlari","updated":"2026-12-27"}
+---
+<div class="zk kap">
+  <svg class="zk-simgeler" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="zk-gozluk">
+        <path d="M2 8.5h2m16 0h2M10 10q2-2 4 0M3 9c0-2 7-2 7 0v2a3.5 3.5 0 0 1-7 0Zm11 0c0-2 7-2 7 0v2a3.5 3.5 0 0 1-7 0Z"/>
+      </g>
+      <g id="zk-takvim">
+        <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/>
+      </g>
+    </defs>
+  </svg>
+  <header class="zk-bas">
+    <a href="{{root}}rehber/"><svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Rehbere dön</a>
+    <h1 class="b-1">Ziyaret kartları</h1>
+    <p>Kartınızı hazırlayın, ekranda gösterin veya yazdırın.</p>
+    <svg class="zk-cizim" viewBox="0 0 296 146" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g stroke="var(--cizgi)" stroke-width="1.6" transform="rotate(7 170 68)">
+        <rect x="96" y="22" width="176" height="104" rx="5" fill="var(--vitrin)"/>
+        <rect x="89" y="13" width="176" height="104" rx="5" fill="var(--beyaz)"/>
+        <path d="M110 33h48" stroke="var(--kirmizi)" stroke-width="3"/>
+        <path d="M110 51h132m-132 15h132m-132 15h132m-132 15h84"/>
+      </g>
+      <g stroke="var(--kirmizi-koyu)" stroke-width="3" transform="rotate(-13 110 92)">
+        <path d="M15 66Q94 32 126 33q14 0 21 8M180 66Q109 32 76 32q-15 0-22 9"/>
+        <path d="M10 67q33-13 76 1m23 0q39-14 75-1" stroke-width="6"/>
+        <path d="M15 68c0 37 12 54 37 54 24 0 35-20 35-48 5-4 16-4 21 0 0 28 11 48 35 48 25 0 37-17 37-54-16-9-49-9-70 0q-13-5-25 0c-22-9-55-9-70 0Z" fill="var(--beyaz)" fill-opacity=".88" stroke="var(--kirmizi)" stroke-width="4"/>
+        <path d="M28 81q1 16 8 22m85-22q1 16 8 22" stroke="var(--vitrin-2)" stroke-width="4"/>
+      </g>
+    </svg>
+  </header>
+
+  <nav class="zk-menu" aria-label="Ziyaret kartı seçimi">
+    <a href="#kayip"><svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM8 13l2.5 2.5L16 10"/></svg>Kayıp hazırlığı</a>
+    <a href="#tarif"><svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5 5"/><use href="#zk-gozluk" transform="translate(3.6 4.2) scale(.54)"/></svg>Gözlük tarifi</a>
+    <a href="#tercihler"><svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><use href="#zk-gozluk"/><path d="M3 9l2-5h2m14 5-2-5h-2"/></svg>Tercihlerim</a>
+    <a href="#iletisim"><svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l-4 3V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M9 10h11a2 2 0 0 1 2 2v9l-4-3H9z"/></svg><span>Türkçe / <span lang="en">English</span></span></a>
+  </nav>
+
+  <section id="kayip" class="zk-bolum" aria-labelledby="zk-kayip">
+    <div class="zk-secim">
+      <h2 class="b-3" id="zk-kayip" tabindex="-1">Gözlüğümü kaybettim</h2>
+      <p>Şubeye gelmeden önce hazırlığınızı yapın. Görüşme sırasında yanıt aldığınız soruları işaretleyin.</p>
+      <fieldset>
+        <legend>Yedek gözlüğünüz var mı?</legend>
+        <div class="zk-yanit">
+          <label><input type="radio" name="yedek" value="var" autocomplete="off">Var</label>
+          <label><input type="radio" name="yedek" value="yok" autocomplete="off">Yok</label>
+        </div>
+        <p id="zk-yedek" class="zk-bilgi" hidden>Yedek gözlüğünüzü yanınıza alın.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Reçetenize erişebiliyor musunuz?</legend>
+        <div class="zk-yanit">
+          <label><input type="radio" name="recete" value="evet" autocomplete="off">Evet</label>
+          <label><input type="radio" name="recete" value="hayir" autocomplete="off">Hayır</label>
+          <label><input type="radio" name="recete" value="belirsiz" autocomplete="off">Emin değilim</label>
+        </div>
+      </fieldset>
+      <p class="zk-bilgi">Cam ve çerçeve bilgilerinizi e-Devlet’teki <a href="https://www.turkiye.gov.tr/sgk-optik-cihaz-sorgula" rel="noopener noreferrer" target="_blank">Medula Optik</a> hizmetinden sorgulayabilirsiniz.</p>
+      <div class="zk-yollar"><a href="{{root}}subeler/">Şubeler ve saatler</a><a href="#tarif">Kayıp gözlüğümü tarif et</a></div>
+    </div>
+    <div class="zk-sayfa">
+      <article class="zk-kagit" aria-labelledby="zk-sorular" tabindex="-1">
+        <h3 id="zk-sorular">Şubede soracaklarım</h3>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="zk-not" id="zk-hazirlik">Varsa yedek gözlüğünüzü yanınıza alın.</p>
+        </div>
+        <div class="zk-liste">
+          <label><input type="checkbox" autocomplete="off"><span><span id="zk-belge">Yeni numaralı cam için hangi belgeyi getirmeliyim?</span><small>Teyit edilecek</small><small>Tamamlandı</small></span></label>
+          <label><input type="checkbox" autocomplete="off"><span>Tekrar gelmem gerekir mi? Gerekirse hangi gün geleyim?<small>Teyit edilecek</small><small>Tamamlandı</small></span></label>
+        </div>
+        <p class="zk-kalan" role="status"></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="tarif" class="zk-bolum" aria-labelledby="zk-tarif">
+    <div class="zk-secim">
+      <h2 class="b-3" id="zk-tarif" tabindex="-1">Kayıp gözlüğümü tarif et</h2>
+      <p>Yalnızca hatırladığınız özellikleri seçin. Bu kart kayıp bildirimi göndermez.</p>
+      <noscript><p>Otomatik tarif için JavaScript gerekir. Aşağıdaki örneğe göre kendi tarifinizi yazabilirsiniz.</p></noscript>
+      <div class="zk-alanlar">
+        <label>Çerçeve biçimi
+          <select id="zk-bicim" autocomplete="off">
+            <option value="">Seçin</option><option>Oval</option><option>Yuvarlak</option><option>Dikdörtgen</option><option>Kare</option><option>Kedi gözü</option><option>Damla</option>
+          </select>
+        </label>
+        <label>Çerçeve rengi
+          <select id="zk-renk" autocomplete="off">
+            <option value="">Seçin</option><option>Siyah</option><option>Kahverengi</option><option>Lacivert</option><option>Gri</option><option>Altın rengi</option><option>Gümüş rengi</option><option>Bordo</option><option>Kırmızı</option><option>Şeffaf</option><option>Kaplumbağa desenli</option>
+          </select>
+        </label>
+        <label>Sap rengi
+          <select id="zk-sap" autocomplete="off">
+            <option value="">Seçin</option><option>Siyah</option><option>Kahverengi</option><option>Lacivert</option><option>Gri</option><option>Altın rengi</option><option>Gümüş rengi</option><option>Bordo</option><option>Kırmızı</option><option>Şeffaf</option><option>Kaplumbağa desenli</option>
+          </select>
+        </label>
+        <label>Cam görünümü
+          <select id="zk-cam" autocomplete="off">
+            <option value="">Seçin</option><option>Renksiz</option><option>Koyu renkli</option><option>Kahverengi</option><option>Yeşil</option><option>Aynalı</option><option>Üstü koyu, altı açık</option>
+          </select>
+        </label>
+        <label>Ayırt edici iz
+          <select id="zk-iz" autocomplete="off">
+            <option value="">Seçin</option><option>Sol sapta beyaz çizik</option><option>Sağ sapta beyaz çizik</option><option>Sol camda çizik</option><option>Sağ camda çizik</option><option>Köprüde iz</option><option>Sapta silik yazı</option>
+          </select>
+        </label>
+        <label>Kılıf
+          <select id="zk-kilif" autocomplete="off">
+            <option value="">Seçin</option><option>Kılıfsız</option><option>Lacivert sert kılıf</option><option>Siyah sert kılıf</option><option>Kahverengi sert kılıf</option><option>Kırmızı sert kılıf</option><option>Siyah bez kılıf</option><option>Açık renkli bez kılıf</option>
+          </select>
+        </label>
+      </div>
+      <a class="zk-parca" href="{{root}}cerceve-secimi/#parcalar">Gözlük parçalarını çizimde inceleyin</a>
+    </div>
+    <div class="zk-sayfa">
+      <article class="zk-kagit" aria-labelledby="zk-tanim" tabindex="-1">
+        <h3 id="zk-tanim">Kayıp gözlük</h3>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="zk-not" id="zk-ornek">Örnek tarif</p>
+          <p class="zk-buyuk" id="zk-metin">Siyah oval çerçeve, sol sapta beyaz çizik, lacivert sert kılıf.</p>
+        </div>
+        <button class="zk-yazi" type="button" id="zk-kopyala" hidden>Tarifi kopyala</button>
+        <p class="zk-sonuc" role="status"></p>
+      </article>
+    </div>
+    <div class="zk-rota">
+      <fieldset>
+        <legend>Nereye başvurmalıyım?</legend>
+        <div class="zk-yanit">
+          <label><input type="radio" name="yer" value="terminal" autocomplete="off">Dalaman’da terminalde kaybettim</label>
+          <label><input type="radio" name="yer" value="ucak" autocomplete="off">Uçakta unuttum</label>
+          <label><input type="radio" name="yer" value="mentese" autocomplete="off">Menteşe’de gözlükçü arıyorum</label>
+        </div>
+      </fieldset>
+      <div aria-live="polite" aria-atomic="true">
+        <p data-yer="terminal">Dalaman Havalimanı terminalinde kaybettiyseniz tarifi resmî forma ekleyebilirsiniz.
+          <a href="https://www.dalamanairport.aero/tr/iletisim/kayip-esya-formu" target="_blank" rel="noopener noreferrer">Kayıp eşya formu</a> ·
+          <a href="https://www.dalamanairport.aero/en/contact/lost-found-form" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer">Lost property form</a>
+        </p>
+        <p data-yer="ucak">Uçakta unuttuysanız seyahat ettiğiniz hava yolu şirketine veya temsilcisine başvurun.
+          <a href="https://www.dalamanairport.aero/tr/yolcular/havayolu-firmalari" target="_blank" rel="noopener noreferrer">Hava yolu şirketleri</a> ·
+          <a href="https://www.dalamanairport.aero/tr/yolcular/kayip-esya" target="_blank" rel="noopener noreferrer">Dalaman’ın kayıp eşya açıklaması</a>
+        </p>
+        <p data-yer="mentese">Menteşe’deki <a href="{{root}}subeler/">üç şubemizin adres ve saatlerine</a> ulaşabilirsiniz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tercihler" class="zk-bolum" aria-labelledby="zk-tercihler">
+    <div class="zk-secim">
+      <h2 class="b-3" id="zk-tercihler" tabindex="-1">Çerçeve denerken tercihlerim</h2>
+      <p>Kendiniz veya çocuğunuz için birden fazla cümle seçebilirsiniz.</p>
+      <fieldset class="zk-satirlar">
+        <legend class="gizli">Deneme sırasında ne istersiniz?</legend>
+        <label><input type="checkbox" autocomplete="off"><span>Önce bana sorun.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span>Rengi ve biçimi tarif edin.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span>İki çerçeveyi sırayla denemek istiyorum.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span>Çerçeveyi kendim takmak istiyorum.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span>Oturarak denemek istiyorum.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span>Karar vermek için biraz zamana ihtiyacım var.</span></label>
+      </fieldset>
+      <a class="zk-parca" href="{{root}}cerceve-secimi/">Çerçeve seçimi rehberi</a>
+    </div>
+    <div class="zk-sayfa">
+      <article class="zk-kagit" aria-labelledby="zk-istek" tabindex="-1">
+        <h3 id="zk-istek">Deneme tercihlerim</h3>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="zk-not">Kartınıza eklemek istediğiniz cümleleri işaretleyin.</p>
+          <ul class="zk-buyuk" id="zk-secili"></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="iletisim" class="zk-bolum" aria-labelledby="zk-iletisim">
+    <div class="zk-secim">
+      <h2 class="b-3" id="zk-iletisim" tabindex="-1">Gözlükçüyle konuşma kartı</h2>
+      <p>Bir cümle seçin. <span lang="en">Choose a phrase to show the optician.</span></p>
+      <fieldset class="zk-satirlar">
+        <legend class="gizli">Türkçe ve İngilizce cümleler</legend>
+        <label>
+          <input type="radio" name="cumle" autocomplete="off" checked>
+          <svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><use href="#zk-takvim"/></svg>
+          <span>Teslim gününü yazar mısınız?<span lang="en">Could you write down the pickup date?</span></span>
+        </label>
+        <label>
+          <input type="radio" name="cumle" autocomplete="off">
+          <svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V3h7v4m-8 3 1-3h7l1 3v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm0 2h9m-9 5h9m4-11q-5 7 0 7t0-7Z"/></svg>
+          <span>Lens solüsyonu arıyorum.<span lang="en">I’m looking for contact lens solution.</span></span>
+        </label>
+        <label>
+          <input type="radio" name="cumle" autocomplete="off">
+          <svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><use href="#zk-gozluk"/><path d="M3 8l2-5h2m14 5-2-5h-2M6 19h12"/></svg>
+          <span>Bu çerçeveyi deneyebilir miyim?<span lang="en">May I try on this frame?</span></span>
+        </label>
+        <label>
+          <input type="radio" name="cumle" autocomplete="off">
+          <svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 9-9a6 6 0 0 1 7-8l-4 4 1 2 2 1 3-3a6 6 0 0 1-7 7l-8 8z"/></svg>
+          <span>Gözlüğümün sapı çıktı.<span lang="en">One of the arms of my glasses came off.</span></span>
+        </label>
+        <label>
+          <input type="radio" name="cumle" autocomplete="off">
+          <svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 10 0ZM4 4h5m6 0h5"/><circle cx="12" cy="12" r="1.5"/></svg>
+          <span>Gözlüğümü kaybettim.<span lang="en">I’ve lost my glasses.</span></span>
+        </label>
+        <label>
+          <input type="radio" name="cumle" autocomplete="off">
+          <svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 16l1-4L16 2l4 4-10 10-5 1Zm9-12 4 4M6 12l4 4"/></svg>
+          <span>Yanıtınızı yazabilir misiniz?<span lang="en">Could you write down your answer?</span></span>
+        </label>
+      </fieldset>
+      <a class="zk-parca" href="{{root}}subeler/kotekli/">Kötekli şubesi</a>
+    </div>
+    <div class="zk-sayfa">
+      <article class="zk-kagit" aria-label="Türkçe ve İngilizce konuşma kartı" tabindex="-1">
+        <div class="zk-diller" aria-live="polite" aria-atomic="true">
+          <div><h3>Türkçe</h3><p class="zk-buyuk"></p></div>
+          <div lang="en"><h3>English</h3><p class="zk-buyuk"></p></div>
+        </div>
+        <button class="zk-yazi" type="button" id="zk-cevir" aria-pressed="false">Türkçeyi karşıya çevir <span lang="en">/ Flip Turkish</span></button>
+      </article>
+    </div>
+  </section>
+
+  <p class="zk-gizlilik">Seçimleriniz kaydedilmez veya gönderilmez.<span> Kart değiştirdiğinizde ya da sayfayı kapattığınızda silinir.</span></p>
+
+  <template id="zk-islemler">
+    <div class="zk-islem">
+      <button type="button" class="dugme dugme-birincil" data-goster>Mağazada göster</button>
+      <button type="button" class="zk-yazi" data-yazdir>
+        <svg class="zk-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5m-12 9H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Yazdır
+      </button>
+      <button type="button" class="zk-yazi" data-temizle>Temizle</button>
+    </div>
+  </template>
+</div>

@@ -109,7 +109,7 @@ def route_rows(root: str) -> str:
         f'<li data-sube="{esc(b["id"])}"><div><a href="{root}{branch_url(b)}">{esc(b["area"])}</a>'
         f'<span class="plan-saat"></span></div>'
         f'<a class="baglanti" href="{esc(maps_dir(b))}" aria-label="{esc(b["area"])} için yol tarifi" '
-        f'target="_blank" rel="noopener">Yol tarifi</a></li>'
+        f'target="_blank" rel="noopener noreferrer">Yol tarifi</a></li>'
         for b in SITE["branches"]
     )
 
@@ -164,7 +164,7 @@ def hat(root: str) -> str:
           <p class="hat-saat">{status_span(b)}</p>
           <p class="hat-eylem">
             <a class="baglanti" href="tel:{b['tel']}">{esc(b['phone'])}</a>
-            <a class="baglanti" href="{maps_dir(b)}" target="_blank" rel="noopener">Yol tarifi</a>
+            <a class="baglanti" href="{maps_dir(b)}" target="_blank" rel="noopener noreferrer">Yol tarifi</a>
           </p>
         </div>
       </li>""")
@@ -183,7 +183,7 @@ def sube_kartlari(root: str) -> str:
         <h3><a href="{root}{branch_url(b)}">{esc(b['label'])} <span class="hat-semt">{esc(b['area'])}</span></a></h3>
         <p class="sube-kisa">{esc(b['short'])}</p>
         <p class="sube-saat">{status_span(b)}<span>{esc(hours_compact(b))}</span></p>
-        <div class="sube-eylem"><a class="dugme dugme-birincil" href="{esc(maps_dir(b))}" target="_blank" rel="noopener">Yol tarifi</a><a class="dugme dugme-ikincil" href="tel:{b['tel']}">{esc(b['phone'])}</a></div>
+        <div class="sube-eylem"><a class="dugme dugme-birincil" href="{esc(maps_dir(b))}" target="_blank" rel="noopener noreferrer">Yol tarifi</a><a class="dugme dugme-ikincil" href="tel:{b['tel']}">{esc(b['phone'])}</a></div>
       </div>
     </li>""")
     return f'<ul class="sube-kartlar">{"".join(out)}\n  </ul>'
@@ -214,7 +214,7 @@ def optician_ld(b: dict) -> dict:
     for d, _, en in DAYS:
         h = b["hours"][d]
         if h:
-            spec.append({"@type": "OpeningHoursSpecification", "dayOfWeek": en, "opens": h[0], "closes": h[1]})
+            spec.append({"@type": "OpeningHoursSpecification", "dayOfWeek": en, "opens": h[0] + ":00", "closes": h[1] + ":00"})
     return {
         "@type": "Optician",
         "@id": f"{DOMAIN}/{branch_url(b)}#sube",
@@ -267,11 +267,25 @@ def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> s
         graph.append({"@type": "WebPage", "@id": entity["url"] + "#sayfa",
                       "url": entity["url"], "inLanguage": "tr", "mainEntity": {"@id": entity["@id"]},
                       "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": entity["image"]}})
-    if branch or (meta and meta.get("kirinti")):
+    if meta and not branch and not meta.get("noindex"):
+        url = DOMAIN + meta["path"]
+        graph.append({"@type": "WebPage", "@id": url + "#sayfa", "url": url,
+                      "isPartOf": {"@id": DOMAIN + "/#site"}, "publisher": {"@id": DOMAIN + "/#isletme"},
+                      "name": meta["title"], "description": meta["description"], "inLanguage": "tr",
+                      **({"dateModified": meta["updated"]} if meta.get("updated") else {})})
+    guide = {"/rehber/": "Gözlük rehberi", "/gozluk-onarimi/": "Çerçeve ve onarım",
+             "/ziyaret-kartlari/": "Ziyaret kartları", "/camlar/gunes-gozlugu-etiketi/": "Güneş gözlüğü etiketi"}
+    if branch or (meta and (meta.get("kirinti") or meta.get("path") in guide)):
         if branch:
             yol = [("Ana sayfa", "/"), ("Şubeler", "/subeler/"), (branch["area"], "/" + branch_url(branch))]
         else:
-            yol = [("Ana sayfa", "/"), ("Camlar", "/camlar/"), (meta["kirinti"], meta["path"])]
+            path = meta["path"]
+            yol = [("Ana sayfa", "/")]
+            if path.startswith("/camlar/"):
+                yol.append(("Camlar", "/camlar/"))
+            elif path in guide and path != "/rehber/":
+                yol.append(("Gözlük rehberi", "/rehber/"))
+            yol.append((meta.get("kirinti") or guide[path], path))
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": ad, "item": DOMAIN + u} for i, (ad, u) in enumerate(yol, 1)]})
     if meta and meta.get("sss"):
@@ -283,7 +297,7 @@ def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> s
 
 # ---------------------------------------------------------------- sayfa üretimi
 
-NAV = ["anasayfa", "camlar", "cerceve", "subeler", "hakkimizda", "iletisim"]
+NAV = ["anasayfa", "camlar", "cerceve", "rehber", "subeler", "hakkimizda", "iletisim"]
 
 
 def out_file(path: str) -> Path:
@@ -326,11 +340,11 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
             f'<p class="kap icerik-kunyesi">Güneş Optik Muğla &nbsp; / &nbsp; '
             f'<time datetime="{esc(meta["updated"])}">{esc(".".join(meta["updated"].split("-")[::-1]))}</time>'
             f' &nbsp; / &nbsp; <a href="{root}iletisim/">İçerikle ilgili iletişim</a></p>'
-            if meta.get("nav") in ("camlar", "cerceve") and meta.get("updated") else ""
+            if meta.get("nav") in ("camlar", "cerceve", "rehber") and meta.get("updated") else ""
         ),
         "description": esc(meta["description"]),
         "canonical": f"{DOMAIN}{path}" if path != "/404.html" else f"{DOMAIN}/",
-        "robots": "noindex" if meta.get("noindex") else "index, follow",
+        "robots": "noindex" if meta.get("noindex") else "index, follow, max-image-preview:large",
         "year": "2026",
         "founded": str(SITE["founded"]),
         "years": str(2026 - SITE["founded"]),
@@ -464,6 +478,7 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
                     "s_where": esc(b["where"]),
                     "s_kisa": esc(b["short"]),
                     "s_note": esc(b["note"]),
+                    "s_ziyaret": (SRC / "parcalar" / f"ulasim-{b['id']}.html").read_text("utf-8"),
                     "s_address": esc(full_address(b)),
                     "s_phone": esc(b["phone"]),
                     "s_tel": b["tel"],

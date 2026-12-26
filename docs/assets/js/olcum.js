@@ -53,7 +53,7 @@
       say('whatsapp', 'genel');
     } else if (konum && ['www.google.com','maps.apple.com','yandex.com.tr','www.bing.com'].includes(a.hostname)) {
       say('rota', esle(b => b.id === (konum.sube || konum.magaza)));
-    } else if (a.closest('main') && /^\/(camlar|cerceve-secimi)\//.test(location.pathname)
+    } else if (a.closest('main') && /^\/(camlar|cerceve-secimi|rehber|ziyaret-kartlari|gozluk-onarimi)\//.test(location.pathname)
         && a.origin === location.origin && a.pathname.startsWith('/subeler/')) {
       say('rehber', esle(b => a.pathname === '/subeler/' + b.id + '/'));
     }

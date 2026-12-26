@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" fill="none">
+  <defs>
+    <path id="lens" d="M31 72C33 46 58 38 93 38C126 38 151 50 151 75C151 107 129 139 94 139C58 139 31 112 31 72Z"/>
+    <clipPath id="glass"><use href="#lens"/><use href="#lens" transform="translate(344 0) scale(-1 1)"/></clipPath>
+    <g id="rim">
+      <path fill="#6b2820" d="M12 49C32 40 52 28 92 28Q128 28 165 49L165 68Q160 69 159 81C155 118 132 148 94 148S28 123 22 83Q21 70 12 69Z"/>
+      <use href="#lens" fill="#756057"/>
+      <path d="M24 48Q57 28 103 33M47 125Q64 143 92 144" stroke="#ca7762" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="20" cy="58" r="2" fill="#f2cb92"/><circle cx="26" cy="56" r="2" fill="#f2cb92"/>
+    </g>
+  </defs>
+  <ellipse cx="172" cy="151" rx="145" ry="6" fill="#1e2124" opacity=".07"/>
+  <path d="M22 59L216 22Q242 17 266 44M322 59L128 22Q102 17 78 44" stroke="#a65c45" stroke-linecap="round" stroke-width="9"/>
+  <path d="M150 41Q172 52 194 41L189 71Q172 55 155 71Z" fill="#6b2820"/>
+  <use href="#rim"/><use href="#rim" transform="translate(344 0) scale(-1 1)"/>
+  <g clip-path="url(#glass)">
+    <circle cx="91" cy="72" r="16" fill="#ffce78"/>
+    <path d="M17 65L38 62 64 78 114 88 163 77 182 90 279 90 299 79 333 74V145H18Z" fill="#443539"/>
+    <path d="M18 95H324V143H18Z" fill="#514142"/>
+    <path d="M46 103h54m-21 7h42m-56 13h33m122-16h30m-18 8h42m-34 12h53m-33-28h44" stroke="#ba9581" stroke-width="2" stroke-linecap="round"/>
+    <path fill="#f9ece2" d="M245 61L222 92h23Zm3 8v23h14Zm-30 26h48l-6 6h-35Z"/>
+    <path d="M91 31L28 124l9 20 73-113Zm28 0L45 141h7l74-110Zm122 0L176 126l9 20 74-115Zm27 0l-75 112h7l75-112Z" fill="#fff" opacity=".12"/>
+  </g>
+  <path d="M322 56C311 45 334 10 363 31S372 98 361 82C350 66 348 40 322 56Z" stroke="#a8141f" stroke-width="2.4"/>
+</svg>

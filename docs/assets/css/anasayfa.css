@@ -127,3 +127,10 @@
   .as-hazir li { padding-bottom: 1.8rem; cursor: auto; } .as-hazir li img { display: block; border-radius: var(--r-orta); margin-bottom: .9rem; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
   .as-hazir li.secili::before { background: #fff; border-color: var(--murekkep); color: var(--murekkep); }
 }
+
+.as-kisa {display:flex;align-items:baseline;gap:.55rem 1.45rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.1rem;border-top:1px solid #bfcbd0;}
+.as-kisa a {font-size:.95rem;color:var(--murekkep);padding-block:.35rem;}
+.as-kisa a:first-child {font:700 var(--t-1) var(--f-baslik); color:var(--kirmizi-koyu);text-decoration:none;margin-right:auto}
+.as-kisa a:hover {color:var(--kirmizi-koyu);text-decoration:underline}
+@media(max-width:950px){.as-kisa a:first-child{width:100%}}
+@media(max-width:535px){.as-kisa{display:grid;gap:.12rem}.as-kisa a {padding:.5rem 0}}

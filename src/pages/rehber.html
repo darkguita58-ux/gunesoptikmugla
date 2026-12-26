@@ -1,0 +1,71 @@
+---
+{"title":"Gözlük Rehberi | Çerçeve, Bakım ve Mağaza Ziyareti","description":"Gözlüğünüzün parçasını tanıyın, güneş gözlüğü etiketlerini karşılaştırın veya Muğla’daki şube ziyaretiniz için teslim saati ve ulaşımı planlayın.","path":"/rehber/","nav":"rehber","updated":"2026-12-27","scripts":["rehber.js"],"styles":["rehber.css"],"sharePhoto":"pol-koy.webp"}
+---
+<section class="kap rehber-bas">
+  <div>
+    <h1 class="b-1">Gözlük rehberi</h1>
+    <p class="giris">Çerçeve seçiminden günlük bakıma, gözlüğünüzle ilgili sorularınız için görsel anlatımlar ve karşılaştırmalar.</p>
+    <div id="rehber-suz" hidden>
+      <label for="rehber-ara">Hangi konuda bilgi almak istiyorsunuz?</label>
+      <div class="rehber-kutu">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="rehber-ara" autocomplete="off" maxlength="64" placeholder="Örneğin vida, etiket, teslim">
+      </div>
+      <p class="kucuk" role="status" id="rehber-sayi"></p>
+    </div>
+  </div>
+  <a class="rehber-manzara" href="{{root}}camlar/#polarize">
+    <img src="{{root}}assets/foto/pol-koy.webp" width="1600" height="896" alt="" fetchpriority="high">
+    <svg viewBox="0 0 1100 700" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <defs><clipPath id="net-bolge">
+        <path d="M153 261 C153 170 475 165 475 286 C475 450 357 515 252 483 C184 463 153 348 153 261Z M947 261 C947 170 625 165 625 286 C625 450 743 515 848 483 C916 463 947 348 947 261Z"/>
+      </clipPath></defs>
+      <image clip-path="url(#net-bolge)" width="1100" height="700" preserveAspectRatio="xMidYMid slice" href="{{root}}assets/foto/pol-koy.webp"/>
+      <image x="100" y="193" width="900" height="313" href="{{root}}assets/foto/yuz/c-panto.webp"/>
+    </svg>
+    <span>Polarize camı inceleyin</span>
+  </a>
+</section>
+<section class="kap rehber-dizin" aria-label="Konular">
+  <div>
+    <h2 class="b-3">Çerçeve ve cam seçimi</h2>
+    <ul>
+      <li data-ara="yüz tipi oval kare yuvarlak model panto dikdörtgen elmas kalp"><a href="{{root}}cerceve-secimi/">Yüzüme hangi çerçeve şekli uygun?</a></li>
+      <li id="tercihler" data-ara="tercihler kartı"><a href="{{root}}ziyaret-kartlari/#tercihler">Çerçeve denerken tercihlerimi nasıl anlatırım?</a></li>
+      <li data-ara="ölçü ekartman köprü 52 18 140"><a href="{{root}}cerceve-secimi/#sayilar">Gözlüğün sapındaki sayılar ne anlama gelir?</a></li>
+      <li data-ara="çocuğum aile okul öğrenci çocuk gözlüğü"><a href="{{root}}cerceve-secimi/#aile">Çocuk gözlüğünde hangi aşamalara birlikte gelmeliyiz?</a></li>
+      <li data-ara="progresif odak yakın uzak"><a href="{{root}}camlar/progresif/">Uzak ve yakın için tek gözlük nasıl kullanılır?</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="b-3">Güneş gözlüğü ve bakım</h2>
+    <ul>
+      <li data-ara="filtre kategori 3N 3P polarize"><a href="{{root}}camlar/gunes-gozlugu-etiketi/">İki güneş gözlüğünün etiketini nasıl karşılaştırırım?</a></li>
+      <li data-ara="kum tuz krem temizlik bakım deniz güneş kremi leke"><a href="{{root}}camlar/gunes-gozlugu-etiketi/#bakim">Plajda gözlüğümü nasıl temizlerim?</a></li>
+      <li data-ara="kolormatik ışık fotokromik"><a href="{{root}}camlar/#kolormatik">Güneşte kararan cam araç içinde nasıl görünür?</a></li>
+      <li data-ara="deniz yol yansıma polarize"><a href="{{root}}camlar/#polarize">Polarize bir cam su üzerindeki yansımayı nasıl değiştirir?</a></li>
+      <li data-ara="uv400 ultraviyole antirefle"><a href="{{root}}camlar/kaplamalar/#uv">Camın koyuluğu UV korumasını gösterir mi?</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="b-3">Kırılma ve kayıp</h2>
+    <ul>
+      <li data-ara="vida menteşe kırıldı kırık onarım tamir ayar sap burun pedi köprü"><a href="{{root}}gozluk-onarimi/">Çerçevede hangi parça hasar gördü?</a></li>
+      <li data-ara="kayıp belge"><a href="{{root}}ziyaret-kartlari/#kayip">Gözlüğümü kaybettim. Şubeye ne getirmeliyim?</a></li>
+      <li data-ara="dalaman havaalanı uçak eşya"><a href="{{root}}ziyaret-kartlari/#tarif">Kayıp gözlüğümü nasıl tarif ederim?</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="b-3">Muğla’daki şubelerimiz</h2>
+    <ul>
+      <li data-ara="menteşe hafta sonu saat"><a href="{{root}}subeler/#ziyaret">Cumartesi geldiğim saatte hangi şube açık?</a></li>
+      <li data-ara="teslim kötekli öğrenci kampüs"><a href="{{root}}subeler/#teslim-plani">Dönüş yolculuğumdan önce teslim için zamanım var mı?</a></li>
+      <li data-ara="ula yatağan marmaris akyaka köyceğiz çine otogar durak muttas kötekli"><a href="{{root}}subeler/#ulasim">İlçelerden Menteşe’ye hangi otobüsle gidebilirim?</a></li>
+      <li data-ara="sgk medula belgeler"><a href="{{root}}subeler/#sgk">Gözlük işlemlerimi e-Devlet’ten nasıl kontrol ederim?</a></li>
+      <li data-ara="erişilebilirlik basamak adres"><a href="{{root}}subeler/#girisler">Şube girişleri hakkında nasıl bilgi alabilirim?</a></li>
+      <li data-ara="stok telefon kontak lens"><a href="{{root}}subeler/#kontakt-lens">Kontakt lens ve solüsyon için hangi numarayı aramalıyım?</a></li>
+      <li data-ara="ingilizce english phrases"><a href="{{root}}ziyaret-kartlari/#iletisim" lang="en" hreflang="tr">Turkish and English phrases for your visit</a></li>
+    </ul>
+  </div>
+  <p hidden id="rehber-bos">Bu ifadeyle bir başlık bulunamadı. <button class="rehber-temizle" type="button">Tüm konuları gösterin</button> veya <a href="{{root}}iletisim/">şubelerimize ulaşın</a>.</p>
+</section>

@@ -1,0 +1,165 @@
+---
+{"title": "Muğla’da Gözlük Onarımı ve Parça Rehberi | Güneş Optik", "description": "Gözlük vidası mı eksik, sap mı gevşek? Çizimden parçayı bulun. Menteşe’deki şubeleri aramadan önce ne soracağınızı ve yanınıza ne alacağınızı öğrenin.", "path": "/gozluk-onarimi/", "nav": "rehber", "jsonld": "org", "styles": ["onarim.css"], "scripts": ["onarim.js"], "updated": "2026-12-27"}
+---
+<div class="kap onarim">
+  <header class="on-giris">
+    <a class="on-geri" href="{{root}}rehber/"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Rehber</a>
+    <h1 class="b-1">Gözlük onarım rehberi</h1>
+    <p class="giris">Çizimden sorunlu parçayı seçin. Şubeyi ararken kullanabileceğiniz kısa bir tarif hazırlayın.</p>
+  </header>
+
+  <section class="on-parcalar" id="parcalar" aria-label="Gözlük parçaları ve hasar tarifi">
+    <fieldset class="on-sema">
+      <legend class="gizli">Hangi parçada sorun var?</legend>
+      <div class="on-cizim">
+        <label><input type="radio" name="on-parca" value="sap" checked><span>Sap</span></label>
+        <label><input type="radio" name="on-parca" value="kopru"><span>Köprü</span></label>
+        <label><input type="radio" name="on-parca" value="vida"><span>Vida</span></label>
+        <img src="{{root}}assets/img/onarim-cerceve.svg" alt="Sağ sapı ayrılmış bir gözlük. Vida menteşenin üstünde, köprü iki camın arasında, burun pedi köprünün altında. Çember camı çevreliyor." width="900" height="460">
+        <label><input type="radio" name="on-parca" value="cember"><span>Çember</span></label>
+        <label><input type="radio" name="on-parca" value="ped"><span>Burun pedi</span></label>
+        <label><input type="radio" name="on-parca" value="mentese"><span>Menteşe</span></label>
+      </div>
+      <label class="on-bilinmiyor"><input type="radio" name="on-parca" value="diger"><span>Parçayı bilmiyorum</span></label>
+    </fieldset>
+
+    <div class="on-tarif" id="hasar">
+      <div data-parca="sap">
+        <h2 class="b-3">Sap</h2>
+        <p>Gözlüğün yanından kulağınıza doğru uzanan koldur. Sap oynuyorsa vidanın yerinde olup olmadığını da belirtin.</p>
+        <fieldset>
+          <legend>Ne oldu?</legend>
+          <label><input type="radio" name="on-sap" value="ayrildi" checked>Gözlüğümün sapı çıktı.</label>
+          <label><input type="radio" name="on-sap" value="gevsek">Sap gevşedi, vida yerinde.</label>
+          <label><input type="radio" name="on-sap" value="kirik">Sap kırıldı.</label>
+        </fieldset>
+      </div>
+      <div data-parca="kopru">
+        <h2 class="b-3">Köprü</h2>
+        <p>İki camın arasındaki bağlantıdır. Çatlak varsa yerini tarif edin. Parçalar ayrıldıysa her iki tarafı da saklayın.</p>
+        <fieldset>
+          <legend>Ne oldu?</legend>
+          <label><input type="radio" name="on-kopru" value="catlak" checked>Gözlüğümün köprüsü çatladı.</label>
+          <label><input type="radio" name="on-kopru" value="kirik">Çerçevem ortadan ikiye ayrıldı.</label>
+          <label><input type="radio" name="on-kopru" value="egri">Köprü eğildi.</label>
+        </fieldset>
+      </div>
+      <div data-parca="vida">
+        <h2 class="b-3">Vida</h2>
+        <p>Sapın katlandığı yerdeki küçük vidaya bakın. Vida düştüyse ve bulabildiyseniz kapalı bir poşete koyun.</p>
+        <fieldset>
+          <legend>Ne oldu?</legend>
+          <label><input type="radio" name="on-vida" value="eksik" checked>Gözlüğümün menteşe vidası eksik.</label>
+          <label><input type="radio" name="on-vida" value="gevsek">Vida yerinde ama gevşemiş.</label>
+          <label><input type="radio" name="on-vida" value="dustu">Vida düştü, elimde.</label>
+        </fieldset>
+      </div>
+      <div data-parca="cember">
+        <h2 class="b-3">Çember</h2>
+        <p>Camı çevreleyen kısımdır. Cam yerinden çıktıysa geri takmaya çalışmadan ayrı bir kılıfta getirin.</p>
+        <fieldset>
+          <legend>Ne oldu?</legend>
+          <label><input type="radio" name="on-cember" value="kirik" checked>Camı tutan çember kırıldı.</label>
+          <label><input type="radio" name="on-cember" value="cam">Gözlüğümün camı yerinden çıktı.</label>
+          <label><input type="radio" name="on-cember" value="egri">Çember eğildi.</label>
+        </fieldset>
+      </div>
+      <div data-parca="ped">
+        <h2 class="b-3">Burun pedi (plaket)</h2>
+        <p>Burnun iki yanına oturan küçük destektir. Pedle birlikte onu tutan kol da ayrıldıysa bunu belirtin.</p>
+        <fieldset>
+          <legend>Ne oldu?</legend>
+          <label><input type="radio" name="on-ped" value="dustu" checked>Burun pedi düştü.</label>
+          <label><input type="radio" name="on-ped" value="kol">Pedi tutan kol da koptu.</label>
+          <label><input type="radio" name="on-ped" value="gevsek">Burun pedi gevşedi.</label>
+        </fieldset>
+      </div>
+      <div data-parca="mentese">
+        <h2 class="b-3">Menteşe</h2>
+        <p>Sapın açılıp kapandığı bağlantıdır. Sapı zorlamadan, bağlantının nereden ayrıldığını tarif edin.</p>
+        <fieldset>
+          <legend>Ne oldu?</legend>
+          <label><input type="radio" name="on-mentese" value="ayrildi" checked>Menteşe çerçeveden ayrıldı.</label>
+          <label><input type="radio" name="on-mentese" value="sikisti">Gözlüğümün sapı kapanmıyor.</label>
+          <label><input type="radio" name="on-mentese" value="kirik">Menteşe kırıldı.</label>
+        </fieldset>
+      </div>
+      <div data-parca="diger">
+        <h2 class="b-3">Parçanın adından emin değilseniz</h2>
+        <p>Gözlüğü taktığınızda sorunun sağda mı, solda mı yoksa ortada mı olduğunu söyleyin.</p>
+        <fieldset>
+          <legend>Ne oldu?</legend>
+          <label><input type="radio" name="on-diger" value="belirsiz" checked>Çerçevemde bir sorun var.</label>
+          <label><input type="radio" name="on-diger" value="ayrildi">Gözlüğümden bir parça çıktı.</label>
+          <label><input type="radio" name="on-diger" value="egri">Gözlüğüm eğri duruyor.</label>
+        </fieldset>
+      </div>
+      <a class="dugme dugme-birincil" href="#telefon">Aramaya hazırlanın<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+    </div>
+  </section>
+
+  <section id="telefon" class="on-telefon" aria-labelledby="on-telefon-baslik" tabindex="-1">
+    <h2 class="b-2" id="on-telefon-baslik">Gelmeden önce şubeyi arayın</h2>
+    <p class="olcu">Gözlüğü başka bir mağazadan aldıysanız şubenin bu çerçeveyi inceleyip inceleyemeyeceğini sorun. Onarım imkânı, uygun parça ve teslim süresi ancak incelemeden sonra netleşebilir.</p>
+    <div class="on-plan" hidden>
+      <label>Nereden aldınız?
+        <select id="on-alis">
+          <option value="belirsiz">Emin değilim</option>
+          <option value="baska">Başka bir mağazadan</option>
+          <option value="gunes">Güneş Optik’ten</option>
+        </select>
+      </label>
+      <label>Varış günü<select id="on-gun"></select></label>
+      <label>Muğla saati<input id="on-saat" type="time"></label>
+    </div>
+    <p id="on-uyari" role="status" hidden></p>
+    <div class="on-iletisim">
+      <div id="subeler">
+        <h3 class="b-3">Menteşe’deki şubelerimiz</h3>
+        <p class="kucuk">Olağan çalışma saatleri tatillerde değişebilir. Şubenin açık olması inceleme yapılabileceği anlamına gelmez.</p>
+        <ul class="on-subeler">
+          <li data-yer="orhaniye">
+            <a href="{{b1_url}}">{{b1_area}}</a>
+            <a href="tel:{{b1_tel}}"><span class="gizli">{{b1_area}} şubesini ara </span>{{b1_phone}}</a>
+            <span class="on-zaman"></span><span class="on-durum">İnceleme için telefonla teyit alın.</span>
+          </li>
+          <li data-yer="emirbeyazit">
+            <a href="{{b2_url}}">{{b2_area}}</a>
+            <a href="tel:{{b2_tel}}"><span class="gizli">{{b2_area}} şubesini ara </span>{{b2_phone}}</a>
+            <span class="on-zaman"></span><span class="on-durum">İnceleme için telefonla teyit alın.</span>
+          </li>
+          <li data-yer="kotekli">
+            <a href="{{b3_url}}">{{b3_area}}</a>
+            <a href="tel:{{b3_tel}}"><span class="gizli">{{b3_area}} şubesini ara </span>{{b3_phone}}</a>
+            <span class="on-zaman"></span><span class="on-durum">İnceleme için telefonla teyit alın.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="on-konusma">
+        <h3 class="b-3">Telefonda ne söyleyebilirim?</h3>
+        <label hidden>Arayacağınız şube
+          <select id="on-sube">
+            <option value="orhaniye">{{b1_area}}</option>
+            <option value="emirbeyazit">{{b2_area}}</option>
+            <option value="kotekli">{{b3_area}}</option>
+          </select>
+        </label>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="on-secilen"></p>
+          <blockquote id="on-cumle">“Gözlüğümü başka bir mağazadan aldım. Bugün çerçeveme bakabilir misiniz? Tekrar gelmem gerekir mi?”</blockquote>
+        </div>
+        <a class="dugme dugme-birincil" id="on-ara" hidden><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2-2-5Z"/></svg><span></span></a>
+        <p class="kucuk">Bu sayfa randevu oluşturmaz. Seçimleriniz şubeye iletilmez.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-hazirlik" id="yanimda" aria-labelledby="on-yanimda">
+    <h2 class="b-3" id="on-yanimda">Yanımda ne getireyim?</h2>
+    <div>
+      <p>Çerçeveyi kutusuna koyun. Varsa çıkan sapı, vidayı ve burun pedini küçük, kapalı bir poşette yanınıza alın. Parçaları yapıştırmadan veya bükmeden getirin.</p>
+      <p>Sapın içindeki marka ve model yazısı okunuyorsa ararken elinizin altında olsun. <a href="{{root}}cerceve-secimi/#sayilar">Saptaki ölçüler nasıl okunur?</a></p>
+      <a href="{{root}}ziyaret-kartlari/#kayip">Gözlüğümü kaybettim, yanıma ne almalıyım?</a>
+    </div>
+  </section>
+</div>

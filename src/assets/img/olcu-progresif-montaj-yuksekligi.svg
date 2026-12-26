@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 364" width="1200" height="364" role="img" aria-labelledby="baslik aciklama" lang="tr">
+  <title id="baslik">Progresif camda cam yüksekliği ve montaj yüksekliği</title>
+  <desc id="aciklama">52□18 140 kodlu iki çerçevede siyah çift uçlu oklar 32 ve 40 mm cam yüksekliğini gösterir. Kesikli kırmızı oklar göz bebeği merkezinden camın alt kenarına iner. Montaj yüksekliği kişiye göre ölçülür.</desc>
+  <defs>
+    <!-- İki cam açıklığı da 208 birim eninde. 4 birim 1 mm, köprü 72 birim. -->
+    <path id="kisa" d="M56 166Q56 128 108 128H205Q264 128 264 173C264 223 243 256 193 256H127Q56 256 56 166Z"/>
+    <path id="uzun" d="M56 166Q56 128 108 128H205Q264 128 264 173C264 244 243 288 193 288H127Q56 288 56 166Z"/>
+    <g id="govde">
+      <path d="M252 161Q300 128 348 161M21 150H72M528 150H579" fill="none" stroke="#1E2124" stroke-width="17" stroke-linecap="round"/>
+      <path d="M22 150H34M566 150H578" fill="none" stroke="#DFE7E9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="merkez">
+      <path d="M378 184Q440 129 502 184Q440 239 378 184Z" fill="#FFF" stroke="#545B61" stroke-width="5"/>
+      <circle cx="440" cy="184" r="25" fill="#DFE7E9" stroke="#545B61" stroke-width="4"/>
+      <circle cx="440" cy="184" r="13" fill="#A8141F"/>
+    </g>
+    <path id="uc" d="M0 0L-14 -22H14Z"/>
+  </defs>
+  <rect width="1200" height="364" fill="#FFF"/>
+  <path d="M600 45V322" stroke="#D5DDE0" stroke-width="3"/>
+  <g font-family="Bitter, Georgia, serif" font-weight="700" font-size="64" text-anchor="middle" fill="#1E2124">
+    <text x="300" y="81">32 mm</text>
+    <text x="900" y="81">40 mm</text>
+  </g>
+  <g fill="#EDF2F3" stroke="#1E2124" stroke-width="24" paint-order="stroke">
+    <use href="#govde"/>
+    <use href="#kisa"/>
+    <use href="#kisa" transform="translate(600 0) scale(-1 1)"/>
+    <use href="#govde" x="600"/>
+    <use href="#uzun" x="600"/>
+    <use href="#uzun" transform="translate(1200 0) scale(-1 1)"/>
+  </g>
+  <g fill="#1E2124">
+    <path d="M160 146V238M760 146V270" stroke="#1E2124" stroke-width="8"/>
+    <use href="#uc" transform="translate(160 128) rotate(180)"/>
+    <use href="#uc" x="160" y="256"/>
+    <use href="#uc" transform="translate(760 128) rotate(180)"/>
+    <use href="#uc" x="760" y="288"/>
+  </g>
+  <use href="#merkez"/>
+  <use href="#merkez" x="600"/>
+  <g fill="#A8141F">
+    <path d="M440 200V239M1040 200V271" stroke="#FFF" stroke-width="16"/>
+    <path d="M440 200V239M1040 200V271" stroke="#A8141F" stroke-width="9" stroke-dasharray="10 6"/>
+    <use href="#uc" x="440" y="256"/>
+    <use href="#uc" x="1040" y="288"/>
+  </g>
+</svg>

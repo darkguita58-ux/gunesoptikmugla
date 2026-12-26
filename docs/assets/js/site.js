@@ -10,6 +10,22 @@
   var menuDugme = document.querySelector('.menu-dugme');
   var menu = document.getElementById('ana-menu');
   if (menuDugme && menu) {
+    function menuKapat() {
+      menuDugme.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('acik');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('acik')) {
+        menuKapat();
+        menuDugme.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if ((!menu.contains(e.target) && !menuDugme.contains(e.target)) || e.target.closest('#ana-menu a')) menuKapat();
+    });
+    document.addEventListener('focusin', function (e) {
+      if (!menu.contains(e.target) && !menuDugme.contains(e.target)) menuKapat();
+    });
     menuDugme.addEventListener('click', function () {
       var acik = menuDugme.getAttribute('aria-expanded') === 'true';
       menuDugme.setAttribute('aria-expanded', String(!acik));
@@ -49,17 +65,19 @@
   function turkiyeSaati() {
     // Tarayıcı hangi saat diliminde olursa olsun Türkiye saatini kullan
     var p = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', month:'2-digit', day:'2-digit', hourCycle:'h23'
     }).formatToParts(new Date());
     var o = {};
     p.forEach(function (x) { o[x.type] = x.value; });
     var gun = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
-    return { gun: gun, dakika: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+    return { gun: gun, ay:+o.month, tarih:+o.day, dakika: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
   }
   function dk(s) { var a = s.split(':'); return +a[0] * 60 + +a[1]; }
 
   function durumMetni(sube) {
     var t = turkiyeSaati();
+    // Ocak ayındaki özel mesai teyit edilmeden olağan saati kesin bilgi olarak göstermeyin.
+    if (t.ay === 1 && t.tarih === 1) return { acik:false, metin:'Yılbaşı için çalışma saatini telefonla teyit edin.' };
     var bugun = sube.hours[GUNLER[t.gun]];
     // Saatlerden sonra ek getirmemek için "Kapanış 19:00" biçimi kullanılıyor
     if (bugun && t.dakika >= dk(bugun[0]) && t.dakika < dk(bugun[1])) {
@@ -72,6 +90,7 @@
       var g = GUNLER[(t.gun + i) % 7];
       var h = sube.hours[g];
       if (h) {
+        if (t.ay === 12 && t.tarih + i === 32) return {acik:false, metin:'Şu an kapalı. Yılbaşı saatlerini telefonla teyit edin.'};
         return { acik: false, metin: 'Şu an kapalı. Açılış ' + (i === 1 ? 'yarın' : GUN_ADI[g].toLocaleLowerCase('tr')) + ' ' + h[0] };
       }
     }
@@ -101,15 +120,16 @@
     if (on) {
       sonOdak = document.activeElement;
       waPanel.hidden = false;
+      waPanel.scrollTop = 0;
       waDugme.setAttribute('aria-expanded', 'true');
       requestAnimationFrame(function () { waPanel.classList.add('gorunur'); });
       var ilk = waPanel.querySelector('input:checked') || waPanel.querySelector('input, textarea, button');
-      if (ilk) ilk.focus();
+      if (ilk) ilk.focus({ preventScroll: true });
     } else {
       waPanel.classList.remove('gorunur');
       waDugme.setAttribute('aria-expanded', 'false');
       setTimeout(function () { if (!waPanel.classList.contains('gorunur')) waPanel.hidden = true; }, 180);
-      if (sonOdak && sonOdak.focus) sonOdak.focus();
+      if (sonOdak && sonOdak.focus && waPanel.contains(document.activeElement)) sonOdak.focus({ preventScroll: true });
     }
   }
 
@@ -121,7 +141,7 @@
         if (r.value === s.label + ' (' + s.area + ')') r.checked = true;
       });
     }
-    waDugme.addEventListener('click', function () { panelAc(waPanel.hidden); });
+    waDugme.addEventListener('click', function () { panelAc(waDugme.getAttribute('aria-expanded') !== 'true'); });
     waPanel.querySelector('.wa-kapat').addEventListener('click', function () { panelAc(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !waPanel.hidden) panelAc(false);
@@ -136,13 +156,10 @@
       var f = e.target;
       var sube = (f.querySelector('input[name="wa-sube"]:checked') || {}).value || '';
       var konu = (f.querySelector('input[name="wa-konu"]:checked') || {}).value || '';
-      var mesaj = f.querySelector('textarea').value.trim();
       var satirlar = ['Merhaba, web sitenizden yazıyorum.'];
       if (sube) satirlar.push('Şube: ' + sube);
       if (konu) satirlar.push('Konu: ' + konu);
-      if (mesaj) satirlar.push('', mesaj);
       window.open('https://wa.me/' + WA_NUMARA + '?text=' + encodeURIComponent(satirlar.join('\n')), '_blank', 'noopener,noreferrer');
-      f.querySelector('textarea').value = '';
     });
   }
 
@@ -194,7 +211,7 @@
       ifr.src = btn.getAttribute('data-harita');
       ifr.title = btn.getAttribute('data-baslik') || 'Harita';
       ifr.loading = 'lazy';
-      ifr.referrerPolicy = 'no-referrer-when-downgrade';
+      ifr.referrerPolicy = 'no-referrer';
       kutu.innerHTML = '';
       kutu.appendChild(ifr);
     });

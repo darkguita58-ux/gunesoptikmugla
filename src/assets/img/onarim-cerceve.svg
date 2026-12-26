@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Gövdesinden ayrılmış sap ve menteşe vidası</title>
+  <defs>
+    <g id="kol">
+      <path d="M97 194 221 72Q258 35 301 64L352 104" stroke="#182f36" stroke-width="22"/>
+      <path d="m109 177 112-110" stroke="#618188" stroke-width="4"/>
+      <path d="M230 65Q263 39 299 66L351 104" stroke="#6b3927" stroke-width="26"/>
+      <path d="M231 61Q263 38 299 66L351 104" stroke="#a85d37" stroke-width="17"/>
+      <path d="M241 55Q266 42 296 64L347 101" stroke="#e4a468" stroke-width="4"/>
+      <path d="m252 65 7-22m11 24 10-22m17 35 14-20m1 32 15-20m2 33 13-20" stroke="#653424" stroke-width="6" opacity=".35"/>
+    </g>
+    <path id="borde" d="M116 193C133 167 333 160 386 187Q412 200 405 241C388 345 354 379 267 379C182 379 144 361 125 291Q105 216 116 193Z"/>
+    <g id="aro">
+      <path d="M402 237Q429 243 413 290" stroke="#8b704f" stroke-width="9"/>
+      <path d="M405 237Q426 243 414 288" stroke="#f2d6a9" stroke-width="3"/>
+      <g transform="rotate(-15 411 290)">
+        <rect x="397" y="258" width="27" height="67" rx="13.5" fill="white" stroke="#637e84" stroke-width="3"/>
+        <rect x="409" y="263" width="10" height="54" rx="5" fill="#d4e5e7"/>
+        <circle cx="409" cy="289" r="6" fill="#b79767"/>
+      </g>
+      <use href="#borde" transform="translate(0 6)" stroke="#101f25" stroke-width="20"/>
+      <use href="#borde" fill="#d3e6e9" stroke="#2b434b" stroke-width="17"/>
+      <path d="M133 207Q163 185 298 189L144 304Q123 238 133 207M151 321 321 190 342 194 161 332Z" fill="white" opacity=".68"/>
+      <path d="M134 189Q211 162 352 178M142 310Q163 377 263 377" stroke="#668086" stroke-width="3"/>
+      <path d="M132 214Q131 192 220 190M265 365C341 364 363 340 382 279" stroke="#a0bfc3" stroke-width="4"/>
+      <path d="M96 182 149 177 137 205 128 222 96 216Z" fill="#1a3239"/>
+      <path d="m98 184 44-4" stroke="#627b80" stroke-width="3"/>
+      <rect x="104" y="192" width="24" height="8" rx="4" fill="#e1bc85"/>
+    </g>
+  </defs>
+  <use href="#kol"/>
+  <use href="#kol" transform="translate(935 -20) scale(-1.06 .89)"/>
+  <path d="M394 221Q450 184 506 221" stroke="#182f36" stroke-width="21"/>
+  <path d="M405 208Q450 182 495 208" stroke="#567379" stroke-width="4"/>
+  <use href="#aro"/>
+  <use href="#aro" transform="translate(900) scale(-1 1)"/>
+  <g stroke="#806847" stroke-width="3">
+    <path d="M804 185H827V195H804ZM804 204H827V215H804Z" fill="#dfb87f"/>
+    <path d="m819 143 13-12 12 12-17 16-8-1Z" fill="#ddb77c"/>
+    <ellipse cx="825" cy="146" rx="8" ry="5" fill="#f6d59b"/>
+    <ellipse cx="826" cy="146" rx="3" ry="2" fill="#574532"/>
+    <ellipse cx="823" cy="185" rx="7" ry="3" fill="#6d593c"/>
+  </g>
+  <path d="M824 165V176" stroke="#647d82" stroke-width="3" stroke-dasharray="2 5"/>
+  <g transform="translate(834 84) rotate(11)" stroke="#5b4b38" stroke-width="3">
+    <path d="M-8-8H8V30L0 37-8 30Z" fill="#dbb176"/>
+    <rect x="-17" y="-22" width="34" height="16" rx="5" fill="#f3d29b"/>
+    <path d="M-13-17H13M-10 5 10 1M-10 14 10 10M-10 23 10 19M-9 31 9 27"/>
+  </g>
+  <g stroke="#a8141f" stroke-width="2.5">
+    <path d="M150 0V58L190 103M450 0V201M750 0V15L834 50M150 460V425L239 378M450 460V344L490 290M750 460V419L855 314V237L815 198"/>
+  </g>
+  <g fill="#b41c28" stroke="white" stroke-width="4">
+    <circle cx="190" cy="103" r="9"/><circle cx="450" cy="201" r="9"/><circle cx="834" cy="50" r="9"/>
+    <circle cx="239" cy="378" r="9"/><circle cx="490" cy="290" r="9"/><circle cx="815" cy="198" r="9"/>
+  </g>
+</svg>

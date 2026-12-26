@@ -5,6 +5,7 @@
     <select id="plan-yer">
       <option value="">Başlangıcı haritada seçin</option>
       <optgroup label="Muğla">
+        <option>Akyaka</option>
         <option>Bodrum</option><option>Dalaman</option><option>Datça</option><option>Fethiye</option>
         <option>Kavaklıdere</option><option>Köyceğiz</option><option>Marmaris</option><option>Menteşe</option>
         <option>Milas</option><option>Ortaca</option><option>Seydikemer</option><option>Ula</option><option>Yatağan</option>
@@ -29,6 +30,44 @@
   <div class="plan-sonuc">
     <p class="b-4" role="status" id="plan-ozet" aria-atomic="true"></p>
     <ul>{{rota_satirlari}}</ul>
+    <a class="baglanti" href="#girisler">Şube girişlerini karşılaştırın</a>
     <p class="kucuk">Saatler normal çalışma düzenine göredir. Resmî tatillerde ve kapanışa yakın ziyaretlerde <a href="{{root}}iletisim/">şubeyi arayarak</a> bilgi alabilirsiniz.</p>
+  </div>
+</section>
+
+<section id="girisler" class="girisler" aria-labelledby="giris-bas">
+  <h3 class="b-3" id="giris-bas">Şube girişlerini karşılaştırın</h3>
+  <p class="olcu" id="giris-bilgi">Basamak sayısı, eşik yüksekliği, net kapı genişliği, kapı tipi ve oturma yeri henüz doğrulanmadı. Bebek arabası veya yürüteçle gelecekseniz giriş koşullarını şubeyi arayarak teyit edin.</p>
+  <div class="giris-secim" hidden>
+    <strong id="giris-ozet" role="status"></strong>
+    <a href="#plan-gun">Gün ve saati değiştirin</a>
+    <button type="button" class="plan-islem" id="giris-tumu" aria-controls="giris-listesi"></button>
+  </div>
+  <noscript><p>Baskı için bir şube seçip tarayıcınızın yazdırma komutunu kullanın.</p></noscript>
+  <div id="giris-listesi">
+    <article class="giris-karti" data-giris="orhaniye" id="giris-orhaniye">
+      <h4 class="b-4"><a href="{{b1_url}}">{{b1_area}}</a> <span>{{b1_label}}</span></h4>
+      <div><p>İsmet Çatak Caddesi’nde Vizyon Apartmanı’nın zemin katındayız. Kapı numaramız 14/A.</p></div>
+      <div class="giris-eylem">
+        <a href="tel:{{b1_tel}}" aria-label="{{b1_area}} şubesini arayın, {{b1_phone}}">{{b1_phone}}</a>
+        <a class="giris-yaz" href="#giris-orhaniye">Baskı için seçin</a>
+      </div>
+    </article>
+    <article class="giris-karti" data-giris="emirbeyazit" id="giris-emirbeyazit">
+      <h4 class="b-4"><a href="{{b2_url}}">{{b2_area}}</a> <span>{{b2_label}}</span></h4>
+      <div><p>Güney Göz Hastanesi’nin karşısında, 19/C numaralı girişteyiz.</p></div>
+      <div class="giris-eylem">
+        <a href="tel:{{b2_tel}}" aria-label="{{b2_area}} şubesini arayın, {{b2_phone}}">{{b2_phone}}</a>
+        <a class="giris-yaz" href="#giris-emirbeyazit">Baskı için seçin</a>
+      </div>
+    </article>
+    <article class="giris-karti" data-giris="kotekli" id="giris-kotekli">
+      <h4 class="b-4"><a href="{{b3_url}}">{{b3_area}}</a> <span>{{b3_label}}</span></h4>
+      <div><p>Marmaris Yolu Bulvarı’nda, Dinlen İş Merkezi’ndeyiz. Yücelen Hastanesi’nin yanında, iki eczanenin arasındayız.</p></div>
+      <div class="giris-eylem">
+        <a href="tel:{{b3_tel}}" aria-label="{{b3_area}} şubesini arayın, {{b3_phone}}">{{b3_phone}}</a>
+        <a class="giris-yaz" href="#giris-kotekli">Baskı için seçin</a>
+      </div>
+    </article>
   </div>
 </section>

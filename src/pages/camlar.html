@@ -1,15 +1,27 @@
 ---
-{"title": "Gözlük Camı Çeşitleri | Progresif ve Kolormatik Camlar", "description": "Uzak ve yakın gözlük camlarını fotoğraflar üzerinde karşılaştırın. Kolormatik camın renk değişimini, inceltilmiş ve polarize camların farklarını inceleyin.", "path": "/camlar/", "nav": "camlar", "jsonld": "org", "styles": ["camlar.css"], "scripts": ["camlar.js"], "updated": "2026-12-26", "sharePhoto": "kolormatik.webp"}
+{"title": "Gözlük Camı Çeşitleri | Progresif ve Kolormatik Camlar", "description": "Uzak ve yakın gözlük camlarını fotoğraflar üzerinde karşılaştırın. Kolormatik camın renk değişimini, inceltilmiş ve polarize camların farklarını inceleyin.", "path": "/camlar/", "nav": "camlar", "jsonld": "org", "styles": ["camlar.css", "olcu-rehberi.css"], "scripts": ["camlar.js", "olcu-rehberi.js"], "updated": "2026-12-27", "sharePhoto": "kolormatik.webp"}
 ---
 <section class="bolum camlar-giris"><div class="kap">
-  <div class="bolum-bas"><h1 class="b-1">Muğla'da gözlük camları</h1>
+  <div class="bolum-bas"><h1 class="b-1">Muğla’da gözlük camları</h1>
   <p class="giris">Uzak ve yakın görüşü tek gözlükte birleştiren <a href="{{root}}camlar/progresif/">progresif camların</a> görüş bölgelerini ve güneşte koyulaşan <a href="#kolormatik">kolormatik camların</a> renk değişimini inceleyin.</p></div>
   {{inc_cam_dizini}}
 </div></section>
 
 <section class="cam-bolum bolum-vitrin" id="cam-tipleri" aria-labelledby="ct-b"><div class="kap">
-  <div class="cam-bas"><h2 class="b-2" id="ct-b">Uzak, yakın ve çok odaklı gözlük camları</h2><p class="giris">Görme ihtiyacınızı seçin, fotoğraftaki çizgiyi kaydırarak farkı inceleyin.</p></div>
-  <div class="ihtiyac-alan"><fieldset class="secim"><legend>Görme ihtiyacınız</legend><label class="secim-dugme"><input type="radio" name="ihtiyac" value="uzak" checked><span>Uzak görme güçlüğü</span></label><label class="secim-dugme"><input type="radio" name="ihtiyac" value="yakin"><span>Yakın görme güçlüğü</span></label><label class="secim-dugme"><input type="radio" name="ihtiyac" value="ikisi"><span>Uzak ve yakın görme güçlüğü</span></label><label class="secim-dugme"><input type="radio" name="ihtiyac" value="ekran"><span>Ekran mesafesinde güçlük</span></label></fieldset><div class="ihtiyac-panel"><div class="ihtiyac" data-ihtiyac="uzak">
+  <div class="cam-bas"><h2 class="b-2" id="ct-b">Uzak, yakın ve çok odaklı gözlük camları</h2>
+    <p class="giris">Yol tabelası uzakta, bilgisayar ekranı ara mesafede, elinizdeki kitap ise yakındadır. <a href="{{root}}camlar/progresif/#karsilastirma">Bu mesafeler için tek gözlük mü, iki ayrı gözlük mü?</a></p>
+    <p class="olcu-hareket">Fotoğraftaki çizgiyi sürükleyerek veya ok tuşlarıyla kaydırarak iki görünümü karşılaştırın.</p>
+  </div>
+  <div class="ihtiyac-alan">
+    <fieldset class="secim" hidden>
+      <legend>Hangi mesafeye bakıyorsunuz?</legend>
+      <label class="secim-dugme"><input type="radio" name="ihtiyac" value="uzak" aria-controls="cam-uzak" checked><span>Uzak</span></label>
+      <label class="secim-dugme"><input type="radio" name="ihtiyac" value="yakin" aria-controls="cam-yakin"><span>Yakın</span></label>
+      <label class="secim-dugme"><input type="radio" name="ihtiyac" value="ikisi" aria-controls="cam-ikisi"><span>Uzak ve yakın</span></label>
+      <label class="secim-dugme"><input type="radio" name="ihtiyac" value="ekran" aria-controls="cam-ekran"><span>Ekran ve masa</span></label>
+    </fieldset>
+    <div class="ihtiyac-panel" aria-live="polite">
+      <div class="ihtiyac" id="cam-uzak" data-ihtiyac="uzak">
 <figure class="kars" style="--oran:1200/800">
   <img src="{{root}}assets/foto/uzak-bulanik.webp" width="1200" height="800" alt="Uzaktaki evler ve dağlar (gözlüksüz)" loading="lazy" decoding="async">
   <div class="kars-ust"><img src="{{root}}assets/foto/uzak.webp" width="1200" height="800" alt="Uzaktaki evler ve dağlar (gözlükle)" loading="lazy" decoding="async"></div>
@@ -17,7 +29,8 @@
   <span class="kars-tut" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
   <input type="range" min="0" max="100" value="50" aria-label="Gözlüksüz ve gözlükle görüşü karşılaştırın">
 </figure>
-<div class="ihtiyac-metin"><h3 class="b-3">Uzak gözlüğü</h3><p>Tabela, televizyon gibi uzaktaki nesneleri net göremeyenler için hazırlanır. Tek odaklı bir camdır ve gün boyu kullanılabilir.</p></div></div><div class="ihtiyac" data-ihtiyac="yakin" hidden>
+<div class="ihtiyac-metin"><h3 class="b-3">Uzak gözlüğü</h3><p>Tek odaklı uzak camı, karşıdaki binalara veya uzaktaki bir tabelaya bakarken kullanılır.</p></div></div>
+<div class="ihtiyac" id="cam-yakin" data-ihtiyac="yakin">
 <figure class="kars" style="--oran:1200/800">
   <img src="{{root}}assets/foto/yakin-bulanik.webp" width="1200" height="800" alt="Yakından bakılan el işi (gözlüksüz)" loading="lazy" decoding="async">
   <div class="kars-ust"><img src="{{root}}assets/foto/yakin.webp" width="1200" height="800" alt="Yakından bakılan el işi (gözlükle)" loading="lazy" decoding="async"></div>
@@ -25,15 +38,17 @@
   <span class="kars-tut" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
   <input type="range" min="0" max="100" value="50" aria-label="Gözlüksüz ve gözlükle görüşü karşılaştırın">
 </figure>
-<div class="ihtiyac-metin"><h3 class="b-3">Yakın gözlüğü</h3><p>Telefon, kitap ve el işi gibi yakın mesafelerde net görmekte zorlananlar için hazırlanır. Okuma ve yakın çalışma sırasında kullanılır.</p></div></div><div class="ihtiyac" data-ihtiyac="ikisi" hidden>
+<div class="ihtiyac-metin"><h3 class="b-3">Yakın gözlüğü</h3><p>Okuma ve el işi gibi yakın çalışmalar için hazırlanır. Masanızdaki ekran, elinizde tuttuğunuz kitaptan daha uzakta olabilir.</p></div></div>
+<div class="ihtiyac" id="cam-ikisi" data-ihtiyac="ikisi">
 <figure class="kars" style="--oran:1200/800">
   <img src="{{root}}assets/foto/ikisi-bulanik.webp" width="1200" height="800" alt="Pencereden manzara, bilgisayar ve defter (gözlüksüz)" loading="lazy" decoding="async">
-  <div class="kars-ust"><img src="{{root}}assets/foto/ikisi.webp" width="1200" height="800" alt="Pencereden manzara, bilgisayar ve defter (gözlükle)" loading="lazy" decoding="async"></div>
+  <div class="kars-ust"><img src="{{root}}assets/foto/ikisi.webp" width="1200" height="800" alt="Progresif camla üç mesafe örneği, uzakta manzara, ortada ekran ve yakında defter" loading="lazy" decoding="async"></div>
   <span class="kars-et kars-sol" aria-hidden="true">Gözlüksüz</span><span class="kars-et kars-sag" aria-hidden="true">Gözlükle</span>
   <span class="kars-tut" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
   <input type="range" min="0" max="100" value="50" aria-label="Gözlüksüz ve gözlükle görüşü karşılaştırın">
 </figure>
-<div class="ihtiyac-metin"><h3 class="b-3">Progresif cam</h3><p>Uzak, ara ve yakın mesafeyi tek camda birleştirir. Camın üst bölümü uzak, alt bölümü yakın görüş içindir. Gözlük değiştirme ihtiyacını azaltır ve camda çizgi görünmez. <a href="{{root}}camlar/progresif/">Progresif cam hakkında detaylı bilgi</a></p></div></div><div class="ihtiyac" data-ihtiyac="ekran" hidden>
+<div class="ihtiyac-metin"><h3 class="b-3">Progresif cam</h3><p>Manzaraya camın üst bölümünden, bilgisayar ekranına orta bölümünden, deftere alt bölümünden bakılır. <a href="{{root}}camlar/progresif/#gorus-bolgeleri">Progresif camın üç görüş bölgesini inceleyin.</a></p></div></div>
+<div class="ihtiyac" id="cam-ekran" data-ihtiyac="ekran">
 <figure class="kars" style="--oran:1200/800">
   <img src="{{root}}assets/foto/ofis-bulanik.webp" width="1200" height="800" alt="Ofis masası ve ekran (gözlüksüz)" loading="lazy" decoding="async">
   <div class="kars-ust"><img src="{{root}}assets/foto/ofis.webp" width="1200" height="800" alt="Ofis masası ve ekran (gözlükle)" loading="lazy" decoding="async"></div>
@@ -41,8 +56,8 @@
   <span class="kars-tut" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
   <input type="range" min="0" max="100" value="50" aria-label="Gözlüksüz ve gözlükle görüşü karşılaştırın">
 </figure>
-<div class="ihtiyac-metin"><h3 class="b-3">Ofis camı</h3><p>Ekran ve masa mesafesi için hazırlanır. Gününün büyük bölümünü masa başında geçirenlere uygundur. Araç kullanımı için uygun değildir.</p></div></div></div></div>
-  <p class="demo-not ihtiyac-not">Gözlük numaranız göz hekiminiz tarafından belirlenir. Reçetenize uygun cam seçiminde şubelerimizde destek verilir.</p>
+<div class="ihtiyac-metin"><h3 class="b-3">Ofis camı</h3><p>Masadaki belgeler ile bilgisayar ekranı arasında geçiş yaparken yakın ve ara mesafelere odaklanır. Araç kullanımı için uygun değildir.</p></div></div></div></div>
+  <p class="demo-not ihtiyac-not">Görseller temsilîdir. Gözlük numaranızı göz hekiminiz belirler.</p>
 </div></section>
 
 <section class="cam-bolum" id="inceltilmis" aria-labelledby="ic-b"><div class="kap">
@@ -89,7 +104,7 @@
 </div></section>
 
 <section class="cam-bolum bolum-vitrin" id="polarize" aria-labelledby="pz-b"><div class="kap">
-  <div class="cam-bas"><h2 class="b-2" id="pz-b">Polarize cam</h2><p class="giris">Su yüzeyi, ıslak yol ve araç kaputu gibi yüzeylerden yansıyan parlamayı azaltır. Farkı görmek için gözlüğü sahne üzerinde hareket ettirin.</p></div>
+  <div class="cam-bas"><h2 class="b-2" id="pz-b">Polarize cam</h2><p class="giris">Denizde ve ıslak yolda güneş ışığı yüzeyden yansır. Polarize filtre bu yansımanın yol açtığı parlamayı azaltır. <span class="olcu-hareket">Gözlüğü görüntü üzerinde sürükleyin veya ok tuşlarıyla hareket ettirin.</span></p></div>
   <div class="polar" data-polar="{{root}}assets/foto/">
     <figure class="polar-sahne" tabindex="0" role="group" aria-label="Güneşin parladığı bir koy ve üzerinde polarize gözlük. Ok tuşlarıyla gezdirin.">
       <canvas width="1600" height="896"></canvas>
@@ -101,6 +116,14 @@
       <div class="polar-yazi"><p class="demo-okuma polar-sonuc" aria-live="polite">Parlama azalır, su altı daha net görünür</p>
       <p class="demo-not">Temsilî gösterimdir. Bazı ekranlar polarize camla belli açılarda karanlık görünebilir.</p></div>
     </div>
+  </div>
+  <div class="olcu-gunes">
+    <h3 class="b-3">Numaralı güneş gözlüğünde hangi özellikler ayrı seçilir?</h3>
+    <dl>
+      <div><dt>Renk ve koyuluk</dt><dd>Gri ve kahverengi birer renk seçeneğidir. Koyuluk, camın ne kadar görünür ışık geçirdiğini belirtir. <a href="#renkli">Cam renklerini karşılaştırın.</a></dd></div>
+      <div><dt>Polarizasyon</dt><dd>Camın koyuluğundan polarize olup olmadığı anlaşılmaz. <a href="{{root}}camlar/gunes-gozlugu-etiketi/">Güneş gözlüğü etiketindeki filtre kodlarını inceleyin.</a></dd></div>
+      <div><dt>Numaralı cam</dt><dd>Reçetenize ve seçtiğiniz çerçeveye göre hangi renk ve polarize filtre seçeneklerinin uygulanabildiğini optisyene sorun.</dd></div>
+    </dl>
   </div>
 </div></section>
 
@@ -120,7 +143,7 @@
 
 <section class="bolum bolum-vitrin" id="teslim"><div class="kap"><div class="bolum-bas"><h2 class="b-2">Teslim süreleri</h2></div>{{inc_teslim}}</div></section>
 <section class="bant"><div class="kap"><div><h2>Muğla’da gözlük camı seçimi</h2><p class="cam-iletisim">Cam türleri ve teslim süreleri hakkında bilgi alabilirsiniz. <a href="{{root}}subeler/#ziyaret">Menteşe’de şube ve saat seçin</a>.</p></div>
-<button class="dugme dugme-ters" type="button" data-wa data-wa-konu="Diğer">WhatsApp'tan yazın</button></div></section>
+<a class="dugme dugme-ters" href="https://wa.me/{{whatsapp}}" rel="noopener noreferrer" data-wa data-wa-konu="Diğer">WhatsApp’tan yazın</a></div></section>
 <script type="application/json" id="ince-veri">{{inc_veri_ince}}</script>
 <script type="application/json" id="yuz-veri">{{inc_veri_yuz}}</script>
 <script type="application/json" id="polar-veri">{{inc_veri_polar}}</script>
