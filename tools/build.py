@@ -12,6 +12,7 @@ Kullanım:  python tools/build.py
 """
 from __future__ import annotations
 
+import hashlib
 import html
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
@@ -305,6 +306,13 @@ def kesme_isareti(html):
     return "".join(p if p.startswith("<") else re.sub(r"(?<=\w)(?:'|&#x27;|&#39;)(?=\w)", "’", p) for p in parcalar)
 
 
+def versioned(root: str, path: str) -> str:
+    """Aynı içerik aynı URL'yi alır, yeni JS ve CSS eski CDN kopyalarına takılmaz."""
+    path = "assets/" + path
+    digest = hashlib.sha256((OUT / path).read_bytes()).hexdigest()[:12]
+    return f"{root}{path}?v={digest}"
+
+
 def build_page(meta: dict, body: str, extra: dict | None = None, where: str = "") -> tuple[Path, str]:
     path = meta["path"]
     root = root_prefix(path)
@@ -334,11 +342,14 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
         "footer_subeler": footer_branches(root),
         "sube_verisi": branch_data_json(),
         "jsonld": jsonld(meta.get("jsonld", "org"), meta=meta),
+        "site_stylesheet": versioned(root, "css/site.css"),
+        "site_script": versioned(root, "js/site.js"),
+        "count_script": versioned(root, "js/olcum.js"),
         "page_scripts": "".join(
-            f'<script src="{root}assets/js/{s}" defer></script>' for s in meta.get("scripts", [])
+            f'<script src="{versioned(root, "js/" + s)}" defer></script>' for s in meta.get("scripts", [])
         ),
         "page_styles": "".join(
-            f'<link rel="stylesheet" href="{root}assets/css/{s}">' for s in meta.get("styles", [])
+            f'<link rel="stylesheet" href="{versioned(root, "css/" + s)}">' for s in meta.get("styles", [])
         ),
         "body_class": meta.get("bodyClass", ""),
     }
