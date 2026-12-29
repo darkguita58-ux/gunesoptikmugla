@@ -81,13 +81,12 @@
       if (!kart.dataset.olculdu) kart.querySelector('div').append(metin('p', 'Giriş ölçüleri ve oturma yeri doğrulanmadı.'));
     }
   }
-  const parcalar = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit',
-    weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-  }).formatToParts(new Date());
-  const deger = tip => parcalar.find(p => p.type === tip).value;
-  gun.value = deger('weekday').toLowerCase();
-  saat.value = deger('hour') + ':' + deger('minute');
+  const gunler = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const acilis = GO.turkiyeSaati();
+  if (!saat.value) {
+    gun.value = acilis.gunKodu;
+    saat.value = acilis.saat;
+  }
 
   function hesapla() {
     const baslangic = yer.value ? yer.value + ', ' + yer.selectedOptions[0].parentElement.label + ', Türkiye' : '';
@@ -101,21 +100,23 @@
       }
     }
     const varis = saat.value;
+    const simdi = GO.turkiyeSaati();
+    const uyari = GO.ozelGun(simdi.tarih(simdi.sonraki(gun.value)));
     let adet = 0;
     for (const { sube, li, yol, adres, etiket, durum, varisGunu } of satirlar) {
       const zaman = sube.hours[gun.value];
-      const acik = Boolean(zaman && varis >= zaman[0] && varis < zaman[1]);
+      const acik = Boolean(!uyari && zaman && varis >= zaman[0] && varis < zaman[1]);
       if (acik) adet++;
       li.classList.toggle('plan-acik', acik);
       varisGunu.textContent = gun.selectedOptions[0].text + ' ' + saatYaz(varis);
-      durum.textContent = zaman
-        ? (varis ? (acik ? 'Açık, ' : 'Kapalı, ') : '') + aralikYaz(...zaman) : 'Gün boyu kapalı';
+      durum.textContent = uyari || (zaman
+        ? (varis ? (acik ? 'Açık, ' : 'Kapalı, ') : '') + aralikYaz(...zaman) : 'Gün boyu kapalı');
       etiket.textContent = durum.textContent + (acik ? ' · Kapanışa ' + kalan(dakika(zaman[1]) - dakika(varis)) + ' kaldı' : '');
       const url = new URL(adres);
       if (baslangic) url.searchParams.set('origin', baslangic);
       yol.href = url.href;
     }
-    const ozet = !varis ? 'Lütfen bir varış saati seçin.'
+    const ozet = uyari ? uyari : !varis ? 'Lütfen bir varış saati seçin.'
       : gun.selectedOptions[0].text + ' ' + saatYaz(varis) + (adet ? ' için ' + adet + ' şube açık.' : ' için açık şube bulunmuyor.');
     el('plan-ozet').textContent = ozet;
     el('giris-ozet').textContent = ozet + (!adet || tumunuGoster ? ' Tüm girişler listeleniyor.' : '');
@@ -141,7 +142,6 @@
   const form = el('teslim-form'), donusler = el('teslim-donusler');
   const sonuc = el('teslim-sonuc'), ara = el('teslim-ara');
   const [hazirGun, hazirSaat] = el('teslim-hazir').querySelectorAll('input');
-  const gunler = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
   // Tarihleri takvim günü olarak tut. Cihazın saat dilimi, haftanın gününü değiştirmesin.
   const tarihBicimi = new Intl.DateTimeFormat('tr-TR', {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'
@@ -195,7 +195,7 @@
     if (!!hazirGun.value !== !!hazirSaat.value || !hazirGun.validity.valid || !hazirSaat.validity.valid) {
       return uyari('Tahmini hazır olma tarihini ve saatini birlikte girin veya tahmini kaldırın.');
     }
-    if ([ilk, ...donus].some(a => a.tarih.endsWith('-01-01'))) {
+    if ([ilk, ...donus].some(a => GO.ozelGun(a.tarih))) {
       return uyari('Yılbaşı için olağan saatler geçerli olmayabilir. Lütfen şubeyi arayarak saatleri doğrulayın.');
     }
     const gorusme = kesisim(sube, ilk);
@@ -258,7 +258,7 @@
   }
 
   // Örnekteki perşembe geçince aynı gün dizisini gelecek haftalara taşı.
-  const bugun = new Date([deger('year'), deger('month'), deger('day')].join('-'));
+  const bugun = new Date(acilis.tarih(0));
   const ornek = new Date('2027-01-07');
   if (ornek < bugun) ornek.setUTCDate(ornek.getUTCDate() + 7 * Math.ceil((bugun - ornek) / 604800000));
   const ornekGun = fark => new Date(ornek.getTime() + fark * 86400000).toISOString().slice(0, 10);
@@ -292,5 +292,6 @@
   });
   teslimHesapla();
   el('teslim-plani').querySelector('.teslim-ornek').open = false;
+  GO.donuste(() => { hesapla(); teslimHesapla(); });
   form.hidden = false;
 })();

@@ -48,6 +48,11 @@
 }
 .as-sap { pointer-events: auto; }
 .as-kazi { font-family: var(--f-metin); font-weight: 700; letter-spacing: .04em; }
+.as-hareket {
+  position: absolute; top: .9rem; right: .9rem; z-index: 3;
+  background: #fff; border: 1px solid var(--cizgi); border-radius: 2rem;
+  color: var(--murekkep); font: inherit; font-size: .875rem; padding: .45rem .8rem; cursor: pointer;
+}
 .as-ipucu { left: 1.25rem; bottom: 1.25rem; }
 
 @media (max-width: 900px) {
@@ -120,6 +125,8 @@
 .as-hazir li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.15rem - 1px); top: 3.1rem; bottom: -.8rem; width: 2px; background: var(--cizgi); }
 .as-hazir li.secili::before { background: var(--kirmizi); border-color: var(--kirmizi); color: #fff; }
 .as-hazir li h3 { font-size: var(--t-1); margin-bottom: .2rem; } .as-hazir li p { margin: 0; color: var(--metin-2); }
+.as-hazir h3 button { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.as-hazir h3 button::after { content: ""; position: absolute; inset: 0; z-index: 2; }
 .as-hazir li img { display: none; }
 .as-teslim { padding-bottom: clamp(3.25rem, 2rem + 5vw, 6.5rem); }
 @media (max-width: 900px) {

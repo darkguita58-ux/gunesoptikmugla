@@ -8,7 +8,8 @@
 #rehber-sayi {margin:.5rem 0 0; min-height:1.6em}
 .rehber-manzara { display:block;position:relative;overflow:hidden;border-radius:var(--r-buyuk);aspect-ratio:11/7;isolation:isolate;background:var(--vitrin) }
 .rehber-manzara>img, .rehber-manzara>svg {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rehber-manzara>img { filter:blur(4px);transform:scale(1.025) }
+.rehber-manzara>.rehber-net { clip-path:url(#net-bolge) }
+.rehber-manzara>img:first-child { filter:blur(4px);transform:scale(1.025) }
 .rehber-manzara span {position:absolute;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap; color:var(--murekkep);font-size:.88rem;font-weight:650;background:#fff;padding:.48rem 1rem;border-radius:var(--r-hap)}
 .rehber-manzara:hover span {color:var(--kirmizi-koyu);text-decoration:underline}
 .rehber-dizin {padding-bottom:3rem}

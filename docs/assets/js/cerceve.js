@@ -60,27 +60,40 @@
   function listeYaz() {
     var o = oner();
     liste.innerHTML = o.concat(Object.keys(CERCEVE).filter(function (c) { return o.indexOf(c) < 0; })).map(function (c) {
-      return '<label><input type="radio" name="cs-c" value="' + c + '"' + (c === cerceve ? ' checked' : '') + '><span><img src="' + kok + 'c-' + c + '.webp" alt="" loading="lazy">' + CERCEVE[c] + '<small>' + (o.indexOf(c) < 0 ? '' : 'Önerilen') + '</small></span></label>';
+      return '<label><input type="radio" name="cs-c" value="' + c + '"' + (c === cerceve ? ' checked' : '') + '><span><img src="' + kok + 'c-' + c + '-288.webp" alt="" loading="lazy">' + CERCEVE[c] + '<small>' + (o.indexOf(c) < 0 ? '' : 'Önerilen') + '</small></span></label>';
     }).join('');
   }
-  function yuzGoster() {
+  var tekrar = document.createElement('button');
+  tekrar.type = 'button';
+  tekrar.className = 'dugme dugme-ikincil';
+  tekrar.textContent = 'Yüz fotoğrafı yüklenemedi. Yeniden dene';
+  tekrar.addEventListener('click', function () { kap.focus({ preventScroll: true }); yuzGoster(cerceve); });
+  function yuzGoster(secili) {
     var ad = cins + '-' + sekil, s = SEKIL[sekil], yeni = new Image();
-    cerceve = oner()[0];
+    cerceve = secili || oner()[0];
     document.getElementById('cs-ad').textContent = s[0];
     document.getElementById('cs-tanim').textContent = s[1];
     document.getElementById('cs-oneri').textContent = s[2];
     listeYaz();
     goz.style.opacity = 0;
     yeni.className = 'cs-yuz gelen'; yeni.alt = ''; yeni.width = 896; yeni.height = 1088;
-    yeni.src = kok + ad + '.webp';
-    (yeni.decode ? yeni.decode().catch(function () {}) : Promise.resolve()).then(function () {
+    yeni.onerror = function () {
       if (ad !== cins + '-' + sekil) return;
+      dur();
+      sahne.hidden = true;
+      sahne.after(tekrar);
+    };
+    yeni.onload = function () {
+      if (ad !== cins + '-' + sekil) return;
+      tekrar.remove();
+      sahne.hidden = false;
       var eski = tum('.cs-yuz', sahne);
       sahne.insertBefore(yeni, svg);
       setTimeout(function () { eski.forEach(function (e) { e.remove(); }); }, 650);
       svg.classList.remove('soluk'); svg.classList.remove('ciz'); hat(svg, V.yuz[ad]); yeniden(svg, 'ciz');
       takSonra(az || !cizgi.checked ? 200 : 1900);
-    });
+    };
+    yeni.src = kok + ad + '.webp';
   }
   function sec(ad, deger) { var r = tek('input[name="' + ad + '"][value="' + deger + '"]', kap); if (r) r.checked = true; }
 
@@ -155,6 +168,20 @@
   }
   tek('.cs-cizim', os).innerHTML = [oy.x - oy.en / 2, oy.x + oy.en / 2].map(function (x) { return '<path class="en" d="M' + x + ' ' + (oy.y - 130) + 'v260"/>'; }).join('');
   en.addEventListener('input', olcu); olcu();
+  GO.donuste(function () {
+    var yeniCins = tek('[name="cs-cins"]:checked', kap).value;
+    var yeniSekil = tek('[name="cs-sekil"]:checked', kap).value;
+    var secili = tek('[name="cs-c"]:checked', kap);
+    if (yeniCins !== cins || yeniSekil !== sekil) {
+      dur(); cins = yeniCins; sekil = yeniSekil;
+      yuzGoster(secili && secili.value !== cerceve ? secili.value : null);
+    } else if (secili && secili.value !== cerceve) {
+      dur(); cerceve = secili.value; takSonra(120);
+    }
+    svg.classList.toggle('kapali', !cizgi.checked);
+    soru.dispatchEvent(new Event('change'));
+    olcu();
+  });
 
   /* 52 □ 18 çizimi */
   var c = V.cerceve.klasik, s = document.getElementById('cs-sayi-svg');

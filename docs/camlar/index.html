@@ -22,9 +22,10 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/yazi/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/yazi/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=1b51d6544bd1">
-<link rel="stylesheet" href="../assets/css/camlar.css?v=26608f79fc58"><link rel="stylesheet" href="../assets/css/olcu-rehberi.css?v=3b8fffd4b148">
+<link rel="stylesheet" href="../assets/css/site.css?v=780ef55058ff">
+<link rel="stylesheet" href="../assets/css/camlar.css?v=cfc3650045b0"><link rel="stylesheet" href="../assets/css/olcu-rehberi.css?v=3b8fffd4b148">
 <noscript><style>
+#rehber-suz,[data-et-js] { display:none !important }
 .menu-dugme,.yazi-dugme,.wa-dugme,button[data-wa],button[data-harita],.harita-kutu { display:none }
 @media (max-width:1120px) {
   .ust { position:static }
@@ -114,8 +115,8 @@
 <div class="ihtiyac-metin"><h3 class="b-3">Uzak gözlüğü</h3><p>Tek odaklı uzak camı, karşıdaki binalara veya uzaktaki bir tabelaya bakarken kullanılır.</p></div></div>
 <div class="ihtiyac" id="cam-yakin" data-ihtiyac="yakin">
 <figure class="kars" style="--oran:1200/800">
-  <img src="../assets/foto/yakin-bulanik.webp" width="1200" height="800" alt="Yakından bakılan el işi (gözlüksüz)" loading="lazy" decoding="async">
-  <div class="kars-ust"><img src="../assets/foto/yakin.webp" width="1200" height="800" alt="Yakından bakılan el işi (gözlükle)" loading="lazy" decoding="async"></div>
+  <img hidden data-src="../assets/foto/yakin-bulanik.webp" width="1200" height="800" alt="Yakından bakılan el işi (gözlüksüz)" loading="lazy" decoding="async"><noscript><img src="../assets/foto/yakin-bulanik.webp" width="1200" height="800" alt="Yakından bakılan el işi (gözlüksüz)" loading="lazy" decoding="async"></noscript>
+  <div class="kars-ust"><img hidden data-src="../assets/foto/yakin.webp" width="1200" height="800" alt="Yakından bakılan el işi (gözlükle)" loading="lazy" decoding="async"><noscript><img src="../assets/foto/yakin.webp" width="1200" height="800" alt="Yakından bakılan el işi (gözlükle)" loading="lazy" decoding="async"></noscript></div>
   <span class="kars-et kars-sol" aria-hidden="true">Gözlüksüz</span><span class="kars-et kars-sag" aria-hidden="true">Gözlükle</span>
   <span class="kars-tut" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
   <input type="range" min="0" max="100" value="50" aria-label="Gözlüksüz ve gözlükle görüşü karşılaştırın">
@@ -123,8 +124,8 @@
 <div class="ihtiyac-metin"><h3 class="b-3">Yakın gözlüğü</h3><p>Okuma ve el işi gibi yakın çalışmalar için hazırlanır. Masanızdaki ekran, elinizde tuttuğunuz kitaptan daha uzakta olabilir.</p></div></div>
 <div class="ihtiyac" id="cam-ikisi" data-ihtiyac="ikisi">
 <figure class="kars" style="--oran:1200/800">
-  <img src="../assets/foto/ikisi-bulanik.webp" width="1200" height="800" alt="Pencereden manzara, bilgisayar ve defter (gözlüksüz)" loading="lazy" decoding="async">
-  <div class="kars-ust"><img src="../assets/foto/ikisi.webp" width="1200" height="800" alt="Progresif camla üç mesafe örneği, uzakta manzara, ortada ekran ve yakında defter" loading="lazy" decoding="async"></div>
+  <img hidden data-src="../assets/foto/ikisi-bulanik.webp" width="1200" height="800" alt="Pencereden manzara, bilgisayar ve defter (gözlüksüz)" loading="lazy" decoding="async"><noscript><img src="../assets/foto/ikisi-bulanik.webp" width="1200" height="800" alt="Pencereden manzara, bilgisayar ve defter (gözlüksüz)" loading="lazy" decoding="async"></noscript>
+  <div class="kars-ust"><img hidden data-src="../assets/foto/ikisi.webp" width="1200" height="800" alt="Progresif camla üç mesafe örneği, uzakta manzara, ortada ekran ve yakında defter" loading="lazy" decoding="async"><noscript><img src="../assets/foto/ikisi.webp" width="1200" height="800" alt="Progresif camla üç mesafe örneği, uzakta manzara, ortada ekran ve yakında defter" loading="lazy" decoding="async"></noscript></div>
   <span class="kars-et kars-sol" aria-hidden="true">Gözlüksüz</span><span class="kars-et kars-sag" aria-hidden="true">Gözlükle</span>
   <span class="kars-tut" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
   <input type="range" min="0" max="100" value="50" aria-label="Gözlüksüz ve gözlükle görüşü karşılaştırın">
@@ -132,8 +133,8 @@
 <div class="ihtiyac-metin"><h3 class="b-3">Progresif cam</h3><p>Manzaraya camın üst bölümünden, bilgisayar ekranına orta bölümünden, deftere alt bölümünden bakılır. <a href="../camlar/progresif/#gorus-bolgeleri">Progresif camın üç görüş bölgesini inceleyin.</a></p></div></div>
 <div class="ihtiyac" id="cam-ekran" data-ihtiyac="ekran">
 <figure class="kars" style="--oran:1200/800">
-  <img src="../assets/foto/ofis-bulanik.webp" width="1200" height="800" alt="Ofis masası ve ekran (gözlüksüz)" loading="lazy" decoding="async">
-  <div class="kars-ust"><img src="../assets/foto/ofis.webp" width="1200" height="800" alt="Ofis masası ve ekran (gözlükle)" loading="lazy" decoding="async"></div>
+  <img hidden data-src="../assets/foto/ofis-bulanik.webp" width="1200" height="800" alt="Ofis masası ve ekran (gözlüksüz)" loading="lazy" decoding="async"><noscript><img src="../assets/foto/ofis-bulanik.webp" width="1200" height="800" alt="Ofis masası ve ekran (gözlüksüz)" loading="lazy" decoding="async"></noscript>
+  <div class="kars-ust"><img hidden data-src="../assets/foto/ofis.webp" width="1200" height="800" alt="Ofis masası ve ekran (gözlükle)" loading="lazy" decoding="async"><noscript><img src="../assets/foto/ofis.webp" width="1200" height="800" alt="Ofis masası ve ekran (gözlükle)" loading="lazy" decoding="async"></noscript></div>
   <span class="kars-et kars-sol" aria-hidden="true">Gözlüksüz</span><span class="kars-et kars-sag" aria-hidden="true">Gözlükle</span>
   <span class="kars-tut" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
   <input type="range" min="0" max="100" value="50" aria-label="Gözlüksüz ve gözlükle görüşü karşılaştırın">
@@ -256,7 +257,7 @@
           <!--email_off--><a href="mailto:gunesoptik485@hotmail.com">gunesoptik485@hotmail.com</a><!--/email_off-->
         </p>
       </div>
-      <div class="alt-subeler">
+      <div class="alt-subeler"><h2 class="gizli">Şubelerimiz</h2>
         <div class="alt-sube">
           <h3><a href="../subeler/orhaniye/">Güneş Optik 1</a> <span>Orhaniye</span></h3>
           <p>Orhaniye Mah. Vizyon Apartmanı, İsmet Çatak Cd. No: 14/A, 48000 Menteşe / Muğla</p>
@@ -307,7 +308,7 @@
   </div>
 </footer>
 
-<div class="wa-panel" id="wa-panel" data-numara="905343984422" role="dialog" aria-labelledby="wa-baslik" hidden>
+<dialog class="wa-panel" id="wa-panel" data-numara="905343984422" role="dialog" aria-labelledby="wa-baslik" hidden>
   <div class="wa-ust">
     <h2 id="wa-baslik">WhatsApp’tan yazın</h2>
     <button class="wa-kapat" type="button" aria-label="Pencereyi kapat">
@@ -341,11 +342,11 @@
     <a href="tel:+902522141213">Emirbeyazıt (0252) 214 12 13</a>
     <a href="tel:+902522230602">Kötekli (0252) 223 06 02</a>
   </p>
-</div>
+</dialog>
 
 <script id="sube-verisi" type="application/json">[{"id": "orhaniye", "label": "Güneş Optik 1", "area": "Orhaniye", "tel": "+902522145507", "hours": {"mon": ["08:30", "19:00"], "tue": ["08:30", "19:00"], "wed": ["08:30", "19:00"], "thu": ["08:30", "19:00"], "fri": ["08:30", "19:00"], "sat": ["09:00", "18:00"], "sun": null}}, {"id": "emirbeyazit", "label": "Güneş Optik 2", "area": "Emirbeyazıt", "tel": "+902522141213", "hours": {"mon": ["08:30", "17:00"], "tue": ["08:30", "17:00"], "wed": ["08:30", "17:00"], "thu": ["08:30", "17:00"], "fri": ["08:30", "17:00"], "sat": ["08:30", "13:00"], "sun": null}}, {"id": "kotekli", "label": "Güneş Optik 3", "area": "Kötekli", "tel": "+902522230602", "hours": {"mon": ["08:30", "18:00"], "tue": ["08:30", "18:00"], "wed": ["08:30", "18:00"], "thu": ["08:30", "18:00"], "fri": ["08:30", "18:00"], "sat": ["08:30", "15:00"], "sun": null}}]</script>
-<script src="../assets/js/site.js?v=9d24b1325ead" defer></script>
+<script src="../assets/js/site.js?v=b184b2222f70" defer></script>
 <script src="../assets/js/olcum.js?v=0bcf034dd1fd" defer></script>
-<script src="../assets/js/camlar.js?v=840fa968e484" defer></script><script src="../assets/js/olcu-rehberi.js?v=bee3084e230c" defer></script>
+<script src="../assets/js/camlar.js?v=5f84d9593399" defer></script><script src="../assets/js/olcu-rehberi.js?v=26cca0fd7a9a" defer></script>
 </body>
 </html>

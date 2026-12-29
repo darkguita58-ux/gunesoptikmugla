@@ -494,7 +494,9 @@ input[type="range"].surgu {
 .wa-dugme[aria-expanded="true"] { background: var(--murekkep); color: #fff; border-color: var(--murekkep); }
 .wa-dugme[aria-expanded="true"] svg { color: #fff; }
 
+.wa-panel::backdrop { background: transparent; }
 .wa-panel {
+  margin: 0; top: auto; left: auto; max-width: none; color: inherit;
   position: fixed; z-index: 61; right: max(1rem, env(safe-area-inset-right)); bottom: 5rem;
   width: min(25rem, calc(100vw - 2rem)); max-height: calc(100vh - 7rem); overflow: auto;
   background: #fff; border: 1px solid var(--cizgi); border-radius: var(--r-buyuk);

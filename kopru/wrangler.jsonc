@@ -5,6 +5,10 @@
   "workers_dev": false,
   "preview_urls": false,
   "send_metrics": false,
+  "services": [
+    { "binding": "MARKET", "service": "gunesoptikmugla-market" },
+    { "binding": "KATALOG", "service": "gunesoptikmugla-katalog" }
+  ],
   "analytics_engine_datasets": [
     { "binding": "ETKILESIM", "dataset": "gunesoptikmugla_iletisim" }
   ],

@@ -6,6 +6,7 @@
   if (!ac || ac.hidden) return;
   if (!veri) { ac.remove(); return; }
   var V = JSON.parse(veri.textContent), bul = ac.querySelector('.ac-bulanik'), goz = ac.querySelector('.ac-gozluk');
+  goz.src = goz.dataset.src;
   var BEKLE = 850, GEL = 850, TAK = 950, bas = 0, bitti = false;
   function yumusak(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function cikis(t) { return 1 - Math.pow(1 - t, 3); }
@@ -95,6 +96,18 @@
   }
   function baslat() { if (!kare && gorunur) kare = requestAnimationFrame(dongu); }
 
+  var dugme = sahne.querySelector('.as-hareket');
+  function hareketYaz() { dugme.textContent = sabit ? 'Hareketi başlat' : 'Hareketi durdur'; }
+  hareketYaz();
+  dugme.hidden = false;
+  dugme.addEventListener('click', function (e) {
+    e.stopPropagation();
+    sabit = !sabit;
+    hx = x; hy = y; uzerinde = false; sonEtkilesim = -1e9;
+    hareketYaz();
+    baslat();
+  });
+
   function konum(e) {
     var r = sahne.getBoundingClientRect();
     return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
@@ -102,6 +115,7 @@
 
   // Fare: basmadan da cam imleci izler
   sahne.addEventListener('pointermove', function (e) {
+    if (e.target === dugme || (sabit && !surukle)) return;
     var p = konum(e);
     if (surukle && e.pointerId === surukle.id) {
       hedef(p[0] - surukle.dx, p[1] - surukle.dy); etkilesim();
@@ -144,9 +158,25 @@
   var kap = document.getElementById('as-hazir');
   if (!kap) return;
   var foto = kap.querySelectorAll('.as-hazir-foto img'), adim = kap.querySelectorAll('li'), i = 0, saat = 0;
-  function sec(n) { i = n; [foto, adim].forEach(function (l) { l.forEach(function (e, k) { e.classList.toggle('secili', k === n); }); }); }
+  function sec(n) {
+    i = n;
+    adim.forEach(function (e, k) {
+      e.classList.toggle('secili', k === n);
+      foto[k].classList.toggle('secili', k === n);
+      e.querySelector('button').setAttribute('aria-pressed', k === n);
+    });
+  }
   function dur() { clearInterval(saat); saat = 0; }
-  adim.forEach(function (e, n) { e.addEventListener('click', function () { bitti = true; dur(); sec(n); }); e.addEventListener('pointerenter', function (o) { if (o.pointerType === 'mouse') { bitti = true; dur(); sec(n); } }); });
+  adim.forEach(function (e, n) {
+    var baslik = e.querySelector('h3'), dugme = document.createElement('button');
+    dugme.type = 'button';
+    dugme.textContent = baslik.textContent;
+    baslik.replaceChildren(dugme);
+    function goster() { bitti = true; dur(); sec(n); }
+    dugme.addEventListener('click', goster);
+    e.addEventListener('pointerenter', function (o) { if (o.pointerType === 'mouse') goster(); });
+  });
+  sec(0);
   var bitti = matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px)').matches;
   new IntersectionObserver(function (k) {
     dur();

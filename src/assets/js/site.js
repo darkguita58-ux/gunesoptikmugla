@@ -3,6 +3,21 @@
 (function () {
   'use strict';
 
+  window.GO = window.GO || {};
+  // Tarayıcı geçmişteki alanları pageshow olayından sonra da geri yükleyebilir.
+  window.GO.donuste = function (yenile) {
+    // Önceki sayfa yeniden kuruluyorsa görselleri beklemeden de eşitle.
+    var gezinme = performance.getEntriesByType('navigation')[0];
+    if (gezinme && gezinme.type === 'back_forward') {
+      document.addEventListener('DOMContentLoaded', yenile, { once: true });
+    }
+    window.addEventListener('pageshow', function () { setTimeout(yenile, 0); });
+  };
+  window.GO.ozelGun = function (tarih) {
+    return tarih.endsWith('-01-01') ? 'Yılbaşı için çalışma saatini telefonla teyit edin.' : '';
+  };
+  window.GO.turkiyeSaati = turkiyeSaati;
+
   var WA_NUMARA = document.getElementById('wa-panel').dataset.numara;
   var doc = document.documentElement;
 
@@ -65,19 +80,25 @@
   function turkiyeSaati() {
     // Tarayıcı hangi saat diliminde olursa olsun Türkiye saatini kullan
     var p = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', month:'2-digit', day:'2-digit', hourCycle:'h23'
+      timeZone: 'Europe/Istanbul', year:'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', month:'2-digit', day:'2-digit', hourCycle:'h23'
     }).formatToParts(new Date());
     var o = {};
     p.forEach(function (x) { o[x.type] = x.value; });
-    var gun = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
-    return { gun: gun, ay:+o.month, tarih:+o.day, dakika: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+    var gun = o.weekday.toLowerCase(), saat = o.hour + ':' + o.minute;
+    return {
+      gun: GUNLER.indexOf(gun), gunKodu: gun, saat: saat, dakika: dk(saat),
+      tarih: function (fark) {
+        return new Date(Date.UTC(+o.year, +o.month - 1, +o.day + fark)).toISOString().slice(0, 10);
+      },
+      sonraki: function (kod) { return (GUNLER.indexOf(kod) - GUNLER.indexOf(gun) + 7) % 7; }
+    };
   }
   function dk(s) { var a = s.split(':'); return +a[0] * 60 + +a[1]; }
 
-  function durumMetni(sube) {
-    var t = turkiyeSaati();
+  function durumMetni(sube, t) {
     // Ocak ayındaki özel mesai teyit edilmeden olağan saati kesin bilgi olarak göstermeyin.
-    if (t.ay === 1 && t.tarih === 1) return { acik:false, metin:'Yılbaşı için çalışma saatini telefonla teyit edin.' };
+    var uyari = GO.ozelGun(t.tarih(0));
+    if (uyari) return { acik:false, metin:uyari };
     var bugun = sube.hours[GUNLER[t.gun]];
     // Saatlerden sonra ek getirmemek için "Kapanış 19:00" biçimi kullanılıyor
     if (bugun && t.dakika >= dk(bugun[0]) && t.dakika < dk(bugun[1])) {
@@ -90,36 +111,45 @@
       var g = GUNLER[(t.gun + i) % 7];
       var h = sube.hours[g];
       if (h) {
-        if (t.ay === 12 && t.tarih + i === 32) return {acik:false, metin:'Şu an kapalı. Yılbaşı saatlerini telefonla teyit edin.'};
+        uyari = GO.ozelGun(t.tarih(i));
+        if (uyari) return {acik:false, metin:'Şu an kapalı. ' + uyari};
         return { acik: false, metin: 'Şu an kapalı. Açılış ' + (i === 1 ? 'yarın' : GUN_ADI[g].toLocaleLowerCase('tr')) + ' ' + h[0] };
       }
     }
     return { acik: false, metin: 'Şu an kapalı' };
   }
 
+  var zamanlayici;
   function durumlariGuncelle() {
+    clearTimeout(zamanlayici);
+    zamanlayici = setTimeout(durumlariGuncelle, 60000 - Date.now() % 60000);
+    var simdi = turkiyeSaati();
     document.querySelectorAll('[data-durum]').forEach(function (el) {
       var s = subeler.filter(function (x) { return x.id === el.getAttribute('data-durum'); })[0];
       if (!s) return;
-      var d = durumMetni(s);
+      var d = durumMetni(s, simdi);
       el.textContent = d.metin;
       el.classList.toggle('durum-acik', d.acik);
       el.classList.toggle('durum-kapali', !d.acik);
     });
   }
-  durumlariGuncelle();
-  setInterval(durumlariGuncelle, 60000);
+  if (document.querySelector('[data-durum]')) {
+    durumlariGuncelle();
+    GO.donuste(durumlariGuncelle);
+    document.addEventListener('visibilitychange', durumlariGuncelle);
+  }
 
   /* ---------- WhatsApp paneli ---------- */
   var waDugme = document.querySelector('.wa-dugme');
   var waPanel = document.getElementById('wa-panel');
   var sonOdak = null;
 
-  function panelAc(on) {
+  function panelAc(on, cagiran) {
     if (!waPanel) return;
     if (on) {
-      sonOdak = document.activeElement;
+      sonOdak = cagiran || waDugme;
       waPanel.hidden = false;
+      if (waPanel.showModal) waPanel.showModal();
       waPanel.scrollTop = 0;
       waDugme.setAttribute('aria-expanded', 'true');
       requestAnimationFrame(function () { waPanel.classList.add('gorunur'); });
@@ -128,8 +158,9 @@
     } else {
       waPanel.classList.remove('gorunur');
       waDugme.setAttribute('aria-expanded', 'false');
-      setTimeout(function () { if (!waPanel.classList.contains('gorunur')) waPanel.hidden = true; }, 180);
-      if (sonOdak && sonOdak.focus && waPanel.contains(document.activeElement)) sonOdak.focus({ preventScroll: true });
+      if (waPanel.close) waPanel.close();
+      waPanel.hidden = true;
+      if (sonOdak) sonOdak.focus({ preventScroll: true });
     }
   }
 
@@ -143,12 +174,19 @@
     }
     waDugme.addEventListener('click', function () { panelAc(waDugme.getAttribute('aria-expanded') !== 'true'); });
     waPanel.querySelector('.wa-kapat').addEventListener('click', function () { panelAc(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !waPanel.hidden) panelAc(false);
+    waPanel.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var ilk = waPanel.querySelector('.wa-kapat'), son = waPanel.querySelector('.wa-ara a:last-child');
+      if (e.shiftKey && e.target === ilk || !e.shiftKey && e.target === son) {
+        e.preventDefault();
+        (e.shiftKey ? son : ilk).focus();
+      }
     });
-    document.addEventListener('click', function (e) {
-      if (!waPanel.hidden && !waPanel.contains(e.target) && !waDugme.contains(e.target) &&
-          !e.target.closest('[data-wa]')) panelAc(false);
+    waPanel.addEventListener('cancel', function (e) { e.preventDefault(); panelAc(false); });
+    waPanel.addEventListener('click', function (e) {
+      if (e.target !== waPanel) return;
+      var r = waPanel.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) panelAc(false);
     });
 
     waPanel.querySelector('.wa-form').addEventListener('submit', function (e) {
@@ -179,7 +217,7 @@
           if (r.value.indexOf(sube) !== -1) r.checked = true;
         });
       }
-      panelAc(true);
+      panelAc(true, el);
     });
   });
 
@@ -193,8 +231,11 @@
     el.addEventListener('input', function () { surguDoldur(el); });
   });
 
+  GO.donuste(function () {
+    document.querySelectorAll('input.surgu').forEach(surguDoldur);
+  });
+
   // Demoların kullanabileceği küçük yardımcılar
-  window.GO = window.GO || {};
   window.GO.surguDoldur = surguDoldur;
   window.GO.hareketAz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.GO.sayi = function (n, basamak) {

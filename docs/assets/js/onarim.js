@@ -80,9 +80,9 @@
 
     for (const {li, yer} of satirlar) {
       const aralik = yer.hours[haftaGunu];
-      const ozelGun = gun.value.endsWith('-01-01');
+      const ozelGun = GO.ozelGun(gun.value);
       const acik = !ozelGun && aralik && saat.value >= aralik[0] && saat.value < aralik[1];
-      const zaman = ozelGun ? 'Yılbaşı saatlerini telefonla teyit edin.' : !aralik ? 'Gün boyu kapalı' : (!saat.value || gecmis ? 'Çalışma saatleri ' :
+      const zaman = ozelGun ? ozelGun : !aralik ? 'Gün boyu kapalı' : (!saat.value || gecmis ? 'Çalışma saatleri ' :
         acik ? 'Bu saatte açık · ' : 'Bu saatte kapalı · ') + aralik.join('–');
       const bilgi = acik && !gecmis && bildirim(yer.id, parca, hasar.value, aralik, simdi);
       const durum = bilgi || 'İnceleme için güncel teyit yok. Lütfen arayın.';
@@ -99,7 +99,7 @@
       const kaynak = { baska: ' Başka bir mağazadan aldım.', gunes: ' Güneş Optik’ten aldım.', belirsiz: '' };
       const metin = '“' + hasar.parentElement.textContent.trim() + kaynak[alis.value] + ' ' + soru +
         ' Tekrar gelmem gerekir mi?”';
-      const ozet = yer.area + ' · ' + zaman + '. ' + durum;
+      const ozet = yer.area + ' · ' + zaman + (zaman.endsWith('.') ? ' ' : '. ') + durum;
       if (el('secilen').textContent !== ozet) el('secilen').textContent = ozet;
       if (el('cumle').textContent !== metin) el('cumle').textContent = metin;
       el('ara').href = 'tel:' + yer.tel;
@@ -110,9 +110,10 @@
     yenile = setTimeout(guncelle, 60000 - simdi % 60000);
   }
 
+  GO.donuste(guncelle);
   guncelle();
   secimler.hidden = sube.parentElement.hidden = el('ara').hidden = false;
   sayfa.addEventListener('input', guncelle);
-  for (const olay of ['pageshow', 'online', 'offline', 'focus']) window.addEventListener(olay, guncelle);
+  for (const olay of ['online', 'offline', 'focus']) window.addEventListener(olay, guncelle);
   document.addEventListener('visibilitychange', guncelle);
 })();

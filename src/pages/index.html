@@ -1,7 +1,7 @@
 ---
 {"title": "Muğla’da Gözlük ve Optik Hizmetleri | Güneş Optik", "description": "Muğla Menteşe’de numaralı gözlük, güneş gözlüğü ve kontakt lens işlemleri. Orhaniye, Emirbeyazıt ve Kötekli şubelerinin adresleri, telefonları ve saatleri.", "path": "/", "nav": "anasayfa", "jsonld": "all", "bodyClass": "anasayfa", "styles": ["anasayfa.css"], "scripts": ["anasayfa.js"], "updated": "2026-12-27"}
 ---
-<div class="ac" id="ac" aria-hidden="true" hidden><div class="ac-bulanik"></div><img class="ac-gozluk" src="{{root}}assets/foto/yuz/c-klasik.webp" alt=""></div>
+<div class="ac" id="ac" aria-hidden="true" hidden><div class="ac-bulanik"></div><img class="ac-gozluk" data-src="{{root}}assets/foto/yuz/c-klasik.webp" alt=""></div>
 <script>(function(){try{var z=/[?&]acilis/.test(location.search);if(z||(!sessionStorage.getItem('go-acilis')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.getElementById('ac').hidden=false}catch(e){}})()</script>
 {{inc_veri_acilis}}
 <section class="as-giris">
@@ -72,12 +72,13 @@
         <g stroke="#4C565C" stroke-width="2"><path d="M160 20v9M160 291v9M20 160h9M291 160h9"/></g>
       </svg>
     </div>
+    <button type="button" class="as-hareket" hidden>Hareketi durdur</button>
     <span class="demo-ipucu as-ipucu">Deneme camını tablo üzerinde hareket ettirin</span>
   </figure>
 </section>
 
 <section class="as-subeler" aria-labelledby="as-subeler"><div class="kap">
-  <div class="as-sube-bas"><h2 class="b-2" id="as-subeler">Muğla'daki şubelerimiz</h2><p>Üç şubemizin gözlük camı stoğu ortaktır. Stoktaki camlarla hazırlanan gözlükler çoğunlukla aynı gün teslim edilir. Ziyaretiniz öncesinde <a href="{{root}}subeler/#ziyaret">varış saatinize göre şubeleri karşılaştırın</a>.</p></div>
+  <div class="as-sube-bas"><h2 class="b-2" id="as-subeler">Muğla'daki şubelerimiz</h2><p>Üç şubemizin gözlük camı stoku ortaktır. Stoktaki camlarla hazırlanan gözlükler çoğunlukla aynı gün teslim edilir. Ziyaretiniz öncesinde <a href="{{root}}subeler/#ziyaret">varış saatinize göre şubeleri karşılaştırın</a>.</p></div>
   {{sube_kartlari}}
   <nav class="as-kisa" aria-label="Ziyaret öncesi rehber">
     <a href="{{root}}rehber/">Gözlük rehberi</a>

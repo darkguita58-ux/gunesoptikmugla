@@ -14,7 +14,7 @@
           <!--email_off--><a href="mailto:{{email}}">{{email}}</a><!--/email_off-->
         </p>
       </div>
-      <div class="alt-subeler">{{footer_subeler}}
+      <div class="alt-subeler"><h2 class="gizli">Şubelerimiz</h2>{{footer_subeler}}
       </div>
     </div>
     <div class="alt-alt">
@@ -47,7 +47,7 @@
   </div>
 </footer>
 
-<div class="wa-panel" id="wa-panel" data-numara="{{whatsapp}}" role="dialog" aria-labelledby="wa-baslik" hidden>
+<dialog class="wa-panel" id="wa-panel" data-numara="{{whatsapp}}" role="dialog" aria-labelledby="wa-baslik" hidden>
   <div class="wa-ust">
     <h2 id="wa-baslik">WhatsApp'tan yazın</h2>
     <button class="wa-kapat" type="button" aria-label="Pencereyi kapat">
@@ -81,7 +81,7 @@
     <a href="tel:{{b2_tel}}">{{b2_area}} {{b2_phone}}</a>
     <a href="tel:{{b3_tel}}">{{b3_area}} {{b3_phone}}</a>
   </p>
-</div>
+</dialog>
 
 <script id="sube-verisi" type="application/json">{{sube_verisi}}</script>
 <script src="{{site_script}}" defer></script>

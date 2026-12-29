@@ -20,7 +20,9 @@ import json
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
+from uuid import uuid4
 
 for _akis in (sys.stdout, sys.stderr):  # Windows konsolunda Türkçe karakterler
     if hasattr(_akis, "reconfigure"):
@@ -79,7 +81,10 @@ def read_page(path: Path) -> tuple[dict, str]:
     if not m:
         raise ValueError(f"{path.name}: sayfa bilgisi (--- {{...}} ---) yok")
     meta = json.loads(m.group(1))
-    return meta, raw[m.end():]
+    body = raw[m.end():]
+    if not body.strip():
+        raise ValueError(f"{path.name}: sayfa içeriği boş")
+    return meta, body
 
 
 def partial(name: str) -> str:
@@ -122,14 +127,16 @@ def full_address(b: dict) -> str:
     return f"{b['neighborhood']} {b['street']}, {b['postal']} {b['district']} / {b['city']}"
 
 
-def hours_rows(b: dict) -> str:
+def weekdays(b: dict, label: str) -> list:
     """Hafta içi aynı saatleri tek satırda toplar."""
-    rows = []
     week = [b["hours"][d] for d, _, _ in DAYS[:5]]
     if all(w == week[0] for w in week):
-        rows.append(("Pazartesi – Cuma", week[0]))
-    else:
-        rows += [(tr, b["hours"][d]) for d, tr, _ in DAYS[:5]]
+        return [(label, week[0])]
+    return [(tr, b["hours"][d]) for d, tr, _ in DAYS[:5]]
+
+
+def hours_rows(b: dict) -> str:
+    rows = weekdays(b, "Pazartesi – Cuma")
     rows.append(("Cumartesi", b["hours"]["sat"]))
     rows.append(("Pazar", b["hours"]["sun"]))
     out = []
@@ -140,11 +147,9 @@ def hours_rows(b: dict) -> str:
 
 
 def hours_compact(b: dict) -> str:
-    wd = b["hours"]["mon"]
-    sat = b["hours"]["sat"]
-    s = f"Hafta içi {wd[0]}–{wd[1]}"
-    s += f", cumartesi {sat[0]}–{sat[1]}" if sat else ", cumartesi kapalı"
-    return s
+    rows = weekdays(b, "Hafta içi")
+    rows.append(("cumartesi", b["hours"]["sat"]))
+    return ", ".join(f"{label} {h[0]}–{h[1]}" if h else f"{label} kapalı" for label, h in rows)
 
 
 def status_span(b: dict) -> str:
@@ -301,6 +306,8 @@ NAV = ["anasayfa", "camlar", "cerceve", "rehber", "subeler", "hakkimizda", "ilet
 
 
 def out_file(path: str) -> Path:
+    if not re.fullmatch(r"/(?:[a-z0-9-]+/)*(?:[a-z0-9-]+\.html)?", path):
+        raise ValueError(f"Geçersiz sayfa yolu: {path}")
     if path.endswith(".html"):
         return OUT / path.lstrip("/")
     return OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
@@ -437,15 +444,41 @@ class PageImages(HTMLParser):
         self.urls[DOMAIN + path] = None
 
 
-def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> int:
-    # onizleme=True: taslaklar dahil, docs/ yerine onizleme/ klasörüne yazar.
-    global OUT, _taslakla
-    OUT, _taslakla = (ONIZLEME, True) if onizleme else (ROOT / "docs", False)
-    # temiz=True: docs/ silinip baştan yazılır (yayın öncesi).
-    # Geliştirme sunucusu temiz=False kullanır; dosyalar üzerine yazılır.
-    if temiz and OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir(parents=True, exist_ok=True)
+def gizli(ad: str) -> bool:
+    return (ad.startswith(".") and ad != ".nojekyll") or ad.lower().endswith((".env", ".key"))
+
+
+def dosya_kontrol(kok: Path) -> None:
+    for p in kok.rglob("*"):
+        if gizli(p.name) or p.is_symlink() or (p.name == ".nojekyll" and p.is_dir()):
+            raise ValueError(f"Yayına uygun olmayan dosya veya dizin: {p}")
+
+
+def dogrula(written: list[Path]) -> None:
+    yollar = {"/", "/iletisim/", "/subeler/", "/subeler/orhaniye/",
+              "/subeler/emirbeyazit/", "/subeler/kotekli/"}
+    harita = (OUT / "sitemap.xml").read_text("utf-8")
+    for yol in yollar:
+        if out_file(yol) not in written or f"<loc>{DOMAIN}{yol}</loc>" not in harita:
+            raise ValueError(f"Zorunlu sayfa eksik: {yol}")
+    if OUT / "404.html" not in written or len(written) != len(set(written)):
+        raise ValueError("404 sayfası eksik veya aynı yola birden çok sayfa yazıldı.")
+    for ad in ("robots.txt", "favicon.ico", "site.webmanifest", "BingSiteAuth.xml",
+               "google8aa993c2910671c5.html", f"{SITE['indexnow']}.txt",
+               "assets/css/site.css", "assets/js/site.js", "assets/js/olcum.js",
+               "assets/img/favicon.svg", "assets/img/ikon-yazili-192.png", "assets/img/ikon-telefon.png",
+               "assets/yazi/bitter-latin.woff2", "assets/yazi/figtree-latin.woff2", "assets/foto/paylasim.jpg"):
+        p = OUT / ad
+        if not p.is_file() or not p.stat().st_size:
+            raise ValueError(f"Zorunlu dosya eksik veya boş: {ad}")
+    dosya_kontrol(OUT)
+
+
+def derle(onizleme: bool) -> list[Path]:
+    dosya_kontrol(SRC)
+    if onizleme:
+        dosya_kontrol(TASLAK)
+    OUT.mkdir()
     shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
     if onizleme and (TASLAK / "assets").exists():
         shutil.copytree(TASLAK / "assets", OUT / "assets", dirs_exist_ok=True)
@@ -538,9 +571,54 @@ def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> in
     # IndexNow (Bing, Yandex) doğrulama dosyası (gizli değildir)
     (OUT / f"{SITE['indexnow']}.txt").write_text(SITE["indexnow"], "utf-8")
 
+    dogrula(written)
+    return [t.relative_to(OUT) for t in written]
+
+
+def tasi(kaynak: Path, hedef: Path) -> None:
+    # Windows'ta açık dosyalar dizinin taşınmasını kısa süre engelleyebilir.
+    for deneme in range(6):
+        try:
+            kaynak.rename(hedef)
+            return
+        except PermissionError:
+            if deneme == 5:
+                raise
+            time.sleep(0.1 * (deneme + 1))
+
+
+def main(temiz: bool = True, sessiz: bool = False, onizleme: bool = False) -> int:
+    # serve.py ile uyumluluk için temiz parametresi korunur. İki çıktı da baştan üretilir.
+    global OUT, _taslakla
+    hedef = ONIZLEME if onizleme else ROOT / "docs"
+    gecici = ROOT / f".derleme-{uuid4().hex}"
+    gecici.mkdir()
+    eski = gecici / "eski"
+    OUT, _taslakla = gecici / "yeni", onizleme
+    tamam = False
+    try:
+        yazilan = derle(onizleme)
+        if hedef.exists():
+            tasi(hedef, eski)
+        try:
+            tasi(OUT, hedef)
+            tamam = True
+        except BaseException:
+            if eski.exists():
+                tasi(eski, hedef)
+            raise
+    finally:
+        OUT = hedef
+        if not tamam and eski.exists():
+            print(f"Önceki çıktı kurtarma için saklandı: {eski}", file=sys.stderr)
+        else:
+            try:
+                shutil.rmtree(gecici)
+            except OSError:
+                print(f"Geçici klasör temizlenemedi: {gecici}", file=sys.stderr)
     if not sessiz:
-        for t in written:
-            print("yazıldı:", t.relative_to(ROOT).as_posix())
+        for t in yazilan:
+            print("yazıldı:", (hedef / t).relative_to(ROOT).as_posix())
     return 0
 
 

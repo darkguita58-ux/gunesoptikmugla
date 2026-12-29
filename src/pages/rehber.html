@@ -5,7 +5,7 @@
   <div>
     <h1 class="b-1">Gözlük rehberi</h1>
     <p class="giris">Çerçeve seçiminden günlük bakıma, gözlüğünüzle ilgili sorularınız için görsel anlatımlar ve karşılaştırmalar.</p>
-    <div id="rehber-suz" hidden>
+    <div id="rehber-suz">
       <label for="rehber-ara">Hangi konuda bilgi almak istiyorsunuz?</label>
       <div class="rehber-kutu">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -15,12 +15,12 @@
     </div>
   </div>
   <a class="rehber-manzara" href="{{root}}camlar/#polarize">
-    <img src="{{root}}assets/foto/pol-koy.webp" width="1600" height="896" alt="" fetchpriority="high">
+    <img src="{{root}}assets/foto/pol-koy.webp" srcset="{{root}}assets/foto/pol-koy-720.webp 720w, {{root}}assets/foto/pol-koy.webp 1600w" sizes="(max-width: 620px) 91vw, 570px" width="1600" height="896" alt="" fetchpriority="high">
+    <img class="rehber-net" src="{{root}}assets/foto/pol-koy.webp" srcset="{{root}}assets/foto/pol-koy-720.webp 720w, {{root}}assets/foto/pol-koy.webp 1600w" sizes="(max-width: 620px) 91vw, 570px" width="1600" height="896" alt="" fetchpriority="high">
     <svg viewBox="0 0 1100 700" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <defs><clipPath id="net-bolge">
-        <path d="M153 261 C153 170 475 165 475 286 C475 450 357 515 252 483 C184 463 153 348 153 261Z M947 261 C947 170 625 165 625 286 C625 450 743 515 848 483 C916 463 947 348 947 261Z"/>
+      <defs><clipPath id="net-bolge" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.000909091 .001428571)" d="M153 261 C153 170 475 165 475 286 C475 450 357 515 252 483 C184 463 153 348 153 261Z M947 261 C947 170 625 165 625 286 C625 450 743 515 848 483 C916 463 947 348 947 261Z"/>
       </clipPath></defs>
-      <image clip-path="url(#net-bolge)" width="1100" height="700" preserveAspectRatio="xMidYMid slice" href="{{root}}assets/foto/pol-koy.webp"/>
       <image x="100" y="193" width="900" height="313" href="{{root}}assets/foto/yuz/c-panto.webp"/>
     </svg>
     <span>Polarize camı inceleyin</span>

@@ -158,8 +158,8 @@
   });
   window.addEventListener('afterprint', () => { delete sayfa.dataset.yaz; });
 
-  sayfa.querySelectorAll('[data-et-js]').forEach(el => { el.hidden = false; });
   karsilastir();
   bakim();
   kartAc();
+  GO.donuste(() => { karsilastir(); bakim(); });
 })();

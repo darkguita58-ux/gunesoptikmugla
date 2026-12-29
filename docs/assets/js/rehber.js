@@ -17,10 +17,10 @@
     document.getElementById('rehber-sayi').textContent = count + ' konu';
     document.getElementById('rehber-bos').hidden = !!count;
   };
-  document.getElementById('rehber-suz').hidden = false;
   input.addEventListener('input',filter);
   document.querySelector('.rehber-temizle').addEventListener('click', () => {
     input.value = ''; filter(); input.focus();
   });
   filter();
+  GO.donuste(filter);
 })();

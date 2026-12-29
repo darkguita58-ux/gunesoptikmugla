@@ -22,9 +22,10 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/yazi/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/yazi/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=1b51d6544bd1">
-<link rel="stylesheet" href="assets/css/anasayfa.css?v=e80787fdb39a">
+<link rel="stylesheet" href="assets/css/site.css?v=780ef55058ff">
+<link rel="stylesheet" href="assets/css/anasayfa.css?v=3c949fff34d9">
 <noscript><style>
+#rehber-suz,[data-et-js] { display:none !important }
 .menu-dugme,.yazi-dugme,.wa-dugme,button[data-wa],button[data-harita],.harita-kutu { display:none }
 @media (max-width:1120px) {
   .ust { position:static }
@@ -73,7 +74,7 @@
   </div>
 </header>
 <main id="icerik">
-<div class="ac" id="ac" aria-hidden="true" hidden><div class="ac-bulanik"></div><img class="ac-gozluk" src="assets/foto/yuz/c-klasik.webp" alt=""></div>
+<div class="ac" id="ac" aria-hidden="true" hidden><div class="ac-bulanik"></div><img class="ac-gozluk" data-src="assets/foto/yuz/c-klasik.webp" alt=""></div>
 <script>(function(){try{var z=/[?&]acilis/.test(location.search);if(z||(!sessionStorage.getItem('go-acilis')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.getElementById('ac').hidden=false}catch(e){}})()</script>
 <script id="ac-veri" type="application/json">{"oran":0.3322,"cam":[[[0.4159,0.4837],[0.4093,0.5654],[0.4017,0.6438],[0.3898,0.7157],[0.3757,0.781],[0.3561,0.8366],[0.3355,0.8824],[0.3127,0.915],[0.2888,0.9346],[0.2638,0.9444],[0.24,0.9477],[0.2161,0.9444],[0.1911,0.9314],[0.1672,0.9118],[0.1444,0.8791],[0.1227,0.8366],[0.1075,0.7745],[0.0945,0.7059],[0.0836,0.6373],[0.076,0.5621],[0.0706,0.4837],[0.0684,0.402],[0.0695,0.317],[0.076,0.2353],[0.0901,0.1569],[0.1151,0.1111],[0.1433,0.0817],[0.1694,0.0686],[0.1944,0.0621],[0.2172,0.0621],[0.24,0.0621],[0.2617,0.0654],[0.2845,0.0752],[0.3073,0.0882],[0.3312,0.1078],[0.3561,0.134],[0.3822,0.1732],[0.4028,0.2353],[0.4148,0.3137],[0.418,0.3987]],[[0.9294,0.4837],[0.924,0.5621],[0.9175,0.6373],[0.9066,0.7092],[0.8936,0.7778],[0.8773,0.8366],[0.8556,0.8824],[0.8317,0.9118],[0.8078,0.9314],[0.7839,0.9444],[0.759,0.9477],[0.7351,0.9444],[0.7112,0.9346],[0.6873,0.9118],[0.6634,0.8791],[0.6439,0.8301],[0.6254,0.7745],[0.6113,0.7092],[0.5993,0.6405],[0.5907,0.5621],[0.5852,0.4837],[0.582,0.3987],[0.5852,0.3137],[0.5961,0.232],[0.6178,0.1732],[0.6428,0.1307],[0.6678,0.1046],[0.6916,0.085],[0.7155,0.0752],[0.7372,0.0654],[0.759,0.0621],[0.7818,0.0588],[0.8046,0.0621],[0.8295,0.0686],[0.8567,0.0817],[0.8838,0.1078],[0.9088,0.1569],[0.9262,0.2288],[0.9305,0.317],[0.9316,0.402]]]}</script>
 <section class="as-giris">
@@ -144,12 +145,13 @@
         <g stroke="#4C565C" stroke-width="2"><path d="M160 20v9M160 291v9M20 160h9M291 160h9"/></g>
       </svg>
     </div>
+    <button type="button" class="as-hareket" hidden>Hareketi durdur</button>
     <span class="demo-ipucu as-ipucu">Deneme camını tablo üzerinde hareket ettirin</span>
   </figure>
 </section>
 
 <section class="as-subeler" aria-labelledby="as-subeler"><div class="kap">
-  <div class="as-sube-bas"><h2 class="b-2" id="as-subeler">Muğla’daki şubelerimiz</h2><p>Üç şubemizin gözlük camı stoğu ortaktır. Stoktaki camlarla hazırlanan gözlükler çoğunlukla aynı gün teslim edilir. Ziyaretiniz öncesinde <a href="subeler/#ziyaret">varış saatinize göre şubeleri karşılaştırın</a>.</p></div>
+  <div class="as-sube-bas"><h2 class="b-2" id="as-subeler">Muğla’daki şubelerimiz</h2><p>Üç şubemizin gözlük camı stoku ortaktır. Stoktaki camlarla hazırlanan gözlükler çoğunlukla aynı gün teslim edilir. Ziyaretiniz öncesinde <a href="subeler/#ziyaret">varış saatinize göre şubeleri karşılaştırın</a>.</p></div>
   <ul class="sube-kartlar">
     <li class="sube-kart" data-magaza="orhaniye">
       <a class="sube-foto" href="subeler/orhaniye/" tabindex="-1"><img src="assets/foto/sube-1.webp" srcset="assets/foto/sube-1-640.webp 640w, assets/foto/sube-1.webp 1200w" sizes="(max-width: 760px) 92vw, 380px" width="1200" height="800" alt="Güneş Optik 1 mağazasının dış cephesi, Orhaniye" loading="lazy" decoding="async"></a>
@@ -279,7 +281,7 @@
           <!--email_off--><a href="mailto:gunesoptik485@hotmail.com">gunesoptik485@hotmail.com</a><!--/email_off-->
         </p>
       </div>
-      <div class="alt-subeler">
+      <div class="alt-subeler"><h2 class="gizli">Şubelerimiz</h2>
         <div class="alt-sube">
           <h3><a href="subeler/orhaniye/">Güneş Optik 1</a> <span>Orhaniye</span></h3>
           <p>Orhaniye Mah. Vizyon Apartmanı, İsmet Çatak Cd. No: 14/A, 48000 Menteşe / Muğla</p>
@@ -330,7 +332,7 @@
   </div>
 </footer>
 
-<div class="wa-panel" id="wa-panel" data-numara="905343984422" role="dialog" aria-labelledby="wa-baslik" hidden>
+<dialog class="wa-panel" id="wa-panel" data-numara="905343984422" role="dialog" aria-labelledby="wa-baslik" hidden>
   <div class="wa-ust">
     <h2 id="wa-baslik">WhatsApp’tan yazın</h2>
     <button class="wa-kapat" type="button" aria-label="Pencereyi kapat">
@@ -364,11 +366,11 @@
     <a href="tel:+902522141213">Emirbeyazıt (0252) 214 12 13</a>
     <a href="tel:+902522230602">Kötekli (0252) 223 06 02</a>
   </p>
-</div>
+</dialog>
 
 <script id="sube-verisi" type="application/json">[{"id": "orhaniye", "label": "Güneş Optik 1", "area": "Orhaniye", "tel": "+902522145507", "hours": {"mon": ["08:30", "19:00"], "tue": ["08:30", "19:00"], "wed": ["08:30", "19:00"], "thu": ["08:30", "19:00"], "fri": ["08:30", "19:00"], "sat": ["09:00", "18:00"], "sun": null}}, {"id": "emirbeyazit", "label": "Güneş Optik 2", "area": "Emirbeyazıt", "tel": "+902522141213", "hours": {"mon": ["08:30", "17:00"], "tue": ["08:30", "17:00"], "wed": ["08:30", "17:00"], "thu": ["08:30", "17:00"], "fri": ["08:30", "17:00"], "sat": ["08:30", "13:00"], "sun": null}}, {"id": "kotekli", "label": "Güneş Optik 3", "area": "Kötekli", "tel": "+902522230602", "hours": {"mon": ["08:30", "18:00"], "tue": ["08:30", "18:00"], "wed": ["08:30", "18:00"], "thu": ["08:30", "18:00"], "fri": ["08:30", "18:00"], "sat": ["08:30", "15:00"], "sun": null}}]</script>
-<script src="assets/js/site.js?v=9d24b1325ead" defer></script>
+<script src="assets/js/site.js?v=b184b2222f70" defer></script>
 <script src="assets/js/olcum.js?v=0bcf034dd1fd" defer></script>
-<script src="assets/js/anasayfa.js?v=2f5a061bfb45" defer></script>
+<script src="assets/js/anasayfa.js?v=127c6bafb9c3" defer></script>
 </body>
 </html>

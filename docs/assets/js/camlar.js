@@ -12,13 +12,7 @@
     var g = tek('input', k);
     function ciz() { k.style.setProperty('--k', g.value + '%'); }
     g.addEventListener('input', ciz); ciz();
-  });
-
-  /* --- İhtiyacınıza uygun gözlük --- */
-  tum('[name="ihtiyac"]').forEach(function (r) {
-    r.addEventListener('change', function () {
-      tum('[data-ihtiyac]').forEach(function (p) { p.hidden = p.getAttribute('data-ihtiyac') !== r.value; });
-    });
+    GO.donuste(ciz);
   });
 
   /* --- İnceltilmiş cam --- */
@@ -38,6 +32,7 @@
     };
     tum('input', ince).forEach(function (x) { x.addEventListener('change', inceCiz); });
     inceCiz();
+    GO.donuste(inceCiz);
   }
 
   /* --- Doğal görünüm ve antirefle: yüz fotoğrafı üzerinde mercek --- */
@@ -86,24 +81,48 @@
       c.drawImage(res.cerceve, 0, 0);
     }
     function iste() { if (!bekleyen) bekleyen = requestAnimationFrame(ciz); }
+    var sonuc = tek('.yuz-sonuc', yuz), tekrar = document.createElement('button');
+    tekrar.type = 'button';
+    tekrar.className = 'dugme dugme-ikincil';
+    tekrar.textContent = 'Yeniden dene';
+    tekrar.hidden = true;
+    tuval.after(tekrar);
+    tekrar.addEventListener('click', yukle);
     function metin() {
       var P = +no.value, b = Math.abs(P) * (as.checked ? 0.45 : 1);
       tek('.surgu-deger', yuz).textContent = P ? sayi(P, 2) : '0,00';
+      if (!veri) return;
       var g = b < 0.8 ? 'Gözler doğal boyutunda' : (b < 3 ? 'Gözler hafif ' : 'Gözler ') + (P < 0 ? 'küçük' : 'büyük') + ' görünüyor';
-      tek('.yuz-sonuc', yuz).textContent = g + (ar.checked ? ', yansıma azaldı' : ', camda yansıma var');
+      sonuc.textContent = g + (ar.checked ? ', yansıma azaldı' : ', camda yansıma var');
       iste();
     }
-    [no, as, ar].forEach(function (x) { x.addEventListener('input', metin); x.addEventListener('change', metin); });
+    [no, as, ar].forEach(function (x) {
+      x.addEventListener('input', function () { if (!tekrar.hidden) yukle(); else metin(); });
+      x.addEventListener('change', metin);
+    });
+    GO.donuste(metin);
 
     function yukle() {
-      var kalan = 3;
-      veri = JSON.parse(tek('#yuz-veri').textContent);
-      ['yuz', 'cerceve', 'yansima'].forEach(function (a) {
-        var r = new Image(); r.onload = function () { res[a] = r; if (!--kalan) metin(); };
-        r.src = yol + 'portre-' + a + '.webp';
+      if (document.activeElement === tekrar) no.focus({ preventScroll: true });
+      tekrar.hidden = true;
+      tuval.removeAttribute('aria-hidden');
+      sonuc.textContent = 'Görsel yükleniyor…';
+      Promise.all(['yuz', 'cerceve', 'yansima'].map(function (a) {
+        if (res[a]) return;
+        return new Promise(function (ok, hata) {
+          var r = new Image();
+          r.onload = function () { res[a] = r; ok(); };
+          r.onerror = hata;
+          r.src = yol + 'portre-' + a + '.webp';
+        });
+      })).then(function () {
+        veri = JSON.parse(tek('#yuz-veri').textContent);
+        metin();
+      }, function () {
+        sonuc.textContent = 'Görsel yüklenemedi.';
+        tuval.setAttribute('aria-hidden', 'true');
+        tekrar.hidden = false;
       });
-      var v = veri; veri = null;
-      var bak = setInterval(function () { if (!kalan) { clearInterval(bak); veri = v; iste(); } }, 60);
     }
     new IntersectionObserver(function (k, o) { if (k[0].isIntersecting) { o.disconnect(); yukle(); } }, { rootMargin: '600px' }).observe(tuval);
   })();
@@ -112,13 +131,16 @@
   var kolor = tek('[data-kolor]');
   if (kolor) {
     var ki = tek('#ko-isik', kolor);
-    ki.addEventListener('input', function () {
+    function kolorCiz() {
       var v = +ki.value;
       tek('.kolor-gunes', kolor).style.opacity = v / 100;
       var ad = v < 25 ? 'İçeride' : v < 70 ? 'Bulutlu' : 'Güneşte';
       tek('.surgu-deger', kolor).textContent = ad; ki.setAttribute('aria-valuetext', ad);
       tek('.kolor-sonuc', kolor).textContent = v < 25 ? 'Cam şeffaf' : v < 70 ? 'Cam kararıyor' : 'Cam koyu, güneş gözlüğü gibi';
-    });
+    }
+    kolorCiz();
+    ki.addEventListener('input', kolorCiz);
+    GO.donuste(kolorCiz);
   }
 
   /* --- Polarize: canlı koy ve yol sahnesi ---
@@ -143,7 +165,15 @@
         r.onload = function () { ok(r.decode ? r.decode() : undefined); };
         r.onerror = hata;
         r.src = yol + ad + '.webp';
-      }).then(function () { res[ad] = r; }, function (hata) {
+      }).then(function () {
+        // Manzaraları tuval boyutuna bir kez ölçekle.
+        if (olc < 1 && /^pol-(koy|yol)/.test(ad)) {
+          var katman = document.createElement('canvas');
+          katman.width = tuval.width; katman.height = tuval.height;
+          katman.getContext('2d').drawImage(r, 0, 0, katman.width, katman.height);
+          res[ad] = katman;
+        } else res[ad] = r;
+      }, function (hata) {
         delete yuklemeler[ad];
         throw hata;
       });
@@ -210,8 +240,16 @@
       if (koyuK < 1) net(t, ad);
       if (koyuK > 0) { c.globalAlpha = a0 * koyuK; parlak(t, ad); c.globalAlpha = a0 * koyuK * 0.6; c.fillStyle = '#0d1518'; c.fillRect(0, 0, G, Y); c.globalAlpha = a0; }
     }
+    var kaydirma = 0, sonraki = 0;
+    addEventListener('scroll', function () {
+      if (!gor || az) return;
+      clearTimeout(kaydirma);
+      kaydirma = setTimeout(function () { kaydirma = 0; iste(); }, 160);
+    }, { passive: true });
     function ciz(an) {
       kare = 0;
+      if (!gor || kaydirma) return;
+      if (!az && an < sonraki) { iste(); return; }
       var dt = Math.min(0.05, (an - son) / 1000 || 0.016), t = az ? 3 : (an - bas) / 1000; son = an;
       if (!elde && !az && hTak === 0) { var pay = Math.max(0, gen / 2 - 530 * boy); hx = G / 2 - pay * 0.45 + Math.sin(t * 0.42) * pay * 0.75; hy = (gen < 1200 ? 470 : 560) + Math.sin(t * 0.63 + 1) * 60; } // kendi hâlinde gezinme
       var yum = az ? 1 : 1 - Math.exp(-dt * (tut ? 16 : 5)), ox = x;
@@ -224,6 +262,8 @@
       c.setTransform(olc, 0, 0, olc, 0, 0); c.globalAlpha = 1;
       if (gecis < 1 && eski) { sahne(t, eski); c.globalAlpha = gecis; }
       sahne(t, yer); c.globalAlpha = 1; tak = dogru;
+      // Yavaş cihazlarda bir sonraki çizimden önce kaydırmaya zaman bırak.
+      sonraki = Math.max(an + 1000 / 24, performance.now() + 16);
       if (gor && !az) iste();
     }
     function boyut() { // telefonda tuvalin yanları kırpılır; gözlük görünen alana sığar
@@ -231,7 +271,7 @@
       gen = Math.min(G, Y * r.width / r.height); boy = Math.min(0.86, gen * 0.74 / 1055); iste();
     }
     addEventListener('resize', boyut);
-    function iste() { if (gor && !kare && veri) kare = requestAnimationFrame(ciz); }
+    function iste() { if (gor && !kaydirma && !kare && veri) kare = requestAnimationFrame(ciz); }
 
     function yazi() {
       if (!yer) return;
@@ -289,8 +329,13 @@
     });
     new IntersectionObserver(function (k, o) {
       if (!k[0].isIntersecting) return; o.disconnect();
-      if (!secim) sahneSec('koy');
+      if (!secim) sahneSec(tek('[name="pz-yer"]:checked', polar).value);
     }, { rootMargin: '700px' }).observe(s);
+    GO.donuste(function () {
+      koyu = tek('[name="pz-tur"]:checked', polar).value === 'koyu';
+      var r = tek('[name="pz-yer"]:checked', polar);
+      if (secim && r) sahneSec(r.value);
+    });
     new IntersectionObserver(function (k) { gor = k[0].isIntersecting; if (gor) { son = performance.now(); iste(); } }).observe(s);
   })();
 
@@ -308,5 +353,6 @@
     };
     tum('input', renk).forEach(function (x) { x.addEventListener('input', renkCiz); x.addEventListener('change', renkCiz); });
     renkCiz();
+    GO.donuste(renkCiz);
   }
 })();

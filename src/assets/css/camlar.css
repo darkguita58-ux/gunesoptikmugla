@@ -10,6 +10,7 @@
   --k: 50%; position: relative; margin: 0; aspect-ratio: var(--oran, 3 / 2); overflow: hidden;
   border-radius: var(--r-buyuk); background: var(--vitrin-2); isolation: isolate; contain: paint;
 }
+.kars img[hidden], [data-yuz] .dugme[hidden] { display: none; }
 .kars img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .kars-ust { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--k)); }
 .kars::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--k); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 6px rgba(30, 33, 36, .35); }
@@ -60,6 +61,7 @@
 .ince-mm { display: block; font: 800 var(--t-4)/1 var(--f-baslik); color: var(--murekkep); font-variant-numeric: tabular-nums; }
 .ince-sahne figcaption span { color: var(--metin-2); font-size: var(--t-k); }
 
+.yuz-sahne .dugme { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
 .yuz-sahne canvas { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; }
 
 /* Polarize: canlı sahne */
