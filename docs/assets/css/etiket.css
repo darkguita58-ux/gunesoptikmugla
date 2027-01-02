@@ -5,8 +5,10 @@
 .et-ust .kirinti { margin: 0; }
 .et-ust > a, .et-diger a { font-weight: 600; }
 .et-sayfa h1 { font-size: clamp(1.78rem, 1.13rem + 3vw, 3.26rem); margin-bottom: .35em; }
-.et-sayfa .giris { max-width: 46em; font-size: 1.12rem; margin-bottom: .5rem; }
-.et-aciklama { max-width: 54em; }
+.et-giris { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--ic); margin-bottom: var(--a-5); }
+.et-giris .giris { font-size: 1.12rem; margin-bottom: .5rem; }
+.et-giris p:last-child { margin-bottom: 0; }
+.et-giris img { width: 100%; max-width: 30rem; margin-inline: auto; }
 .et-ipucu { color: var(--metin-2); font-size: .92rem; }
 
 /* İki gözlüğün de kodu dar ekranda yan yana kalır. */
@@ -60,6 +62,7 @@
 #et-adimlar li { padding-left: .4rem; margin-top: .75rem; }
 #et-adimlar li::marker { font: 700 1.15rem var(--f-baslik); color: var(--kirmizi-koyu); }
 @media (max-width: 900px) {
+  .et-giris { grid-template-columns: 1fr; }
   #bakim { grid-template-columns: 1fr; }
   .et-cift { --ic: 1rem; }
 }

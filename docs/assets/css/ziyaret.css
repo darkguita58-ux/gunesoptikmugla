@@ -84,9 +84,26 @@
 #teslim-sonuc p { font-size: .95rem; margin: .75rem 0; color: var(--metin-2); }
 #teslim-sonuc li { gap: .2rem .8rem; }
 #teslim-sonuc li strong { color: var(--kirmizi-koyu); font: 700 1.25rem/1.4 var(--f-baslik); font-variant-numeric: tabular-nums; }
-.lens-telefon { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin-bottom: 1rem; }
-.lens-telefon a { display: flex; flex-wrap: wrap; column-gap: .6rem; font-weight: 600; }
-.lens-soru { padding-left: 1rem; }
+.saat-araligi { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lens-bilgi {
+  margin: clamp(2rem, 5vw, 4rem) 0;
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  border-block: 1px solid var(--cizgi);
+  overflow-wrap: anywhere;
+}
+.lens-bilgi p:last-child { margin-bottom: 0; }
+.lens-telefon h3 { margin-bottom: .85rem; }
+.lens-telefon a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .22rem 1rem; padding: .8rem 0; color: var(--murekkep);
+  border-top: 1px solid var(--cizgi); text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.lens-telefon span {
+  color: var(--kirmizi-koyu); font-weight: 700;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.lens-telefon a:hover span { color: var(--kirmizi); }
+.lens-telefon small { flex-basis: 100%; color: var(--metin-2); font-size: .9rem; }
 .ziyaret-rehber { margin: 1.5rem 0 0; }
 @media (max-width: 1120px) {
   .teslim-zaman { grid-template-columns: 1fr 1fr; }

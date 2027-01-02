@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" lang="tr" role="img" aria-labelledby="baslik aciklama">
+  <title id="baslik">Güneş gözlüğü etiketinde 3N ve 3P farkı</title>
+  <desc id="aciklama">İki etikette de 3 filtre kategorisini gösterir. Bu örnekte N normal, P polarize filtre anlamına gelir. Harflerin anlamını ürün kılavuzundan doğrulayın.</desc>
+  <defs>
+    <linearGradient id="kagit" x2="0" y2="1">
+      <stop stop-color="#f7fafb"/>
+      <stop offset="1" stop-color="#e7eff1"/>
+    </linearGradient>
+    <path id="kesim" d="M92 124H455Q476 124 476 145V331Q476 352 455 352H92Q81 352 74 342L28 265Q22 256 22 246V230Q22 220 28 211L74 134Q81 124 92 124Z"/>
+    <g id="etiket">
+      <use href="#kesim" y="7" fill="#1e2124" opacity=".08"/>
+      <use href="#kesim" fill="url(#kagit)" stroke="#c7d5d9" stroke-width="3"/>
+      <circle cx="69" cy="238" r="18" fill="#fff" stroke="#b6c8ce" stroke-width="6"/>
+      <path d="M115 141V335" stroke="#b6c8ce" stroke-width="3" stroke-dasharray="7 7"/>
+      <path d="M69 238C44 177 4 165 -18 182M69 238Q36 212 -18 230" fill="none" stroke="#a8141f" stroke-width="5" stroke-linecap="round"/>
+      <path d="M213 266H376" stroke="#a8bdc4" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="1000" height="520" fill="#fff"/>
+  <!-- Koyu çerçevede kıyı ve yelken yansıması -->
+  <g transform="translate(117 30)">
+    <path fill="#1e2124" d="M0 5Q38 -4 76 8Q90 12 104 8Q142 -4 180 5V17Q174 18 173 29C170 57 159 66 137 66Q109 66 102 37Q100 24 90 24Q80 24 78 37Q71 66 43 66C21 66 10 57 7 29Q6 18 0 17Z"/>
+    <path fill="#35515a" d="M15 16Q41 9 70 17Q70 57 43 57Q16 57 15 16M110 17Q139 9 165 16Q164 57 137 57Q110 57 110 17"/>
+    <circle cx="46" cy="29" r="10" fill="#f3b21b"/>
+    <path d="M17 33L29 29L50 37L67 33L64 41H21Z" fill="#273943"/>
+    <path d="M26 43H48M43 49H55M122 44H153M130 50H142" stroke="#91bdc7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M139 19L125 37H139ZM142 25V37H151Z" fill="#fff"/>
+  </g>
+  <text x="330" y="80" fill="#1e2124" font-family="Bitter, Georgia, serif" font-size="54" font-weight="700">Güneş gözlüğü etiketi</text>
+  <use href="#etiket"/>
+  <use href="#etiket" transform="translate(1000 0) scale(-1 1)"/>
+  <g font-family="Figtree, Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#1e2124" font-weight="700">
+    <g font-size="132">
+      <text x="295" y="242">3<tspan fill="#a8141f">N</tspan></text>
+      <text x="705" y="242">3<tspan fill="#a8141f">P</tspan></text>
+    </g>
+    <g font-size="46" fill="#a8141f">
+      <text x="295" y="324">Normal filtre</text>
+      <text x="705" y="324">Polarize filtre</text>
+    </g>
+    <path d="M295 370V397Q295 410 308 410H346M705 370V397Q705 410 692 410H654" fill="none" stroke="#627e87" stroke-width="4" stroke-linecap="round"/>
+    <text x="500" y="426" font-size="52">Kategori 3</text>
+    <text x="500" y="492" font-size="40" font-weight="400" fill="#545b61">Harflerin anlamını kılavuzdan doğrulayın.</text>
+  </g>
+</svg>

@@ -126,6 +126,12 @@ export default {
     if (istek.method !== "GET" && istek.method !== "HEAD") {
       return new Response("Yalnızca okuma", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
+    // Statik sayfaları site haritasındaki tek adreste topla. Market ve yönetim
+    // kendi yollarını yukarıda işler. Sorgu ve rehber filtreleri korunur.
+    if (/^\/(?:[a-z0-9-]+\/)*index\.html$/.test(u.pathname)) {
+      u.pathname = u.pathname.slice(0, -"index.html".length);
+      return Response.redirect(u.href, 301);
+    }
     const basliklar = new Headers();
     const belge = !/\.[a-z0-9]+$/i.test(u.pathname) || /\.html$/i.test(u.pathname);
     for (const b of ["accept", "if-none-match", "if-modified-since", "range"]) {

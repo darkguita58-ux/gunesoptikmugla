@@ -49,6 +49,7 @@ def harita_tarihleri():
     kalip = r'(<loc>([^<]+)</loc><lastmod>)([^<]+)(</lastmod>)'
     tarihler = {url: tarih for _, url, tarih, _ in re.findall(kalip, eski)}
     zaman = datetime.now(timezone(timedelta(hours=3))).isoformat(timespec='seconds')
+    degisen = []
     def tarih(m):
         bas, url, _, son = m.groups()
         if not url.startswith(DOMAIN + '/') or not re.fullmatch(r'/(?:[a-z0-9-]+/)*', url[len(DOMAIN):]):
@@ -57,9 +58,12 @@ def harita_tarihleri():
         onceki = git('show', 'HEAD:docs/' + yol, kontrol=False) if url in tarihler else ''
         yeni = (OUT / yol).read_text(encoding='utf-8')
         ayni = onceki and icerik(onceki) == icerik(yeni)
+        if not ayni:
+            degisen.append('docs/' + yol)
         return bas + (tarihler[url] if ayni else zaman) + son
     xml = re.sub(kalip, tarih, harita.read_text(encoding='utf-8'))
     harita.write_text(xml, encoding='utf-8')
+    return degisen
 
 
 def google_bildir():
@@ -84,11 +88,10 @@ def main():
     mesaj = " ".join(sys.argv[1:]) or "Site güncellendi"
     eklenenler()
     build.main(sessiz=True)
-    harita_tarihleri()
+    # Alt bilgi yılı ile stil veya betik sürümleri tüm sayfaları yeniden bildirmesin.
+    degisen = harita_tarihleri()
     yollar = [k for k in YOLLAR if (ROOT / k).is_dir() or git("ls-files", "--", k)]
     git("add", "-A", "--", *yollar)
-    degisen = [y for y in git("-c", "core.quotepath=off", "diff", "--cached", "--name-only", "--diff-filter=AM").splitlines()
-               if y.startswith("docs/") and y.endswith("index.html")]
     if eklenenler():
         git("commit", "-m", mesaj)
     git("push", "origin", "main")

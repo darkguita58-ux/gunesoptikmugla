@@ -13,6 +13,7 @@ Kullanım:  python tools/build.py
 from __future__ import annotations
 
 import hashlib
+from datetime import datetime, timedelta, timezone
 import html
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
@@ -37,6 +38,7 @@ _taslakla = False
 
 SITE = json.loads((SRC / "site.json").read_text("utf-8"))
 DOMAIN = SITE["domain"].rstrip("/")
+YEAR = datetime.now(timezone(timedelta(hours=3))).year
 
 DAYS = [
     ("mon", "Pazartesi", "Monday"),
@@ -149,7 +151,36 @@ def hours_rows(b: dict) -> str:
 def hours_compact(b: dict) -> str:
     rows = weekdays(b, "Hafta içi")
     rows.append(("cumartesi", b["hours"]["sat"]))
+    if b["hours"]["sun"]:
+        rows.append(("pazar", b["hours"]["sun"]))
     return ", ".join(f"{label} {h[0]}–{h[1]}" if h else f"{label} kapalı" for label, h in rows)
+
+
+def saturday_summary(branches: list[dict]) -> str:
+    """Arama açıklamasında en geç kapanan şubeyi önce göster."""
+    def closing(b):
+        sat = b["hours"]["sat"]
+        return sat[1] if sat else ""
+
+    ordered = sorted(branches, key=closing, reverse=True)
+    if not any(map(closing, ordered)):
+        return "Cumartesi tüm şubelerimiz kapalıdır."
+    entries = [b["area"] + " " + ("–".join(b["hours"]["sat"]) if closing(b) else "kapalı") for b in ordered]
+    return "Cumartesi günü " + ", ".join(entries) + "."
+
+
+def saturday_last(branches: list[dict], root: str) -> str:
+    opened = [b for b in branches if b["hours"]["sat"]]
+    if not opened:
+        return "Cumartesi tüm şubelerimiz kapalıdır."
+    close = max(b["hours"]["sat"][1] for b in opened)
+    last = [b for b in opened if b["hours"]["sat"][1] == close]
+    if len(last) != 1:
+        return f"Cumartesi günü en geç kapanış saati {esc(close)}."
+    branch = last[0]
+    return (f'En geç kapanan şubemiz <a href="{root}{branch_url(branch)}#saatler">'
+            f'{esc(branch["area"])}</a>. Cumartesi burada '
+            f'<strong class="saat-araligi">{"–".join(branch["hours"]["sat"])}</strong> saatleri arasında hizmet veriyoruz.')
 
 
 def status_span(b: dict) -> str:
@@ -271,6 +302,10 @@ def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> s
         graph.append(entity)
         graph.append({"@type": "WebPage", "@id": entity["url"] + "#sayfa",
                       "url": entity["url"], "inLanguage": "tr", "mainEntity": {"@id": entity["@id"]},
+                      "name": meta["title"], "description": meta["description"],
+                      "isPartOf": {"@id": DOMAIN + "/#site"},
+                      "publisher": {"@id": DOMAIN + "/#isletme"},
+                      **({"dateModified": meta["updated"]} if meta.get("updated") else {}),
                       "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": entity["image"]}})
     if meta and not branch and not meta.get("noindex"):
         url = DOMAIN + meta["path"]
@@ -278,6 +313,11 @@ def jsonld(kind: str, branch: dict | None = None, meta: dict | None = None) -> s
                       "isPartOf": {"@id": DOMAIN + "/#site"}, "publisher": {"@id": DOMAIN + "/#isletme"},
                       "name": meta["title"], "description": meta["description"], "inLanguage": "tr",
                       **({"dateModified": meta["updated"]} if meta.get("updated") else {})})
+        if meta.get("mainImage"):
+            image = meta["mainImage"]
+            if not re.fullmatch(r"assets/(foto|img)/[a-zA-Z0-9_/-]+\.(webp|svg|jpg|png)", image) or not (OUT / image).is_file():
+                raise ValueError(f"Sayfa görseli bulunamadı: {image}")
+            graph[-1]["primaryImageOfPage"] = {"@type": "ImageObject", "contentUrl": DOMAIN + "/" + image}
     guide = {"/rehber/": "Gözlük rehberi", "/gozluk-onarimi/": "Çerçeve ve onarım",
              "/ziyaret-kartlari/": "Ziyaret kartları", "/camlar/gunes-gozlugu-etiketi/": "Güneş gözlüğü etiketi"}
     if branch or (meta and (meta.get("kirinti") or meta.get("path") in guide)):
@@ -337,6 +377,8 @@ def versioned(root: str, path: str) -> str:
 def build_page(meta: dict, body: str, extra: dict | None = None, where: str = "") -> tuple[Path, str]:
     path = meta["path"]
     root = root_prefix(path)
+    if "%saturday%" in meta["description"]:
+        meta = {**meta, "description": meta["description"].replace("%saturday%", saturday_summary(SITE["branches"]))}
     if path == "/404.html":
         root = "/"  # 404 her derinlikte gösterilir; mutlak yol gerekir
     ctx = {
@@ -352,9 +394,12 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
         "description": esc(meta["description"]),
         "canonical": f"{DOMAIN}{path}" if path != "/404.html" else f"{DOMAIN}/",
         "robots": "noindex" if meta.get("noindex") else "index, follow, max-image-preview:large",
-        "year": "2026",
+        "year": str(YEAR),
         "founded": str(SITE["founded"]),
-        "years": str(2026 - SITE["founded"]),
+        "years": str(YEAR - SITE["founded"]),
+        "cumartesi_son": saturday_last(SITE["branches"], root),
+        "pazar_notu": "Pazar günleri tüm şubelerimiz kapalıdır." if not any(
+            b["hours"]["sun"] for b in SITE["branches"]) else "Pazar günleri için şubelerin çalışma saatlerini kontrol edin.",
         "whatsapp": SITE["whatsapp"],
         "whatsappDisplay": SITE["whatsappDisplay"],
         "email": SITE["email"],
@@ -394,6 +439,7 @@ def build_page(meta: dict, body: str, extra: dict | None = None, where: str = ""
         week = [b["hours"][d] for d, _, _ in DAYS[:5]]
         ctx[p + "kapanis"] = week[0][1] if week[0] and all(h == week[0] for h in week) else "güne göre değişir"
         ctx[p + "cumartesi"] = "–".join(sat) if sat else "Kapalı"
+        ctx[p + "saatler"] = esc(hours_compact(b))
     ctx["rota_satirlari"] = route_rows(root)
     ctx["nav_taslaklar"] = ""
     if _taslakla:
@@ -501,6 +547,7 @@ def derle(onizleme: bool) -> list[Path]:
                 m["description"] = (
                     meta["description"].replace("%label%", b["label"]).replace("%area%", b["area"])
                     .replace("%short%", b["short"]).replace("%phone%", b["phone"])
+                    .replace("%hours%", hours_compact(b))
                 )
                 others = [o for o in SITE["branches"] if o["id"] != b["id"]]
                 extra = {
@@ -531,7 +578,7 @@ def derle(onizleme: bool) -> list[Path]:
                         f'<li><a href="{root_prefix(m["path"])}{branch_url(o)}">{esc(o["label"])}</a> <span>{esc(o["area"])}, {esc(o["short"])}</span></li>'
                         for o in others
                     ),
-                    "jsonld": jsonld("branch", b),
+                    "jsonld": jsonld("branch", b, m),
                 }
                 target, out = build_page(m, body, extra, f"{f.name}/{b['id']}")
                 target.parent.mkdir(parents=True, exist_ok=True)
