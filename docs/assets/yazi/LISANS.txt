@@ -1,3 +1,8 @@
 Bitter ve Figtree yazı tipleri SIL Open Font License 1.1 ile lisanslıdır.
 https://openfontlicense.org
 Kaynak: Google Fonts
+
+go-serif-tr.woff2 ve go-sans-tr.woff2, Bitter ve Figtree yazı tiplerinin
+Türkçe ve Latin karakterleri bir arada içeren yerel alt kümeleridir.
+Orijinal telif bildirimleri ve lisans metinleri Bitter-OFL.txt ile
+Figtree-OFL.txt dosyalarındadır.

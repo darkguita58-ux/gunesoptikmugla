@@ -513,7 +513,7 @@ def dogrula(written: list[Path]) -> None:
                "google8aa993c2910671c5.html", f"{SITE['indexnow']}.txt",
                "assets/css/site.css", "assets/js/site.js", "assets/js/olcum.js",
                "assets/img/favicon.svg", "assets/img/ikon-yazili-192.png", "assets/img/ikon-telefon.png",
-               "assets/yazi/bitter-latin.woff2", "assets/yazi/figtree-latin.woff2", "assets/foto/paylasim.jpg"):
+               "assets/yazi/go-serif-tr.woff2", "assets/yazi/go-sans-tr.woff2", "assets/foto/paylasim.jpg"):
         p = OUT / ad
         if not p.is_file() or not p.stat().st_size:
             raise ValueError(f"Zorunlu dosya eksik veya boş: {ad}")

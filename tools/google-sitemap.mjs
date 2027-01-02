@@ -87,7 +87,13 @@ async function auth(connect=false){
       console.log('Google izni için bu bilgisayarda açın: '+origin+start)
     })
     return client
-  }finally{clearTimeout(timer);server.close()}
+  }finally{
+    clearTimeout(timer)
+    server.close()
+    // Başarılı onaydan sonra tarayıcının boş ön bağlantısının gönderimi
+    // bekletmesini önle. Yanıtın iletilmesi için önce kısa bir süre tanı.
+    setTimeout(()=>server.closeAllConnections(),2000).unref()
+  }
 }
 
 export async function validate(){

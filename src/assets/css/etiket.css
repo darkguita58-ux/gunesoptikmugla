@@ -55,6 +55,10 @@
 .et-subeler { margin: 1.25rem 0 0; }
 #bakim, .et-diger { margin-top: var(--a-7); border-top: 1px solid var(--cizgi); padding-top: var(--a-6); }
 #bakim { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 5vw, 4rem); }
+/* Karşılaştırma hemen çizilir. İkinci araç ekrana yaklaşınca hazırlanır. */
+@media screen and (max-width: 760px) {
+  #bakim { content-visibility: auto; contain-intrinsic-block-size: auto 68rem; }
+}
 #et-malzemeler legend { font-size: 1.1rem; }
 #et-malzemeler fieldset + fieldset { margin-top: 1.25rem; }
 #et-durum { color: var(--metin-2); font-size: .92rem; }
