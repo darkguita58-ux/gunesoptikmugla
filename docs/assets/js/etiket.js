@@ -16,17 +16,22 @@
   }));
   const baglanti = bul('#et-url');
   const amac = () => bul('[name="amac"]:checked').value;
+  // Tarayıcı geri/ileri gezinmede formu geri yükleyebilir. Aynı değeri
+  // yeniden yazmak hem yerleşimi hem de canlı bölge duyurusunu tekrarlar.
+  function metin(oge, deger) {
+    if (oge.textContent !== deger) oge.textContent = deger;
+  }
 
   function etiket(g) {
     const kategori = g.kategori.value;
     const harf = g.harf.value;
     const kod = kategori + harf || '—';
-    g.onay.disabled = !harf;
+    if (g.onay.disabled !== !harf) g.onay.disabled = !harf;
     const tur = g.onay.checked && harf ? (harf === 'P' ? 'Polarize' : 'Normal') : '';
-    g.fis.textContent = kod;
-    g.kod.textContent = g.ad + ' · ' + kod;
+    metin(g.fis, kod);
+    metin(g.kod, g.ad + ' · ' + kod);
     const aciklama = tur ? tur + ' filtre' : harf ? 'Filtre türü için kılavuzu kontrol edin' : 'Filtre türü belirtilmemiş';
-    g.bilgi.textContent = (kategori ? 'Kategori ' + kategori : 'Kategori belirtilmemiş') + ' · ' + aciklama;
+    metin(g.bilgi, (kategori ? 'Kategori ' + kategori : 'Kategori belirtilmemiş') + ' · ' + aciklama);
     return { ad: g.ad, kategori, tur };
   }
 
@@ -39,7 +44,7 @@
         : (a.kategori === '3' ? 'A' : 'B') + ' gözlüğü daha az görünür ışık geçirir.';
     }
     if (a.tur && b.tur) ozet += a.tur === b.tur ? ' Filtre türleri aynı.' : ' Filtre türleri farklı.';
-    bul('#et-ozet').textContent = ozet;
+    metin(bul('#et-ozet'), ozet);
     const polarize = [a, b].filter(g => g.tur === 'Polarize').map(g => g.ad);
     const hangi = polarize.length === 2 ? 'Her iki gözlükte de polarize filtre var. '
       : polarize.length ? polarize[0] + ' gözlüğünde polarize filtre var. '
@@ -49,9 +54,9 @@
       tekne: hangi + 'Teknede polarize cam, su yüzeyindeki parlamayı azaltabilir.',
       saat: hangi + 'Bazı spor saatlerinin ekranı polarize camdan bakıldığında açıya göre koyulaşabilir.'
     };
-    bul('#et-kullanim').textContent = not[amac()];
-    baglanti.parentElement.hidden = true;
-    bul('#karsilastir [role="status"]').textContent = '';
+    metin(bul('#et-kullanim'), not[amac()]);
+    if (!baglanti.parentElement.hidden) baglanti.parentElement.hidden = true;
+    metin(bul('#karsilastir [role="status"]'), '');
   }
 
   // Bağlantıda yalnızca iki kod, ayrı kılavuz onayları ve kullanım amacı bulunur.
@@ -73,6 +78,7 @@
     bul('[name="amac"][value="' + sonuc[4] + '"]').checked = true;
     karsilastir();
     bul('#sonuc').scrollIntoView({behavior: 'instant'});
+    return true;
   }
 
   bul('#et-kopyala').addEventListener('click', async () => {
@@ -101,18 +107,18 @@
     const [kum, tuz, krem, su, bez, sabun] = ['kum', 'tuz', 'krem', 'su', 'bez', 'sabun'].map(ad => alan(ad).checked);
     const izler = [kum && 'Kum', tuz && 'Tuz', krem && 'Güneş kremi'].filter(Boolean);
     const malzeme = [su && 'temiz su', bez && 'mikrofiber bez', sabun && 'uygun sabun'].filter(Boolean);
-    bul('#et-durum').textContent = (izler.join(', ') || 'Genel bakım') + ' · ' + (malzeme.join(', ') || 'Malzeme yok');
+    metin(bul('#et-durum'), (izler.join(', ') || 'Genel bakım') + ' · ' + (malzeme.join(', ') || 'Malzeme yok'));
     const kalinti = kum && tuz ? 'kum ve tuz' : kum ? 'kum' : tuz ? 'tuz' : 'toz';
     const durula = 'Camları ve çerçeveyi ' + kalinti + ' kalmayana kadar temiz tatlı suyla durulayın.';
     const temizle = !krem ? 'Yüzeyde tanecik kalırsa ovalamadan yeniden durulayın.'
       : sabun ? 'Krem izi kalırsa kılavuzun izin verdiği losyonsuz sıvı sabundan bir damla kullanın. Nazikçe temizleyip tekrar durulayın.'
       : 'Krem izi kalırsa ovalamayın. Kılavuzda önerilen temizleyiciyi bulana kadar bekleyin.';
     const kurula = bez ? 'temiz mikrofiber bezle bastırmadan kurulayın.' : 'kendi hâlinde kurumaya bırakın.';
-    adimlar.children[0].textContent = su ? durula : 'Kuru silmeyin. Önce temiz tatlı su bulun.';
-    adimlar.children[1].textContent = su ? temizle : durula + (krem ? ' ' + temizle : '');
-    adimlar.children[2].textContent = (krem && !sabun ? 'Krem izi tamamen çıkınca ' : 'Gözlüğü ') + kurula;
-    suBul.hidden = su;
-    bul('#bakim [role="status"]').textContent = '';
+    metin(adimlar.children[0], su ? durula : 'Kuru silmeyin. Önce temiz tatlı su bulun.');
+    metin(adimlar.children[1], su ? temizle : durula + (krem ? ' ' + temizle : ''));
+    metin(adimlar.children[2], (krem && !sabun ? 'Krem izi tamamen çıkınca ' : 'Gözlüğü ') + kurula);
+    if (suBul.hidden !== su) suBul.hidden = su;
+    metin(bul('#bakim [role="status"]'), '');
   }
   bul('#et-malzemeler').addEventListener('change', bakim);
   suBul.addEventListener('click', () => {
@@ -158,8 +164,7 @@
   });
   window.addEventListener('afterprint', () => { delete sayfa.dataset.yaz; });
 
-  karsilastir();
   bakim();
-  kartAc();
+  if (!kartAc()) karsilastir();
   GO.donuste(() => { karsilastir(); bakim(); });
 })();

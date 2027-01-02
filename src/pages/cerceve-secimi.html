@@ -13,6 +13,14 @@
     </nav>
   </div>
 
+  <script>
+    // Statik rehberi yalnızca etkileşimli bölüm kurulamazsa göster.
+    // Dış betikler yüklenmese de DOM hazır olduğunda yedek görünüm geri gelir.
+    document.documentElement.classList.add('cs-bekle');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.documentElement.classList.remove('cs-bekle');
+    }, { once: true });
+  </script>
   <div class="cs-rehber">
     <article id="oval" tabindex="-1">
       <img src="{{root}}assets/foto/yuz/bant-oval.webp" width="480" height="560" alt="Oval yüzde klasik kemik çerçeve" loading="lazy">
@@ -87,11 +95,11 @@
         <p>Pantoda üst kenar daha düz, alt kenar yuvarlaktır. Yuvarlak çerçevede ise üst ve alt kenar benzer bir yay çizer.</p>
       </div>
       <figure>
-        <img src="{{root}}assets/foto/yuz/c-panto.webp" width="900" height="313" alt="Üst hattı hafif düzleşen, altı yuvarlak kehribar renkli panto çerçeve" loading="lazy" decoding="async">
+        <img src="{{root}}assets/foto/yuz/c-panto.webp" srcset="{{root}}assets/foto/yuz/c-panto-288.webp 288w, {{root}}assets/foto/yuz/c-panto.webp 900w" sizes="auto, (max-width: 900px) 44vw, (max-width: 1280px) 27vw, 350px" width="900" height="313" alt="Üst hattı hafif düzleşen, altı yuvarlak kehribar renkli panto çerçeve" loading="lazy" decoding="async">
         <figcaption>Panto</figcaption>
       </figure>
       <figure>
-        <img src="{{root}}assets/foto/yuz/c-yuvarlak.webp" width="900" height="327" alt="Camları daire biçiminde çevreleyen ince siyah metal çerçeve" loading="lazy" decoding="async">
+        <img src="{{root}}assets/foto/yuz/c-yuvarlak.webp" srcset="{{root}}assets/foto/yuz/c-yuvarlak-288.webp 288w, {{root}}assets/foto/yuz/c-yuvarlak.webp 900w" sizes="auto, (max-width: 900px) 44vw, (max-width: 1280px) 27vw, 350px" width="900" height="327" alt="Camları daire biçiminde çevreleyen ince siyah metal çerçeve" loading="lazy" decoding="async">
         <figcaption>Yuvarlak</figcaption>
       </figure>
     </div>
@@ -101,11 +109,11 @@
         <p>Kare çerçevede camın eni ile boyu birbirine yakındır. Dikdörtgen çerçevede cam daha alçaktır ve yatay hat belirginleşir.</p>
       </div>
       <figure>
-        <img src="{{root}}assets/foto/yuz/c-kare.webp" width="900" height="308" alt="Köşeleri hafif yuvarlatılmış, yüksek camlı siyah kare çerçeve" loading="lazy" decoding="async">
+        <img src="{{root}}assets/foto/yuz/c-kare.webp" srcset="{{root}}assets/foto/yuz/c-kare-288.webp 288w, {{root}}assets/foto/yuz/c-kare.webp 900w" sizes="auto, (max-width: 900px) 44vw, (max-width: 1280px) 27vw, 350px" width="900" height="308" alt="Köşeleri hafif yuvarlatılmış, yüksek camlı siyah kare çerçeve" loading="lazy" decoding="async">
         <figcaption>Kare</figcaption>
       </figure>
       <figure>
-        <img src="{{root}}assets/foto/yuz/c-dikdortgen.webp" width="900" height="226" alt="Camları yatayda uzanan, alçak ve lacivert dikdörtgen çerçeve" loading="lazy" decoding="async">
+        <img src="{{root}}assets/foto/yuz/c-dikdortgen.webp" srcset="{{root}}assets/foto/yuz/c-dikdortgen-288.webp 288w, {{root}}assets/foto/yuz/c-dikdortgen.webp 900w" sizes="auto, (max-width: 900px) 44vw, (max-width: 1280px) 27vw, 350px" width="900" height="226" alt="Camları yatayda uzanan, alçak ve lacivert dikdörtgen çerçeve" loading="lazy" decoding="async">
         <figcaption>Dikdörtgen</figcaption>
       </figure>
     </div>

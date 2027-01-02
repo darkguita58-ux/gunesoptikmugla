@@ -128,7 +128,7 @@
       var s = subeler.filter(function (x) { return x.id === el.getAttribute('data-durum'); })[0];
       if (!s) return;
       var d = durumMetni(s, simdi);
-      el.textContent = d.metin;
+      if (el.textContent !== d.metin) el.textContent = d.metin;
       el.classList.toggle('durum-acik', d.acik);
       el.classList.toggle('durum-kapali', !d.acik);
     });

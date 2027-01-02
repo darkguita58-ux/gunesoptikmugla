@@ -2,7 +2,10 @@
 .cs-giris { padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem) clamp(3rem, 2rem + 4vw, 5.5rem); }
 .cs-ust { max-width: 58rem; margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
 .cs-ust h1 { margin-bottom: .35em; } .cs-ust .giris { margin: 0; }
-.cs-alan[hidden], .cs-rehber[hidden] { display: none; }
+.cs-alan[hidden], .cs-rehber[hidden], .cs-bekle .cs-rehber { display: none; }
+.cs-bekle .cs-alan[hidden] { display: grid; pointer-events: none; }
+.cs-bekle .cs-alan[hidden] .cs-secim, .cs-bekle .cs-alan[hidden] .cs-sahne-alt,
+.cs-bekle .cs-alan[hidden] .cs-gozluk { visibility: hidden; }
 .cs-rehber { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .cs-rehber article { display: grid; grid-template-columns: 32% 1fr; align-items: center; gap: 1.25rem; padding: 1rem; border-radius: var(--r-orta); background: var(--vitrin); scroll-margin-top: calc(var(--ust-yukseklik) + 1rem); }
 .cs-rehber article:target { box-shadow: inset 0 0 0 2px var(--kirmizi); }

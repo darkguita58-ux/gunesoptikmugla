@@ -437,6 +437,10 @@ input[type="range"].surgu {
 .durum-acik { color: var(--acik-yesil); }
 .durum-acik::before { background: var(--acik-yesil); box-shadow: 0 0 0 3px rgba(46, 125, 79, .18); }
 .durum:empty { display: none; }
+/* Şube saatinin ilk değeri gelince adresi ve yol tarifi düğmesini kaydırma. */
+@media (scripting: enabled) {
+  .sube-kunye p:has(> .durum:empty), .sube-saat:has(> .durum:empty) { min-height: 1lh; }
+}
 
 /* Çalışma saatleri tablosu */
 .saatler { border-collapse: collapse; width: 100%; max-width: 26rem; font-variant-numeric: tabular-nums; }
